@@ -1,0 +1,350 @@
+---
+// The home page's one showcase moment: a website enquiry turns into an
+// instant WhatsApp reply and a booking, then the owner edits their own site.
+// Pure CSS. Every element's resting state is its final state, so if
+// animations are off (reduced motion, old browser) the full story still shows.
+---
+
+<figure class="demo" aria-label="Example: a customer asks about a Saturday slot on a clinic website, gets an instant WhatsApp reply, books 12:00, and the owner updates the opening hours from the content editor.">
+  <div class="stage" aria-hidden="true">
+    <!-- Website -->
+    <div class="browser">
+      <div class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">your-business.in</span>
+      </div>
+      <div class="page">
+        <p class="biz">Smile Corner Dental</p>
+        <p class="hours">
+          <span class="hours-old">Open Mon–Sat, 10am–8pm</span>
+          <span class="hours-new">Open all week, 10am–8pm</span>
+        </p>
+        <div class="form">
+          <span class="label">Name</span>
+          <span class="input">Priya</span>
+          <span class="label">Message</span>
+          <span class="input"><span class="typed">Free on Saturday?</span></span>
+          <span class="send">Send enquiry</span>
+        </div>
+      </div>
+      <div class="toast">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        Hours updated
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="phone">
+      <div class="phone-head">
+        <span class="avatar">SC</span>
+        <span>
+          <b>Smile Corner Dental</b>
+          <small>Business account</small>
+        </span>
+      </div>
+      <div class="chat">
+        <p class="msg in m1">Hi Priya, thanks for your message. Saturday slots: <b>10:30</b>, <b>12:00</b> or <b>4:00</b>. Reply with a time to book.</p>
+        <p class="msg out m2">12:00 please</p>
+        <p class="msg in m3">Booked for Saturday at 12:00. We will remind you on Friday evening.</p>
+      </div>
+    </div>
+  </div>
+  <figcaption class="caption">
+    Example: an enquiry from your website gets an instant WhatsApp reply, the customer books, and you change your timings yourself.
+  </figcaption>
+</figure>
+
+<style>
+  .demo {
+    position: relative;
+    margin: 0;
+  }
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0.5rem;
+  }
+
+  /* Website window */
+  .browser {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 30px 60px -40px rgba(15, 23, 42, 0.45);
+    animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms backwards;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .dots i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-line);
+  }
+  .url {
+    flex: 1;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    font-size: 0.8rem;
+    color: var(--color-slate);
+  }
+  .page {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+  .biz {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .hours {
+    position: relative;
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    color: var(--color-slate);
+  }
+  .hours-old {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: hold-then-out 7.4s linear backwards;
+  }
+  .hours-new {
+    display: inline-block;
+    border-radius: 4px;
+    animation:
+      fade-in 300ms ease 6.9s backwards,
+      highlight 1.6s ease 6.9s backwards;
+  }
+  .form {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 1.1rem;
+  }
+  .label {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+  .input {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border: 1.5px solid var(--color-line);
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .typed {
+    display: inline-block;
+    animation: type 1.1s steps(17, end) 0.8s backwards;
+  }
+  .send {
+    justify-self: start;
+    margin-top: 0.8rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    animation: press 360ms ease 2.5s;
+  }
+  .toast {
+    position: absolute;
+    left: 1.25rem;
+    bottom: -1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.6);
+    animation: pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) 6.6s backwards;
+  }
+  .toast svg {
+    color: #67e8f9;
+  }
+
+  /* Phone */
+  .phone {
+    position: relative;
+    justify-self: end;
+    width: min(17.5rem, 86%);
+    margin-top: 2.25rem;
+    padding: 0.6rem;
+    border-radius: 2rem;
+    background: var(--color-ink);
+    box-shadow: 0 40px 70px -40px rgba(15, 23, 42, 0.7);
+    animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms backwards;
+  }
+  .phone-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .phone-head b {
+    display: block;
+    font-size: 0.85rem;
+  }
+  .phone-head small {
+    font-size: 0.7rem;
+    color: #a5b4c8;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 15rem;
+    padding: 0.9rem 0.7rem;
+    border-radius: 1.5rem;
+    background: #f1f3f8;
+  }
+  .msg {
+    max-width: 88%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+  .in {
+    align-self: flex-start;
+    background: var(--color-surface);
+    border-bottom-left-radius: 0.3rem;
+  }
+  .out {
+    align-self: flex-end;
+    background: var(--color-chat);
+    border-bottom-right-radius: 0.3rem;
+  }
+  .m1 {
+    animation: bubble 380ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 3.1s backwards;
+  }
+  .m2 {
+    animation: bubble 380ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 4.4s backwards;
+  }
+  .m3 {
+    animation: bubble 380ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 5.4s backwards;
+  }
+
+  .caption {
+    margin-top: 1.5rem;
+    max-width: 30rem;
+    font-size: 0.875rem;
+    color: var(--color-slate);
+  }
+
+  @media (min-width: 640px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+    .browser {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      align-self: start;
+      max-width: 22rem;
+    }
+    .phone {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      width: 15.5rem;
+      margin-top: 8rem;
+    }
+    /* Keep the form clear of the phone that overlaps the window's right side. */
+    .form {
+      max-width: 13rem;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes press {
+    50% {
+      transform: scale(0.94);
+      background: var(--color-brand-deep);
+    }
+  }
+  @keyframes bubble {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+    }
+  }
+  @keyframes highlight {
+    0%,
+    60% {
+      background: #cffafe;
+    }
+    100% {
+      background: transparent;
+    }
+  }
+  /* Old hours stay visible until the edit, then disappear. */
+  @keyframes hold-then-out {
+    0%,
+    93% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

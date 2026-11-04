@@ -1,0 +1,362 @@
+---
+// "Shopify or a custom store?" — an honest 3-year cost comparison.
+// Two cumulative-cost lines draw month by month as the visitor scrolls (GSAP
+// scrub), and a slider changes the shop's monthly online sales.
+// Without JavaScript (or with reduced motion) the finished chart is shown.
+// SECURITY: the script only writes numbers via textContent / attributes.
+import { storeCompare as c } from '../data/site';
+
+const months = c.years * 12;
+const inr = (n: number) => '₹' + (Math.round(n / 100) * 100).toLocaleString('en-IN');
+
+// Same maths as the browser script, so the no-JS version shows real numbers.
+function calc(sales: number, theme: boolean) {
+  const shopStart = c.shopify.setup + (theme ? c.shopify.premiumTheme : 0);
+  const shopMonth = c.shopify.plan + c.shopify.apps + (sales * c.shopify.feePct) / 100;
+  const shop = shopStart + months * shopMonth;
+  const custom = c.custom.build + months * c.custom.server;
+  const gap = shopMonth - c.custom.server;
+  const even = gap > 0 ? Math.ceil((c.custom.build - shopStart) / gap) : Infinity;
+  return { shopStart, shop, custom, even };
+}
+const d = calc(c.sales.start, true);
+const steps = [25000, 50000, 75000, 100000, 150000, 200000, 250000, 300000, 400000, 500000];
+const max = (steps.find((st) => st * 4 >= Math.max(d.shop, d.custom)) ?? 500000) * 4;
+const short = (n: number) => (n >= 100000 ? `₹${+(n / 100000).toFixed(2)}L` : n ? `₹${Math.round(n / 1000)}k` : '₹0');
+const yy = (v: number) => (100 - (v / max) * 100).toFixed(2);
+const ssrShop = `M0 ${yy(d.shopStart)} L100 ${yy(d.shop)}`;
+const ssrCustom = `M0 ${yy(c.custom.build)} L100 ${yy(d.custom)}`;
+const evenText = (even: number) =>
+  even <= months
+    ? `With these numbers, the custom store costs less overall from month ${even}.`
+    : `With these numbers, Shopify stays cheaper for the first ${c.years} years.`;
+---
+
+<section id="shopify-or-custom" class="wrap mt-24 md:mt-32" aria-labelledby="cmp-h">
+  <div class="max-w-2xl" data-reveal>
+    <h2 id="cmp-h" class="text-[2rem] sm:text-[2.6rem]">Shopify or a custom store?</h2>
+    <p class="mt-4 text-lg text-slate">
+      Shopify is cheaper to start. A custom store costs more on day one, but has no platform rent and no fee on every
+      order. Here's what each really costs over {c.years} years.
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+      <article class="rounded-[var(--radius-panel)] border border-line bg-surface p-6" data-reveal>
+        <h3 class="flex items-center gap-2.5 text-xl"><span class="key key-shop" aria-hidden="true"></span>Shopify store</h3>
+        <ul class="mt-4 grid gap-2.5 text-[0.98rem]">
+          <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>Lower cost to start, live quickly</li>
+          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Plan rent every month: ₹{c.shopify.plan.toLocaleString('en-IN')} with GST, for as long as the shop is open</li>
+          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Premium themes cost about ₹12,000–₹36,000</li>
+          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Most shops add paid apps, each charged monthly</li>
+          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Shopify takes an extra {c.shopify.feePct}% of every prepaid order in India</li>
+        </ul>
+      </article>
+      <article class="rounded-[var(--radius-panel)] border border-line bg-surface p-6" data-reveal style="--i:1">
+        <h3 class="flex items-center gap-2.5 text-xl"><span class="key key-custom" aria-hidden="true"></span>Custom store</h3>
+        <ul class="mt-4 grid gap-2.5 text-[0.98rem]">
+          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Higher one-time cost: {inr(c.custom.build)}</li>
+          <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>Pay for the build once; the code is yours after the final payment</li>
+          <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>No platform rent and no fee on your orders</li>
+          <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>Features built in, not rented as apps</li>
+          <li class="flex gap-2.5"><span class="dot mid" aria-hidden="true"></span>Server at actual cost, about ₹1,500–₹3,000 a month</li>
+        </ul>
+      </article>
+    </div>
+
+    <div
+      class="cmp rounded-[var(--radius-panel)] border border-line bg-surface p-5 sm:p-7"
+      data-cmp={JSON.stringify({ ...c, months })}
+      data-reveal
+      style="--i:1"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <p class="text-sm font-semibold text-slate">
+          Total spent by <span class="text-ink">month <b data-out="month">{months}</b></span>
+        </p>
+        <ul class="flex gap-5 text-sm">
+          <li><span class="key key-shop" aria-hidden="true"></span> Shopify <b class="ml-1 block text-lg text-ink" data-out="shop">{inr(d.shop)}</b></li>
+          <li><span class="key key-custom" aria-hidden="true"></span> Custom <b class="ml-1 block text-lg text-ink" data-out="custom">{inr(d.custom)}</b></li>
+        </ul>
+      </div>
+
+      <div class="chart mt-5" aria-hidden="true">
+        <div class="grid-lines">
+          {[4, 3, 2, 1, 0].map((i) => <span data-tick={i} data-label={short((max / 4) * i)}><i></i></span>)}
+        </div>
+        <div class="plot">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line class="even-line" x1="0" y1="0" x2="0" y2="100" />
+            <path class="l-custom" d={ssrCustom} />
+            <path class="l-shop" d={ssrShop} />
+          </svg>
+          <span class="even-dot"></span>
+        </div>
+        <div class="x-axis"><span>Start</span><span>Year 1</span><span>Year 2</span><span>Year 3</span></div>
+      </div>
+
+      <label for="cmp-sales" class="mt-6 block font-semibold">
+        Online orders paid in advance, per month: <span class="text-brand" data-out="sales">{inr(c.sales.start)}</span>
+      </label>
+      <input
+        id="cmp-sales"
+        type="range"
+        min={c.sales.min}
+        max={c.sales.max}
+        step={c.sales.step}
+        value={c.sales.start}
+        class="range mt-2 w-full"
+      />
+      <label class="mt-3 flex min-h-11 items-center gap-3">
+        <input id="cmp-theme" type="checkbox" checked class="size-5 accent-[var(--color-brand)]" />
+        <span>Shopify with a premium theme (one-time {inr(c.shopify.premiumTheme)})</span>
+      </label>
+
+      <p class="mt-4 rounded-xl bg-brand-soft px-4 py-3 font-semibold text-brand-deep" data-out="even" aria-live="polite">
+        {evenText(d.even)}
+      </p>
+    </div>
+  </div>
+
+  <p class="mt-6 max-w-3xl text-sm text-slate" data-reveal>
+    How this is worked out: Shopify Basic plan on yearly billing plus 18% GST, our ₹30,000 Shopify build, about
+    {inr(c.shopify.apps)} a month for apps, and Shopify's {c.shopify.feePct}% fee on prepaid orders (cash on delivery has
+    no fee). Custom: the ₹1,00,000 build and {inr(c.custom.server)} a month for the server. Payment-gateway fees (about 2%)
+    are the same on both, so they're left out. Shopify prices checked {c.checked}. This is a guide, not a quote. Shopify
+    is the right choice for many shops, and I build those too.
+  </p>
+</section>
+
+<style>
+  .key {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.25rem;
+    border-radius: 9px;
+    vertical-align: middle;
+  }
+  .key-shop {
+    background: var(--color-rose);
+  }
+  .key-custom {
+    background: var(--color-brand);
+  }
+  .dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.55rem;
+    border-radius: 99px;
+  }
+  .dot.good {
+    background: #10b981;
+  }
+  .dot.bad {
+    background: var(--color-rose);
+  }
+  .dot.mid {
+    background: #f59e0b;
+  }
+
+  /* Chart: HTML labels (stay readable on small phones) over a stretched SVG. */
+  .chart {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr;
+    grid-template-rows: 13rem auto;
+  }
+  @media (min-width: 640px) {
+    .chart {
+      grid-template-rows: 16rem auto;
+    }
+  }
+  .grid-lines,
+  .plot {
+    grid-row: 1;
+  }
+  .grid-lines {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .grid-lines span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 0;
+    font-size: 0.72rem;
+    color: var(--color-slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .grid-lines span::before {
+    content: attr(data-label);
+    width: 3.1rem;
+    text-align: right;
+  }
+  .grid-lines i {
+    flex: 1;
+    border-top: 1px dashed var(--color-line);
+  }
+  .plot {
+    grid-column: 2;
+    position: relative;
+  }
+  .plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .plot path {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .l-shop {
+    stroke: var(--color-rose);
+  }
+  .l-custom {
+    stroke: var(--color-brand);
+  }
+  .even-line {
+    stroke: var(--color-brand);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .even-dot {
+    position: absolute;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: -0.45rem 0 0 -0.45rem;
+    border-radius: 99px;
+    background: #fff;
+    border: 3px solid var(--color-brand);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 200ms ease,
+      transform 250ms cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+  .cmp.is-even .even-line {
+    opacity: 0.6;
+  }
+  .cmp.is-even .even-dot {
+    opacity: 1;
+    transform: none;
+  }
+  .x-axis {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--color-slate);
+  }
+
+  .range {
+    height: 2.75rem;
+    accent-color: var(--color-brand);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const box = document.querySelector<HTMLElement>('[data-cmp]');
+  if (box) {
+    // Config comes from our own build-time data; only numbers are read from it.
+    const c = JSON.parse(box.dataset.cmp || '{}');
+    const months: number = c.months;
+    const sales = box.querySelector<HTMLInputElement>('#cmp-sales')!;
+    const theme = box.querySelector<HTMLInputElement>('#cmp-theme')!;
+    const out = (k: string) => box.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const shopPath = box.querySelector<SVGPathElement>('.l-shop')!;
+    const customPath = box.querySelector<SVGPathElement>('.l-custom')!;
+    const evenLine = box.querySelector<SVGLineElement>('.even-line')!;
+    const evenDot = box.querySelector<HTMLElement>('.even-dot')!;
+    const ticks = box.querySelectorAll<HTMLElement>('[data-tick]');
+
+    const inr = (n: number) => '₹' + (Math.round(n / 100) * 100).toLocaleString('en-IN');
+    const short = (n: number) => (n >= 100000 ? `₹${+(n / 100000).toFixed(2)}L` : n ? `₹${Math.round(n / 1000)}k` : '₹0');
+
+    // progress: 0 = start, 1 = end of year 3. Driven by scroll.
+    const state = { p: 1 };
+
+    function render() {
+      const s = Number(sales.value) || 0;
+      const shopStart = c.shopify.setup + (theme.checked ? c.shopify.premiumTheme : 0);
+      const shopMonth = c.shopify.plan + c.shopify.apps + (s * c.shopify.feePct) / 100;
+      const shopAt = (m: number) => shopStart + m * shopMonth;
+      const customAt = (m: number) => c.custom.build + m * c.custom.server;
+      const gap = shopMonth - c.custom.server;
+      const even = gap > 0 ? Math.ceil((c.custom.build - shopStart) / gap) : Infinity;
+
+      // Y scale: 4 gridlines at the smallest tidy step that fits the biggest 3-year total.
+      const top = Math.max(shopAt(months), customAt(months));
+      const steps = [25000, 50000, 75000, 100000, 150000, 200000, 250000, 300000, 400000, 500000];
+      const max = (steps.find((st) => st * 4 >= top) ?? Math.ceil(top / 400000) * 100000) * 4;
+      ticks.forEach((t) => t.setAttribute('data-label', short((max / 4) * Number(t.dataset.tick))));
+
+      const m = state.p * months;
+      const x = (mm: number) => ((mm / months) * 100).toFixed(2);
+      const y = (v: number) => (100 - (v / max) * 100).toFixed(2);
+      shopPath.setAttribute('d', `M0 ${y(shopAt(0))} L${x(m)} ${y(shopAt(m))}`);
+      customPath.setAttribute('d', `M0 ${y(customAt(0))} L${x(m)} ${y(customAt(m))}`);
+
+      const shown = even <= months && m >= even;
+      box!.classList.toggle('is-even', shown);
+      if (even <= months) {
+        evenLine.setAttribute('x1', x(even));
+        evenLine.setAttribute('x2', x(even));
+        evenDot.style.left = `${x(even)}%`;
+        evenDot.style.top = `${y(customAt(even))}%`;
+      }
+
+      out('month').textContent = String(Math.max(0, Math.round(m)));
+      out('shop').textContent = inr(shopAt(m));
+      out('custom').textContent = inr(customAt(m));
+      out('sales').textContent = inr(s);
+      const text =
+        even <= months
+          ? `With these numbers, the custom store costs less overall from month ${even}.`
+          : `With these numbers, Shopify stays cheaper for the first ${months / 12} years.`;
+      if (out('even').textContent !== text) out('even').textContent = text;
+    }
+
+    sales.addEventListener('input', render);
+    theme.addEventListener('change', render);
+    render();
+
+    // Scroll draws the 3 years: lines grow month by month, totals count up.
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      state.p = 0;
+      render();
+      gsap.to(state, {
+        p: 1,
+        ease: 'none',
+        onUpdate: render,
+        // Starts as the chart enters, finishes once the whole chart is on screen.
+        scrollTrigger: { trigger: box.querySelector('.chart'), start: 'top 85%', end: 'bottom 50%', scrub: 0.6 },
+      });
+      return () => {
+        state.p = 1;
+        render();
+      };
+    });
+
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+  }
+</script>

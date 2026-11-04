@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+import CallBand from '../components/CallBand.astro';
+import { plans, customStore, changePrices, carePlans, payment } from '../data/site';
+
+const quote = (need: string) => `/contact?need=${encodeURIComponent(need)}`;
+const jump = [
+  { href: '#plans', label: 'Websites and stores' },
+  { href: '#custom-store', label: 'Custom store' },
+  { href: '#changes', label: 'Changes after launch' },
+  { href: '#care', label: 'Care plans' },
+];
+---
+
+<Base
+  title="Pricing"
+  description="Clear prices for static websites (₹15,000), dynamic websites (from ₹50,000), Shopify stores and custom online stores, plus changes and monthly care plans."
+>
+  <section class="wrap pt-14 md:pt-20">
+    <h1 class="text-[2.5rem] sm:text-6xl">Pricing</h1>
+    <p class="mt-5 max-w-2xl text-lg text-slate sm:text-xl">
+      Clear prices, and a fixed written quote before any work starts. Running costs like your domain and server are
+      always listed separately, at actual cost, and stay in your name.
+    </p>
+    <nav aria-label="Sections on this page" class="mt-8">
+      <ul class="flex flex-wrap gap-2">
+        {
+          jump.map((j) => (
+            <li>
+              <a href={j.href} class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-ink">
+                {j.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+
+  <!-- Websites and stores -->
+  <section id="plans" class="wrap mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-label="Websites and stores">
+    {
+      plans.map((p, i) => (
+        <article id={p.slug} class="flex flex-col rounded-[var(--radius-panel)] border border-line bg-surface p-6 sm:p-7" data-reveal style={`--i:${i}`}>
+          <h2 class="text-2xl">{p.name}</h2>
+          <p class="mt-2 text-[0.95rem] text-slate">{p.bestFor}</p>
+
+          <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
+            {p.pricePrefix && <span class="font-semibold text-slate">{p.pricePrefix}</span>}
+            <span class="text-[2.4rem] font-extrabold leading-none tracking-tight">{p.price}</span>
+          </p>
+          <p class="mt-1.5 text-sm text-slate">{p.priceNote}</p>
+
+          <ul class="mt-6 grid gap-2.5">
+            {p.includes.map((item) => (
+              <li class="flex gap-2.5">
+                <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          {p.variants && (
+            <div class="mt-6 border-t border-line pt-4">
+              <h3 class="text-sm font-bold">Bigger sites</h3>
+              <ul class="mt-2">
+                {p.variants.map((v) => (
+                  <li class="flex items-baseline justify-between gap-4 py-1.5">
+                    <span class="text-slate">{v.label}</span>
+                    <b class="whitespace-nowrap">{v.price}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <p class="mt-6 rounded-xl bg-paper px-4 py-3 text-[0.95rem]">
+            <b class="block text-sm">Running cost</b>
+            <span class="text-slate">{p.running}</span>
+          </p>
+
+          {/* mt-auto pushes the button to the card bottom so buttons line up across cards */}
+          <div class="mt-auto pt-6">
+            <a href={quote(p.need)} class="btn btn-primary w-full">Get a quote</a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <!-- Custom online store -->
+  <section id={customStore.slug} class="wrap mt-5" aria-labelledby="store-h">
+    <div class="grid gap-8 rounded-[var(--radius-panel)] bg-ink p-6 text-white sm:p-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14" data-reveal>
+      <div class="flex flex-col">
+        <h2 id="store-h" class="text-[1.9rem] sm:text-4xl">{customStore.name}</h2>
+        <p class="mt-3 max-w-md text-slate-300">{customStore.bestFor}</p>
+        <p class="mt-7 text-[2.6rem] font-extrabold leading-none tracking-tight">{customStore.price}</p>
+        <p class="mt-2 text-sm text-slate-300">{customStore.priceNote}</p>
+        <p class="mt-6 rounded-xl bg-white/10 px-4 py-3 text-[0.95rem]">
+          <b class="block text-sm">Running cost</b>
+          <span class="text-slate-300">{customStore.running}</span>
+        </p>
+        <div class="mt-7">
+          <a href={quote(customStore.need)} class="btn bg-white text-ink hover:bg-brand-soft">Get a quote</a>
+        </div>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2">
+        <div>
+          <h3 class="font-bold">Included in {customStore.price}</h3>
+          <ul class="mt-4 grid gap-2.5">
+            {customStore.includes.map((item) => (
+              <li class="flex gap-2.5 text-slate-200">
+                <svg class="mt-1.5 shrink-0 text-cyan-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold">Quoted separately</h3>
+          <ul class="mt-4 grid gap-2.5">
+            {customStore.extras.map((item) => (
+              <li class="flex gap-2.5 text-slate-300">
+                <svg class="mt-1.5 shrink-0 text-rose-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-sm text-slate-300">Each extra gets its own price before any work starts.</p>
+          <p class="mt-5 text-sm text-slate-300">
+            Shopify or custom?{' '}
+            <a href="/#shopify-or-custom" class="font-semibold text-white underline underline-offset-4">See what each costs over 3 years</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Changes after launch -->
+  <section id="changes" class="wrap mt-24 md:mt-28" aria-labelledby="changes-h">
+    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div data-reveal>
+        <h2 id="changes-h" class="text-[2rem] sm:text-[2.6rem]">Changes after launch</h2>
+        <p class="mt-4 text-lg text-slate">
+          Every project includes <b class="text-ink">2 rounds of changes</b> while building and{' '}
+          <b class="text-ink">15 days of free bug fixes</b> after launch.
+        </p>
+        <p class="mt-3 text-slate">
+          A bug is something that doesn't work as we agreed. A new idea is a change, and changes are priced like this:
+        </p>
+      </div>
+      <ul class="border-t border-line" data-reveal style="--i:1">
+        {
+          changePrices.map((c) => (
+            <li class="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <span>{c.item}</span>
+              <b class="shrink-0 sm:text-right">{c.price}</b>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Care plans -->
+  <section id="care" class="mt-24 bg-surface py-20 md:mt-28 md:py-24" aria-labelledby="care-h">
+    <div class="wrap">
+      <h2 id="care-h" class="text-[2rem] sm:text-[2.6rem]" data-reveal>Monthly care plans</h2>
+      <p class="mt-4 max-w-2xl text-lg text-slate" data-reveal style="--i:1">
+        Your bill shows two separate lines: my care fee, and running costs (domain, server, database) at exactly what they
+        cost. Pay yearly and get <b class="text-ink">12 months for the price of 10</b>.
+      </p>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          carePlans.map((c, i) => (
+            <article class="rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-7" data-reveal style={`--i:${i}`}>
+              <h3 class="text-xl">{c.name}</h3>
+              <p class="mt-1 text-sm text-slate">{c.for}</p>
+              <p class="mt-5 flex flex-wrap items-baseline gap-x-2">
+                {c.pricePrefix && <span class="font-semibold text-slate">{c.pricePrefix}</span>}
+                <span class="text-[2rem] font-extrabold leading-none tracking-tight">{c.price}</span>
+                <span class="text-slate">/month</span>
+              </p>
+              <ul class="mt-5 grid gap-2.5">
+                {c.includes.map((item) => (
+                  <li class="flex gap-2.5">
+                    <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-8 max-w-2xl rounded-xl border border-line px-5 py-4 text-slate" data-reveal>
+        <b class="text-ink">Example:</b> a static website costs about ₹1,000 a year for the domain, plus ₹500 a month for
+        Static care. Hosting is free.
+      </p>
+    </div>
+  </section>
+
+  <!-- How payment works -->
+  <section class="wrap mt-24 md:mt-28" aria-labelledby="pay-h">
+    <h2 id="pay-h" class="text-[2rem] sm:text-[2.6rem]" data-reveal>How payment works</h2>
+    <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          ['Fixed written quote', 'You know the full price, what is included and the timeline before anything starts.'],
+          [
+            `Paid in 3 parts: ${payment.advance} / ${payment.midway} / ${payment.final}`,
+            `${payment.advance}% to start, ${payment.midway}% when half the work is done, and ${payment.final}% at delivery.`,
+          ],
+          ['Running costs at actual cost', 'Domain, server and app fees are listed separately, with no markup.'],
+          [
+            'Yours after the final payment',
+            'Once the final payment is made, the code is handed over to you and we keep no copy. Your domain is in your name from day one.',
+          ],
+        ].map(([t, d], i) => (
+          <div class="border-t-2 border-ink pt-5" data-reveal style={`--i:${i}`}>
+            <dt class="text-lg font-bold">{t}</dt>
+            <dd class="mt-2 text-slate">{d}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <CallBand heading="Not sure which one you need?" text="Tell me about your business on a free 30-minute call, and I'll suggest the smallest option that does the job." />
+</Base>

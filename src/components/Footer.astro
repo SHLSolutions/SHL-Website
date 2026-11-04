@@ -1,0 +1,39 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+
+const year = new Date().getFullYear();
+const links = [...nav, { href: '/contact', label: 'Contact' }];
+---
+
+<footer class="mt-24 border-t border-line bg-surface">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_0.7fr_1.3fr]">
+    <div class="max-w-sm">
+      <Logo height={36} />
+      <p class="mt-4 text-slate">
+        Custom websites, WhatsApp messaging and AI marketing for small businesses and startups.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-sm font-bold">Pages</h2>
+      <ul class="mt-3 space-y-2">
+        {links.map((item) => <li><a href={item.href} class="text-slate hover:text-ink">{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-bold">Get in touch</h2>
+      <ul class="mt-3 space-y-2 text-slate">
+        <li><a href={`mailto:${site.email}`} class="hover:text-ink [overflow-wrap:anywhere]">{site.email}</a></li>
+        <li>{site.city}</li>
+        <li><a href={site.github} class="hover:text-ink" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-col gap-2 border-t border-line py-6 text-sm text-slate sm:flex-row sm:justify-between">
+    <p>© {year} {site.name}. Udyam-registered micro enterprise.</p>
+    <p class="flex flex-wrap gap-x-5 gap-y-1">
+      <a href="/privacy" class="inline-block py-1 hover:text-ink">Privacy policy</a>
+      <a href="/terms" class="inline-block py-1 hover:text-ink">Terms of service</a>
+    </p>
+  </div>
+</footer>

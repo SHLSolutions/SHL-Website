@@ -1,0 +1,23 @@
+---
+// The SHL Solutions logo (<SHL> SOLUTIONS) as a vector file. The master is
+// brand/logo.svg, drawn by brand/make-logo-svg.py; public/logo.svg and
+// public/logo-on-dark.svg are copies of it.
+interface Props {
+  /** Height in CSS pixels. Width follows the logo's shape. */
+  height?: number;
+  /** Use the white-letter version on dark backgrounds. */
+  onDark?: boolean;
+  /** Leave empty when the surrounding link already names the site. */
+  alt?: string;
+}
+const { height = 40, onDark = false, alt = 'SHL Solutions' } = Astro.props;
+const ratio = 1384 / 372; // logo viewBox width / height
+---
+
+<img
+  src={onDark ? '/logo-on-dark.svg' : '/logo.svg'}
+  width={Math.round(height * ratio)}
+  height={height}
+  alt={alt}
+  class="block h-auto max-w-full"
+/>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import CallBand from '../components/CallBand.astro';
+import { site, promises } from '../data/site';
+---
+
+<Base title="About" description="SHL Solutions is a one-person software studio in Virar, Maharashtra, run by a backend developer.">
+  <section class="wrap grid gap-12 pt-14 md:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+    <div class="max-w-2xl">
+      <h1 class="text-[2.5rem] sm:text-6xl">About</h1>
+      <div class="mt-8 space-y-5 text-lg">
+        <p>
+          SHL Solutions is run by a backend developer from Virar, started to build software for the businesses
+          around me: clinics, shops, restaurants, coaching classes and new startups.
+        </p>
+        <p class="text-slate">
+          Many small businesses run on phone calls, WhatsApp chats and a website nobody can update. I build the pieces
+          that tie these together: a fast website, WhatsApp messages that send themselves, and an editor the owner can
+          use from their phone.
+        </p>
+        <p class="text-slate">
+          I come from the backend side, so I care about the parts you don't see: data that's safe and backed up, payments
+          that reconcile, and systems that keep working when the business grows.
+        </p>
+      </div>
+    </div>
+
+    <aside class="self-start rounded-[var(--radius-panel)] border border-line bg-surface p-7 lg:mt-24">
+      <!-- TODO: add a photo here (square, at least 600×600, saved in src/assets). -->
+      <h2 class="text-lg">Quick facts</h2>
+      <dl class="mt-5 space-y-4">
+        <div>
+          <dt class="text-sm font-semibold text-slate">Based in</dt>
+          <dd class="font-semibold">{site.city}</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-slate">Works with</dt>
+          <dd class="font-semibold">Clients anywhere in India</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-slate">Registered as</dt>
+          <dd class="font-semibold">Udyam micro enterprise (IT services)</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-slate">Email</dt>
+          <dd><a href={`mailto:${site.email}`} class="link inline-block break-all py-2">{site.email}</a></dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="wrap mt-24" aria-labelledby="how-h">
+    <h2 id="how-h" class="text-3xl sm:text-4xl">How I work</h2>
+    <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        promises.map((p) => (
+          <div class="border-t-2 border-ink pt-5">
+            <dt class="text-lg font-bold">{p.title}</dt>
+            <dd class="mt-2 text-slate">{p.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <CallBand />
+</Base>

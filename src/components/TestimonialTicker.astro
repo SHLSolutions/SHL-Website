@@ -1,0 +1,122 @@
+---
+// Testimonial ticker: a slow, endless row of client quotes.
+// - While `testimonials` in site.ts is empty, it shows placeholder cards that
+//   are obviously placeholders (no invented quotes or names) and invite
+//   visitors to become one of the first clients.
+// - Add real quotes to `testimonials` and they replace the placeholders.
+// - Pauses on hover, tap or keyboard focus; with reduced motion it becomes a
+//   plain row you can swipe.
+import { testimonials, type Testimonial } from '../data/site';
+
+const placeholder = testimonials.length === 0;
+const placeholders: Testimonial[] = [
+  { quote: 'This space is saved for my first clients’ reviews.', name: 'Your business here', role: 'Be one of the first' },
+  { quote: 'Real reviews from real projects will appear here as work goes live.', name: 'Coming soon', role: 'First client stories' },
+  { quote: 'Want your business to be the first one featured here?', name: 'Book a free call', role: 'No obligation' },
+];
+const items = placeholder ? placeholders : testimonials;
+const show = items.length > 0;
+// Repeat short lists so the strip is always wider than a desktop screen.
+const base = items.length < 4 ? [...items, ...items] : items;
+---
+
+{
+  show && (
+    <section class="mt-24 md:mt-32" aria-labelledby="clients-h">
+      <div class="wrap">
+        <h2 id="clients-h" class="text-[2rem] sm:text-[2.6rem]" data-reveal>
+          What clients say
+        </h2>
+        {placeholder && (
+          <p class="mt-3 max-w-xl text-lg text-slate" data-reveal style="--i:1">
+            SHL Solutions is new, so reviews from my first clients are on their way.{' '}
+            <a href="/contact" class="link">Become one of them</a>.
+          </p>
+        )}
+      </div>
+
+      <div class="ticker mt-10" tabindex="0" aria-label="Client testimonials. Hover, tap or focus to pause.">
+        <ul class="track">
+          {base.map((t) => (
+            <li class:list={['card', placeholder && 'is-placeholder']}>
+              <blockquote>
+                <p class="text-[1.05rem] leading-relaxed">“{t.quote}”</p>
+              </blockquote>
+              <p class="mt-5 font-bold">{t.name}</p>
+              <p class="text-sm text-slate">{t.role}</p>
+            </li>
+          ))}
+          {/* Second copy makes the loop seamless; hidden from screen readers. */}
+          {base.map((t) => (
+            <li class:list={['card dupe', placeholder && 'is-placeholder']} aria-hidden="true">
+              <p class="text-[1.05rem] leading-relaxed">“{t.quote}”</p>
+              <p class="mt-5 font-bold">{t.name}</p>
+              <p class="text-sm text-slate">{t.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .ticker {
+    overflow: hidden;
+    padding-block: 0.5rem;
+    /* Fade the edges so cards slide in and out softly. */
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .ticker:focus-visible {
+    outline-offset: -3px;
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: ticker 60s linear infinite;
+  }
+  .ticker:hover .track,
+  .ticker:focus-within .track,
+  .ticker:active .track {
+    animation-play-state: paused;
+  }
+  .card {
+    flex: none;
+    width: min(20rem, 80vw);
+    /* Spacing as a margin (not gap) so -50% is exactly one copy and the loop has no jump. */
+    margin-right: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  /* Dashed outline: reads as "empty slot", not as a real review. */
+  .is-placeholder {
+    border-style: dashed;
+    border-width: 1.5px;
+    background: transparent;
+  }
+  @keyframes ticker {
+    to {
+      /* Move by exactly one copy of the list (half the track). */
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker {
+      overflow-x: auto;
+      mask-image: none;
+      scroll-snap-type: x mandatory;
+    }
+    .track {
+      animation: none;
+    }
+    .card {
+      scroll-snap-align: start;
+    }
+    .dupe {
+      display: none;
+    }
+  }
+</style>

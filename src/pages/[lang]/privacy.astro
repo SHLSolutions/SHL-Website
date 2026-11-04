@@ -1,0 +1,12 @@
+---
+// Translated privacy policy: /hi/privacy, /mr/privacy, /gu/privacy
+import LegalDoc from '../../components/LegalDoc.astro';
+import { legalLangs, type LegalLang } from '../../data/legal/common';
+
+export function getStaticPaths() {
+  return legalLangs.filter((l) => l !== 'en').map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as LegalLang;
+---
+
+<LegalDoc page="privacy" lang={lang} />

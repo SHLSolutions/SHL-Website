@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Message sent" noindex>
+  <section class="wrap max-w-2xl py-24 md:py-32">
+    <h1 class="text-[2.5rem] sm:text-5xl">Message sent</h1>
+    <p class="mt-5 text-lg text-slate">
+      Thanks for getting in touch. {site.replyPromise} If it's urgent, email
+      <a href={`mailto:${site.email}`} class="link">{site.email}</a>.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="/work" class="btn btn-quiet">See the kind of work I do</a>
+      <a href="/" class="btn btn-quiet">Back to home</a>
+    </div>
+  </section>
+</Base>

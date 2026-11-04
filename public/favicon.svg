@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="SHL Solutions">
+  <title>SHL Solutions</title>
+  <defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="194" x2="0" y2="477">
+    <stop offset="0" stop-color="#0092ff"/><stop offset=".45" stop-color="#0068f7"/>
+    <stop offset=".75" stop-color="#003bc4"/><stop offset="1" stop-color="#001a94"/>
+  </linearGradient></defs>
+  <rect width="1000" height="1000" rx="220" fill="#fff"/>
+  <g transform="translate(-298.5 165.1) scale(0.99379)">
+    <path fill="url(#b)" d="M546.7 200.8Q554 194 564.0 194.0L584.0 194.0Q594 194 594.0 204.0L594.0 234.0Q594 240 589.6 244.1L493.9 334.3Q491 337 494.0 339.7L589.6 427.0Q594 431 594.0 437.0L594.0 467.0Q594 477 584.0 477.0L564.0 477.0Q554 477 546.6 470.2L407.6 343.1Q401 337 407.6 330.9Z"/>
+    <path fill="url(#b)" transform="translate(-563 0)" d="M1762.4 330.9Q1769 337 1762.4 343.1L1623.4 470.2Q1616 477 1606.0 477.0L1586.0 477.0Q1576 477 1576.0 467.0L1576.0 437.0Q1576 431 1580.4 427.0L1676.0 339.7Q1679 337 1676.1 334.3L1580.4 244.1Q1576 240 1576.0 234.0L1576.0 204.0Q1576 194 1586.0 194.0L1606.0 194.0Q1616 194 1623.3 200.8Z"/>
+    <path fill="#06080c" transform="translate(0 16.5)" d="M930 198V256H741V288H865A74 77 0 0 1 939 365A74 78 0 0 1 865 443H668V385H871V346H741A73 74 0 0 1 668 272A73 74 0 0 1 741 198Z"/>
+  </g>
+</svg>

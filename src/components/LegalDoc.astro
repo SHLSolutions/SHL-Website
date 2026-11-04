@@ -1,0 +1,191 @@
+---
+// Renders a legal document (privacy policy or terms) in one language, with a
+// language switcher at the top. Each language has its own URL:
+// /privacy, /hi/privacy, /mr/privacy, /gu/privacy (same for /terms).
+import '@fontsource-variable/noto-sans-devanagari';
+import '@fontsource-variable/noto-sans-gujarati';
+import Base from '../layouts/Base.astro';
+import { htmlLang, langNames, legalLangs, legalPath, ui, type Block, type LegalLang } from '../data/legal/common';
+import { privacyDoc } from '../data/legal/privacy';
+import { termsDoc } from '../data/legal/terms';
+
+interface Props {
+  page: 'privacy' | 'terms';
+  lang: LegalLang;
+}
+const { page, lang } = Astro.props;
+const doc = page === 'privacy' ? privacyDoc(lang) : termsDoc(lang);
+const t = ui[lang];
+const alternates = [
+  ...legalLangs.map((l) => ({ hreflang: htmlLang[l], href: legalPath(page, l) })),
+  { hreflang: 'x-default', href: legalPath(page, 'en') },
+];
+
+// SECURITY: set:html below inserts raw HTML. That's safe ONLY because every
+// string comes from our own files in src/data/legal at build time.
+// Never pass anything a visitor typed (form input, URL params) into it.
+const kind = (b: Block) => (typeof b === 'string' ? 'p' : 'h3' in b ? 'h3' : 'ul' in b ? 'ul' : 'ol');
+---
+
+<Base title={doc.title} description={doc.description} lang={htmlLang[lang]} alternates={alternates}>
+  <article class="wrap pt-14 md:pt-20" lang={htmlLang[lang]}>
+    <header class="max-w-[68ch]">
+      <nav aria-label={t.switcher} class="mb-8">
+        <p class="mb-2 text-sm font-semibold text-slate" lang={htmlLang[lang]}>{t.switcher}</p>
+        <ul class="flex flex-wrap gap-2">
+          {
+            legalLangs.map((l) => (
+              <li>
+                <a
+                  href={legalPath(page, l)}
+                  hreflang={htmlLang[l]}
+                  lang={htmlLang[l]}
+                  aria-current={l === lang ? 'page' : undefined}
+                  class="lang-btn"
+                >
+                  {langNames[l]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <h1 class="text-[2.4rem] sm:text-5xl">{doc.title}</h1>
+      <p class="mt-4 text-slate">{t.updated}: {t.date}</p>
+      {
+        lang !== 'en' && (
+          <p class="mt-4 rounded-xl border border-line bg-surface px-4 py-3 text-[0.95rem] text-slate">
+            {t.translated}{' '}
+            <a href={legalPath(page, 'en')} class="link" lang="en">
+              {t.readEnglish}
+            </a>
+          </p>
+        )
+      }
+    </header>
+
+    <div class:list={['legal mt-10 max-w-[68ch]', lang !== 'en' && 'indic']}>
+      <div class="summary">
+        <p><b>{t.summary}</b></p>
+        <ul>{doc.summary.map((s) => <li set:html={s} />)}</ul>
+      </div>
+
+      {
+        doc.sections.map((s) => (
+          <section>
+            <h2>{s.h}</h2>
+            {s.blocks.map((b) => {
+              const k = kind(b);
+              if (k === 'p') return <p set:html={b as string} />;
+              if (k === 'h3') return <h3 set:html={(b as { h3: string }).h3} />;
+              if (k === 'ul') return <ul>{(b as { ul: string[] }).ul.map((i) => <li set:html={i} />)}</ul>;
+              return <ol>{(b as { ol: string[] }).ol.map((i) => <li set:html={i} />)}</ol>;
+            })}
+          </section>
+        ))
+      }
+
+      {
+        doc.footer && (
+          <section>
+            <h2>{t.contact}</h2>
+            {doc.footer.map((b) => <p set:html={b as string} />)}
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Base>
+
+<style>
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    font-weight: 600;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .lang-btn:hover {
+    border-color: var(--color-ink);
+  }
+  .lang-btn[aria-current='page'] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
+
+  .legal :global(h2) {
+    margin-top: 2.75rem;
+    font-size: 1.5rem;
+    scroll-margin-top: 6rem;
+  }
+  .legal :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.15rem;
+  }
+  .legal :global(p),
+  .legal :global(ul),
+  .legal :global(ol) {
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+  .legal :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal :global(ol) {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .legal :global(li ol) {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal :global(li + li) {
+    margin-top: 0.45rem;
+  }
+  .legal :global(a) {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .legal :global(.summary) {
+    padding: 1.25rem 1.4rem;
+    border-radius: 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+  .legal :global(.summary > :first-child) {
+    margin-top: 0;
+  }
+  .legal :global(.summary ul) {
+    margin-top: 0.6rem;
+  }
+
+  /* Devanagari and Gujarati have taller letters with marks above and below the
+     line, so they need more line height and no tight heading tracking. */
+  .indic :global(p),
+  .indic :global(li) {
+    line-height: 1.9;
+  }
+  .indic :global(h2),
+  .indic :global(h3) {
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+  :global(article[lang='hi-IN'] h1),
+  :global(article[lang='mr-IN'] h1),
+  :global(article[lang='gu-IN'] h1) {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+</style>

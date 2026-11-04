@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+/* Design tokens. Change colours here, not in components. */
+@theme {
+  --color-paper: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-slate: #4f5a73; /* body-secondary text: 6.6:1 on paper */
+  --color-line: #dfe3ec;
+  --color-brand: #4f46e5; /* actions and links */
+  --color-brand-deep: #3730a3;
+  --color-brand-soft: #eceafd;
+  --color-cyan: #06b6d4;
+  --color-rose: #f43f5e;
+  --color-chat: #e7f6ee; /* incoming-message bubble in the hero demo */
+
+  --font-sans: "Manrope Variable", "Noto Sans Devanagari Variable", "Noto Sans Gujarati Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-panel: 1.25rem;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    font-weight: 800;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a,
+  button,
+  summary,
+  label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease,
+      transform 120ms ease;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-deep);
+  }
+  .btn-quiet {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-line);
+  }
+  .btn-quiet:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+
+  .link {
+    color: var(--color-brand);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--color-brand) 35%, transparent);
+  }
+  .link:hover {
+    text-decoration-color: var(--color-brand);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-line);
+    font: inherit;
+    color: inherit;
+    scroll-margin-top: 8rem; /* keep the label visible below the sticky header on focus */
+  }
+  .field:focus {
+    border-color: var(--color-brand);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-brand-soft);
+  }
+}
+
+/* Scroll reveal. The .reveal class is only added by the script in Base.astro,
+   so if JavaScript fails or motion is reduced, content is simply visible. */
+.reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

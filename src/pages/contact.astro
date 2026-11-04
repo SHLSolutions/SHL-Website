@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services, whatsappNumber, whatsappLink } from '../data/site';
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const missingKey = !accessKey;
+const whatsappHref = whatsappLink('Hi, I found SHL Solutions online and would like to talk about a project.');
+// The "Send on WhatsApp" button shows once a number is set. In `npm run dev`
+// it also shows without one, so you can see it.
+const showWaButton = Boolean(whatsappNumber) || import.meta.env.DEV;
+
+// Length limits, enforced by the browser and again in the script.
+const max = { name: 80, business: 100, email: 120, phone: 20, message: 2000 };
+---
+
+<Base title="Contact" description="Book a free 30-minute call with SHL Solutions about your website, WhatsApp automation or web app.">
+  <section class="wrap grid gap-12 pt-14 md:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <div>
+      <h1 class="text-[2.5rem] sm:text-6xl">Book a free call</h1>
+      <p class="mt-5 max-w-md text-lg text-slate">
+        Tell me a little about your business and what you need. {site.replyPromise} We'll set up a 30-minute call at a
+        time that suits you.
+      </p>
+
+      <ul class="mt-10 space-y-5">
+        <li>
+          <p class="text-sm font-semibold text-slate">Email</p>
+          <a href={`mailto:${site.email}`} class="link break-all text-lg">{site.email}</a>
+        </li>
+        {
+          whatsappHref && (
+            <li>
+              <p class="text-sm font-semibold text-slate">WhatsApp</p>
+              <a href={whatsappHref} class="link text-lg" target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </a>
+            </li>
+          )
+        }
+        <li>
+          <p class="text-sm font-semibold text-slate">Location</p>
+          <p class="text-lg font-semibold">{site.city}. Working with clients across India.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rounded-[var(--radius-panel)] border border-line bg-surface p-6 sm:p-9">
+      {
+        missingKey && import.meta.env.DEV && (
+          <p class="mb-6 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-800">
+            Dev note: PUBLIC_WEB3FORMS_KEY is not set, so this form will not send. Copy .env.example to .env and add
+            the key.
+          </p>
+        )
+      }
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="grid gap-5">
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value="New enquiry from shlsolutions.co.in" />
+        <input type="hidden" name="from_name" value="SHL Solutions website" />
+        <input type="hidden" name="redirect" value={`${site.url}/thanks`} />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="name" class="mb-1.5 block font-semibold">Your name</label>
+            <input id="name" name="name" type="text" required maxlength={max.name} aria-describedby="name-err" autocomplete="name" class="field" />
+            <p class="err mt-1.5 hidden text-sm font-semibold text-rose-700" data-for="name" id="name-err">Enter your name.</p>
+          </div>
+          <div>
+            <label for="business" class="mb-1.5 block font-semibold">Business name <span class="font-normal text-slate">(optional)</span></label>
+            <input id="business" name="business" type="text" maxlength={max.business} autocomplete="organization" class="field" />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="email" class="mb-1.5 block font-semibold">Email</label>
+            <input id="email" name="email" type="email" required maxlength={max.email} aria-describedby="email-err" autocomplete="email" class="field" />
+            <p class="err mt-1.5 hidden text-sm font-semibold text-rose-700" data-for="email" id="email-err">Enter an email address like name@example.com.</p>
+          </div>
+          <div>
+            <label for="phone" class="mb-1.5 block font-semibold">Phone or WhatsApp <span class="font-normal text-slate">(optional)</span></label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              maxlength={max.phone}
+              pattern="[0-9+ \(\)\-]{7,20}"
+              aria-describedby="phone-err"
+              autocomplete="tel"
+              inputmode="tel"
+              class="field"
+            />
+            <p class="err mt-1.5 hidden text-sm font-semibold text-rose-700" data-for="phone" id="phone-err">Use digits only, like 98765 43210.</p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="mb-2 font-semibold">What do you need? <span class="font-normal text-slate">(pick any)</span></legend>
+          <div class="flex flex-wrap gap-2">
+            {
+              services.map((s) => (
+                <label class="chip">
+                  <input type="checkbox" name="needs[]" value={s.title} class="peer sr-only" />
+                  <span>{s.title}</span>
+                </label>
+              ))
+            }
+            <label class="chip">
+              <input type="checkbox" name="needs[]" value="Online store" class="peer sr-only" />
+              <span>Online store</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="needs[]" value="Not sure yet" class="peer sr-only" />
+              <span>Not sure yet</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="message" class="mb-1.5 block font-semibold">Tell me about the project</label>
+          <textarea id="message" name="message" required maxlength={max.message} rows="5" class="field resize-y" aria-describedby="message-help message-err"></textarea>
+          <p id="message-help" class="mt-1.5 text-sm text-slate">What does the business do, and what should the website or tool help with?</p>
+          <p class="err mt-1.5 hidden text-sm font-semibold text-rose-700" data-for="message" id="message-err">Add a few words about the project.</p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <button type="submit" class="btn btn-primary">Send by email</button>
+          {
+            showWaButton && (
+              <button type="button" id="wa-send" class="btn btn-wa" data-wa={whatsappNumber}>
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.3.6 4.5 1.8 6.4L3.5 28.5l6.5-1.7c1.8 1 3.9 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.4S22.9 3.5 16 3.5z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </svg>
+                Send on WhatsApp
+              </button>
+            )
+          }
+        </div>
+        <p id="form-status" class="text-[0.95rem] font-semibold" role="status" aria-live="polite"></p>
+        <p class="text-sm text-slate">
+          {showWaButton && 'Pick one: email goes to our inbox, WhatsApp opens a chat with your message ready to send. '}
+          I only use these details to reply to you about your project. See the
+          <a href="/privacy" class="link">privacy policy</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-line);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .chip span:hover {
+    border-color: var(--color-ink);
+  }
+  .chip input:checked + span {
+    background: var(--color-brand-soft);
+    border-color: var(--color-brand);
+    color: var(--color-brand-deep);
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  .btn-wa {
+    background: #1fa855;
+    color: #fff;
+  }
+  .btn-wa:hover {
+    background: #178a45;
+  }
+</style>
+
+<script>
+  // SECURITY NOTES
+  // - Everything the visitor types is treated as plain text. We only ever put it
+  //   into textContent, a JSON body, or encodeURIComponent(). Never innerHTML.
+  // - The WhatsApp link always starts with the fixed https://wa.me/ address and
+  //   the number is re-checked here (digits only), so it can't be redirected.
+  // - Without JavaScript the form still posts normally to Web3Forms.
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  const waButton = document.getElementById('wa-send') as HTMLButtonElement | null;
+
+  const LIMITS: Record<string, number> = { name: 80, business: 100, email: 120, phone: 20, message: 2000 };
+
+  /** Trimmed, length-limited value of a field. Plain text only. */
+  const value = (f: HTMLFormElement, name: string) => {
+    const el = f.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+    return (el?.value ?? '').trim().slice(0, LIMITS[name] ?? 200);
+  };
+
+  const setStatus = (text: string, isError = false) => {
+    if (!status) return;
+    status.textContent = text; // textContent: never parsed as HTML
+    status.classList.toggle('text-rose-700', isError);
+  };
+
+  if (form && status) {
+    form.noValidate = true;
+
+    // Links like /contact?need=AI%20marketing pre-select that option.
+    // The value is only compared with our own option values, never inserted into the page.
+    const need = new URLSearchParams(window.location.search).get('need');
+    if (need) {
+      form.querySelectorAll<HTMLInputElement>('input[name="needs[]"]').forEach((box) => {
+        if (box.value === need) box.checked = true;
+      });
+    }
+
+    const check = (id: string) => {
+      const input = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`)!;
+      const err = form.querySelector<HTMLElement>(`.err[data-for="${id}"]`)!;
+      const optional = !input.required;
+      const empty = input.value.trim() === '';
+      // Phone is checked here too, so it never relies on the browser's pattern support.
+      const phoneOk = id !== 'phone' || /^[0-9+ ()-]{7,20}$/.test(input.value.trim());
+      const ok = optional && empty ? true : !empty && input.checkValidity() && phoneOk;
+      err.classList.toggle('hidden', ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    };
+
+    ['name', 'email', 'phone', 'message'].forEach((id) => {
+      form.querySelector(`#${id}`)?.addEventListener('blur', () => check(id));
+    });
+
+    const firstInvalid = (ids: string[]) => {
+      const bad = ids.filter((id) => !check(id));
+      if (bad.length) form.querySelector<HTMLElement>(`#${bad[0]}`)?.focus();
+      return bad.length > 0;
+    };
+
+    const selectedNeeds = () =>
+      Array.from(form.querySelectorAll<HTMLInputElement>('input[name="needs[]"]:checked'))
+        .map((b) => b.value)
+        .join(', ');
+
+    // ---- Send by email (Web3Forms) ----------------------------------------
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (firstInvalid(['name', 'email', 'phone', 'message'])) return;
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      setStatus('');
+
+      try {
+        const body = {
+          access_key: value(form, 'access_key'),
+          subject: value(form, 'subject'),
+          from_name: value(form, 'from_name'),
+          botcheck: (form.elements.namedItem('botcheck') as HTMLInputElement).checked,
+          name: value(form, 'name'),
+          business: value(form, 'business'),
+          email: value(form, 'email'),
+          phone: value(form, 'phone'),
+          needs: selectedNeeds(),
+          message: value(form, 'message'),
+        };
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error('Send failed');
+        window.location.assign('/thanks');
+      } catch {
+        setStatus('The message did not send. Check your connection and try again, or use WhatsApp or email instead.', true);
+        button.disabled = false;
+        button.textContent = 'Send by email';
+      }
+    });
+
+    // ---- Send on WhatsApp -------------------------------------------------
+    waButton?.addEventListener('click', () => {
+      const number = (waButton.dataset.wa ?? '').trim();
+      if (!/^[1-9]\d{9,14}$/.test(number)) {
+        setStatus('WhatsApp is not connected yet. Please send by email instead.', true);
+        return;
+      }
+      // WhatsApp only needs a name and a message; email is optional here.
+      if (firstInvalid(['name', 'phone', 'message'])) return;
+      setStatus('');
+
+      const lines: string[] = ['Hi SHL Solutions, I would like to talk about a project.', '', `Name: ${value(form, 'name')}`];
+      if (value(form, 'business')) lines.push(`Business: ${value(form, 'business')}`);
+      if (value(form, 'email')) lines.push(`Email: ${value(form, 'email')}`);
+      if (selectedNeeds()) lines.push(`Interested in: ${selectedNeeds()}`);
+      lines.push('', value(form, 'message'));
+
+      // Fixed address + digits-only number + fully encoded text.
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.location.assign(url);
+    });
+  }
+</script>
