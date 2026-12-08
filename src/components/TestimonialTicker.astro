@@ -6,18 +6,14 @@
 // - Add real quotes to `testimonials` and they replace the placeholders.
 // - Pauses on hover, tap or keyboard focus; with reduced motion it becomes a
 //   plain row you can swipe.
-import { testimonials, type Testimonial } from '../data/site';
+import { testimonials } from '../data/site';
 
-const placeholder = testimonials.length === 0;
-const placeholders: Testimonial[] = [
-  { quote: 'This space is saved for my first clients’ reviews.', name: 'Your business here', role: 'Be one of the first' },
-  { quote: 'Real reviews from real projects will appear here as work goes live.', name: 'Coming soon', role: 'First client stories' },
-  { quote: 'Want your business to be the first one featured here?', name: 'Book a free call', role: 'No obligation' },
-];
-const items = placeholder ? placeholders : testimonials;
+// Only show the ticker once real client testimonials are added in site.ts.
+const items = testimonials;
 const show = items.length > 0;
 // Repeat short lists so the strip is always wider than a desktop screen.
-const base = items.length < 4 ? [...items, ...items] : items;
+const base = items.length < 4 && items.length > 0 ? [...items, ...items] : items;
+const placeholder = false;
 ---
 
 {

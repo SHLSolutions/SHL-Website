@@ -10,16 +10,17 @@ const months = c.years * 12;
 const inr = (n: number) => '₹' + (Math.round(n / 100) * 100).toLocaleString('en-IN');
 
 // Same maths as the browser script, so the no-JS version shows real numbers.
-function calc(sales: number, theme: boolean) {
+function calc(sales: number, theme: boolean, care: boolean) {
   const shopStart = c.shopify.setup + (theme ? c.shopify.premiumTheme : 0);
   const shopMonth = c.shopify.plan + c.shopify.apps + (sales * c.shopify.feePct) / 100;
   const shop = shopStart + months * shopMonth;
-  const custom = c.custom.build + months * c.custom.server;
-  const gap = shopMonth - c.custom.server;
+  const customMonth = c.custom.server + (care ? c.custom.care : 0);
+  const custom = c.custom.build + months * customMonth;
+  const gap = shopMonth - customMonth;
   const even = gap > 0 ? Math.ceil((c.custom.build - shopStart) / gap) : Infinity;
   return { shopStart, shop, custom, even };
 }
-const d = calc(c.sales.start, true);
+const d = calc(c.sales.start, true, false);
 const steps = [25000, 50000, 75000, 100000, 150000, 200000, 250000, 300000, 400000, 500000];
 const max = (steps.find((st) => st * 4 >= Math.max(d.shop, d.custom)) ?? 500000) * 4;
 const short = (n: number) => (n >= 100000 ? `₹${+(n / 100000).toFixed(2)}L` : n ? `₹${Math.round(n / 1000)}k` : '₹0');
@@ -32,7 +33,7 @@ const evenText = (even: number) =>
     : `With these numbers, Shopify stays cheaper for the first ${c.years} years.`;
 ---
 
-<section id="shopify-or-custom" class="wrap mt-24 md:mt-32" aria-labelledby="cmp-h">
+<section id="shopify-or-custom" class="wrap mt-16 md:mt-24" aria-labelledby="cmp-h">
   <div class="max-w-2xl" data-reveal>
     <h2 id="cmp-h" class="text-[2rem] sm:text-[2.6rem]">Shopify or a custom store?</h2>
     <p class="mt-4 text-lg text-slate">
@@ -112,6 +113,10 @@ const evenText = (even: number) =>
         <input id="cmp-theme" type="checkbox" checked class="size-5 accent-[var(--color-brand)]" />
         <span>Shopify with a premium theme (one-time {inr(c.shopify.premiumTheme)})</span>
       </label>
+      <label class="mt-1 flex min-h-11 items-center gap-3">
+        <input id="cmp-care" type="checkbox" class="size-5 accent-[var(--color-brand)]" />
+        <span>Include my monthly Store care plan ({inr(c.custom.care)}/month) on the custom store</span>
+      </label>
 
       <p class="mt-4 rounded-xl bg-brand-soft px-4 py-3 font-semibold text-brand-deep" data-out="even" aria-live="polite">
         {evenText(d.even)}
@@ -119,10 +124,10 @@ const evenText = (even: number) =>
     </div>
   </div>
 
-  <p class="mt-6 max-w-3xl text-sm text-slate" data-reveal>
-    How this is worked out: Shopify Basic plan on yearly billing plus 18% GST, our ₹30,000 Shopify build, about
+  <p class="mt-6 max-w-3xl text-[0.95rem] text-slate" data-reveal>
+    How this is worked out: Shopify Basic plan on yearly billing plus 18% GST, my ₹30,000 Shopify build, about
     {inr(c.shopify.apps)} a month for apps, and Shopify's {c.shopify.feePct}% fee on prepaid orders (cash on delivery has
-    no fee). Custom: the ₹1,00,000 build and {inr(c.custom.server)} a month for the server. Payment-gateway fees (about 2%)
+    no fee). Custom: the ₹1,00,000 build and {inr(c.custom.server)} a month for the server (plus optional {inr(c.custom.care)}/month Store care if ticked above). Payment-gateway fees (about 2%)
     are the same on both, so they're left out. Shopify prices checked {c.checked}. This is a guide, not a quote. Shopify
     is the right choice for many shops, and I build those too.
   </p>
@@ -185,7 +190,8 @@ const evenText = (even: number) =>
     align-items: center;
     gap: 0.5rem;
     height: 0;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
+    font-weight: 600;
     color: var(--color-slate);
     font-variant-numeric: tabular-nums;
   }
@@ -256,7 +262,8 @@ const evenText = (even: number) =>
     display: flex;
     justify-content: space-between;
     margin-top: 0.5rem;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
+    font-weight: 600;
     color: var(--color-slate);
   }
 
@@ -280,6 +287,7 @@ const evenText = (even: number) =>
     const months: number = c.months;
     const sales = box.querySelector<HTMLInputElement>('#cmp-sales')!;
     const theme = box.querySelector<HTMLInputElement>('#cmp-theme')!;
+    const care = box.querySelector<HTMLInputElement>('#cmp-care')!;
     const out = (k: string) => box.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
     const shopPath = box.querySelector<SVGPathElement>('.l-shop')!;
     const customPath = box.querySelector<SVGPathElement>('.l-custom')!;
@@ -297,9 +305,10 @@ const evenText = (even: number) =>
       const s = Number(sales.value) || 0;
       const shopStart = c.shopify.setup + (theme.checked ? c.shopify.premiumTheme : 0);
       const shopMonth = c.shopify.plan + c.shopify.apps + (s * c.shopify.feePct) / 100;
+      const customMonth = c.custom.server + (care.checked ? c.custom.care : 0);
       const shopAt = (m: number) => shopStart + m * shopMonth;
-      const customAt = (m: number) => c.custom.build + m * c.custom.server;
-      const gap = shopMonth - c.custom.server;
+      const customAt = (m: number) => c.custom.build + m * customMonth;
+      const gap = shopMonth - customMonth;
       const even = gap > 0 ? Math.ceil((c.custom.build - shopStart) / gap) : Infinity;
 
       // Y scale: 4 gridlines at the smallest tidy step that fits the biggest 3-year total.
@@ -336,6 +345,7 @@ const evenText = (even: number) =>
 
     sales.addEventListener('input', render);
     theme.addEventListener('change', render);
+    care.addEventListener('change', render);
     render();
 
     // Scroll draws the 3 years: lines grow month by month, totals count up.

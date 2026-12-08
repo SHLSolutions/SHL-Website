@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const rateCard = [
+  { cat: 'Hair', name: 'Haircut & blow dry', time: '45 mins', price: '₹450' },
+  { cat: 'Hair', name: 'Root touch-up & wash', time: '60 mins', price: '₹1,100' },
+  { cat: 'Skin', name: 'Cleanup & de-tan', time: '45 mins', price: '₹750' },
+  { cat: 'Skin', name: 'Bridal glow facial', time: '75 mins', price: '₹1,800' },
+  { cat: 'Nails', name: 'Gel manicure', time: '45 mins', price: '₹650' },
+  { cat: 'Nails', name: 'Spa pedicure', time: '50 mins', price: '₹700' },
+];
+---
+
+<Base
+  title="Ananya Hair & Beauty — Sample Demo"
+  description="Interactive sample salon website with rate card filter, built by SHL Solutions."
+  noindex
+>
+  <div class="border-b border-line bg-brand-soft">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+      <p class="font-semibold text-brand-deep">
+        Sample project by SHL Solutions — fictional salon for demonstration.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="/demos" class="link py-1">← Back to Demos</a>
+        <a href="/contact?need=Websites%20in%20days" class="btn btn-primary !min-h-9 !px-4 !text-sm">Build one like this</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap pt-10 md:pt-14">
+    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-sm font-bold text-brand">
+      Open Tue–Sun, 10:30 am – 8:30 pm
+    </p>
+    <h1 class="mt-4 text-[2.2rem] sm:text-5xl">Ananya Hair &amp; Beauty</h1>
+    <p class="mt-3 max-w-2xl text-lg text-slate">
+      Clear rate card, transparent timings, and zero surprises at the counter. Filter services below or pick a slot.
+    </p>
+  </section>
+
+  <section class="wrap mt-10 mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-2xl">Rate card</h2>
+      <div class="flex flex-wrap gap-2" id="salon-filters">
+        {
+          ['All', 'Hair', 'Skin', 'Nails'].map((cat, idx) => (
+            <button
+              type="button"
+              data-cat={cat}
+              class:list={[
+                'cat-btn rounded-full border px-4 py-2 text-sm font-bold transition-colors',
+                idx === 0 ? 'border-brand bg-brand text-white' : 'border-line bg-surface text-ink',
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="salon-list">
+      {
+        rateCard.map((s) => (
+          <article data-item-cat={s.cat} class="rounded-[var(--radius-panel)] border border-line bg-surface p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand">{s.cat}</p>
+            <h3 class="mt-1 text-xl">{s.name}</h3>
+            <div class="mt-4 flex items-baseline justify-between border-t border-line pt-3">
+              <span class="text-sm font-semibold text-slate">{s.time}</span>
+              <span class="text-lg font-extrabold text-ink">{s.price}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.cat-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-item-cat]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat ?? 'All';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-brand', active);
+        b.classList.toggle('bg-brand', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-line', !active);
+        b.classList.toggle('bg-surface', !active);
+        b.classList.toggle('text-ink', !active);
+      });
+      cards.forEach((c) => {
+        const show = cat === 'All' || c.dataset.itemCat === cat;
+        c.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

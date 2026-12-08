@@ -5,24 +5,24 @@ import OfferShowcase from '../components/OfferShowcase.astro';
 import CallBand from '../components/CallBand.astro';
 import TestimonialTicker from '../components/TestimonialTicker.astro';
 import StoreCompare from '../components/StoreCompare.astro';
-import { moreServices, steps, promises, projects, site } from '../data/site';
+import { moreServices, steps, promises, projects, shlBook, site } from '../data/site';
 ---
 
 <Base>
   <!-- Hero -->
-  <section class="wrap grid items-center gap-12 pb-8 pt-10 md:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+  <section class="wrap grid items-center gap-10 pb-8 pt-8 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-12">
     <div class="max-w-2xl">
-      <h1 class="text-[2.35rem] min-[400px]:text-[2.6rem] sm:text-[3.4rem] lg:text-[3.6rem]">
+      <h1 class="text-[2.35rem] min-[400px]:text-[2.6rem] sm:text-[3.3rem] lg:text-[3.5rem]">
         Your website, your WhatsApp and your content, working together.
       </h1>
-      <p class="mt-6 text-lg text-slate sm:text-xl">
-        SHL Solutions is a software studio in Virar. I build custom websites for small businesses
+      <p class="mt-5 text-lg text-slate sm:text-xl">
+        SHL Solutions is a one-person software studio in Virar. I build custom websites for small businesses
         and startups, connect them to WhatsApp so no customer message is ignored, and give you an editor to change your
         content yourself.
       </p>
-      <div class="mt-9 flex flex-wrap gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-5">
         <a href="/contact" class="btn btn-primary">Book a free call</a>
-        <a href="#offers-h" class="btn btn-quiet">See what I build</a>
+        <a href="#offers-h" class="link py-2">See what I build</a>
       </div>
     </div>
     <HeroDemo />
@@ -32,7 +32,7 @@ import { moreServices, steps, promises, projects, site } from '../data/site';
   <OfferShowcase />
 
   <!-- Smaller services -->
-  <section class="wrap mt-24 md:mt-32" aria-labelledby="more-h">
+  <section class="wrap mt-16 md:mt-24" aria-labelledby="more-h">
     <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <div data-reveal>
         <h2 id="more-h" class="text-[1.75rem] sm:text-3xl">Also on request</h2>
@@ -57,13 +57,13 @@ import { moreServices, steps, promises, projects, site } from '../data/site';
   <StoreCompare />
 
   <!-- Process: a real sequence, so numbered -->
-  <section class="mt-24 bg-surface py-20 md:mt-32 md:py-28" aria-labelledby="process-h">
+  <section class="mt-16 bg-surface py-16 md:mt-24 md:py-22" aria-labelledby="process-h">
     <div class="wrap">
       <h2 id="process-h" class="max-w-2xl text-[2rem] sm:text-[2.6rem]" data-reveal>How a project runs</h2>
-      <p class="mt-4 max-w-xl text-lg text-slate" data-reveal style="--i:1">
+      <p class="mt-3 max-w-xl text-lg text-slate" data-reveal style="--i:1">
         Clear steps, a fixed price, and you can see progress every week.
       </p>
-      <ol class="mt-12 grid gap-9 md:mt-14 md:grid-cols-5 md:gap-6">
+      <ol class="mt-10 grid gap-8 md:mt-12 md:grid-cols-5 md:gap-6">
         {
           steps.map((step, i) => (
             <li class="relative pl-12 md:pl-0 md:pt-10" data-reveal style={`--i:${i}`}>
@@ -81,26 +81,47 @@ import { moreServices, steps, promises, projects, site } from '../data/site';
     </div>
   </section>
 
-  <!-- Work preview -->
-  <section class="wrap mt-24 md:mt-32" aria-labelledby="work-h">
+  <!-- Demos & shl-book preview -->
+  <section class="wrap mt-16 md:mt-24" aria-labelledby="demos-h">
     <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-      <h2 id="work-h" class="text-[2rem] sm:text-[2.6rem]">The kind of work I do</h2>
-      <a href="/work" class="link inline-block py-2">See all projects</a>
+      <div>
+        <h2 id="demos-h" class="text-[2rem] sm:text-[2.6rem]">Demos &amp; products</h2>
+        <p class="mt-2 max-w-xl text-slate">In-house software I am building alongside clickable sample sites you can try right now.</p>
+      </div>
+      <a href="/demos" class="link inline-block py-2">See all demos</a>
     </div>
-    <div class="mt-10 grid gap-5 md:grid-cols-3 md:gap-6">
+
+    <!-- shl-book product card -->
+    <a
+      href="/demos#shlbook-h"
+      class="group mt-8 flex flex-col justify-between gap-5 rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-brand md:flex-row md:items-center md:p-7"
+      data-reveal
+    >
+      <div class="max-w-2xl">
+        <p class="inline-block rounded-full bg-brand-soft px-3 py-0.5 text-xs font-bold text-brand-deep">{shlBook.kind}</p>
+        <h3 class="mt-2 text-2xl group-hover:text-brand">{shlBook.name} — {shlBook.headline}</h3>
+        <p class="mt-2 text-slate">{shlBook.summary}</p>
+      </div>
+      <span class="link shrink-0 self-start md:self-center">Read more →</span>
+    </a>
+
+    <div class="mt-5 grid gap-5 md:grid-cols-3 md:gap-6">
       {
         projects.map((p, i) => (
           <a
-            href={`/work#${p.slug}`}
-            class="group block rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-ink"
+            href={p.demoHref ?? `/demos#${p.slug}`}
+            class="group flex flex-col rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-ink"
             data-reveal
             style={`--i:${i}`}
           >
             <span class="block h-1.5 w-12 rounded-full" style={`background:${p.accent}`} aria-hidden="true" />
-            <p class="mt-5 text-sm font-semibold text-slate">{p.kind}</p>
+            <p class="mt-4 text-sm font-semibold text-slate">{p.kind}</p>
             <h3 class="mt-1 text-xl group-hover:text-brand">{p.client}</h3>
-            <p class="mt-3 text-slate">{p.result}</p>
-            {p.sample && <p class="mt-5 text-sm text-slate">Example project</p>}
+            <p class="mt-2.5 text-slate">{p.result}</p>
+            <p class="mt-auto pt-5 flex items-center justify-between text-sm font-bold">
+              <span class="text-slate">{p.sample ? 'Sample project' : 'Live project'}</span>
+              <span class="text-brand group-hover:underline">Try demo →</span>
+            </p>
           </a>
         ))
       }
@@ -109,15 +130,35 @@ import { moreServices, steps, promises, projects, site } from '../data/site';
 
   <TestimonialTicker />
 
-  <!-- Why work with me -->
-  <section class="wrap mt-24 md:mt-32" aria-labelledby="why-h">
-    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <h2 id="why-h" class="text-[2rem] sm:text-[2.6rem]" data-reveal>Why work with a one-person studio</h2>
-      <dl class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+  <!-- Developer trust section + Why work with a one-person studio -->
+  <section class="wrap mt-16 md:mt-24" aria-labelledby="why-h">
+    <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div data-reveal>
+        <h2 id="why-h" class="text-[2rem] sm:text-[2.6rem]">Why work with a one-person studio</h2>
+        <div class="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-5">
+          <div class="flex items-center gap-4">
+            <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-lg font-extrabold text-brand-deep" aria-hidden="true">
+              SHL
+            </div>
+            <div>
+              <p class="font-extrabold text-ink">Based in {site.city}</p>
+              <p class="text-sm font-semibold text-slate">Udyam-registered micro enterprise</p>
+            </div>
+          </div>
+          <p class="mt-4 text-[0.95rem] text-slate">
+            I am a backend developer building practical websites, WhatsApp tools, and billing software for businesses across India.
+          </p>
+          <p class="mt-3 text-sm font-semibold text-slate">
+            Direct email: <a href={`mailto:${site.email}`} class="link">{site.email}</a>
+          </p>
+        </div>
+      </div>
+
+      <dl class="grid gap-x-10 gap-y-8 self-start sm:grid-cols-2">
         {
           promises.map((p, i) => (
             <div data-reveal style={`--i:${i % 2}`}>
-              <dt class="text-lg font-bold">{p.title}</dt>
+              <dt class="text-lg font-bold text-ink">{p.title}</dt>
               <dd class="mt-2 text-slate">{p.text}</dd>
             </div>
           ))

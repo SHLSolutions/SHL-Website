@@ -1,0 +1,165 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Smile Corner Dental — Sample Demo"
+  description="Interactive sample dental clinic website with WhatsApp appointment preview, built by SHL Solutions."
+  noindex
+>
+  <!-- Sample banner -->
+  <div class="border-b border-line bg-brand-soft">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+      <p class="font-semibold text-brand-deep">
+        Sample project by SHL Solutions — fictional clinic for demonstration.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="/demos" class="link py-1">← Back to Demos</a>
+        <a href="/contact?need=Custom%20websites" class="btn btn-primary !min-h-9 !px-4 !text-sm">Build one like this</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clinic hero -->
+  <section class="wrap grid gap-10 pt-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:pt-14">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 text-sm font-bold text-brand border border-line">
+        Virar West • Open Mon–Sat, 10am–8pm
+      </p>
+      <h1 class="mt-4 text-[2.2rem] sm:text-5xl">Gentle dental care for the whole family</h1>
+      <p class="mt-4 max-w-xl text-lg text-slate">
+        Clean checkups, painless root canals, braces, and kids’ dentistry near Station Road, Virar West. Book your slot online in 30 seconds.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-4">
+        <a href="#book-slot" class="btn btn-primary">Book an appointment</a>
+        <a href="#treatments" class="link py-2">See treatments &amp; fees</a>
+      </div>
+    </div>
+
+    <div class="rounded-[var(--radius-panel)] border border-line bg-surface p-6">
+      <h2 class="text-xl">Clinic timings &amp; quick info</h2>
+      <dl class="mt-4 space-y-3 border-t border-line pt-4">
+        <div class="flex justify-between gap-4">
+          <dt class="font-semibold text-slate">Morning</dt>
+          <dd class="font-bold text-ink">10:00 am – 1:30 pm</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt class="font-semibold text-slate">Evening</dt>
+          <dd class="font-bold text-ink">4:30 pm – 8:30 pm</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt class="font-semibold text-slate">Consultation fee</dt>
+          <dd class="font-bold text-ink">₹300</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt class="font-semibold text-slate">Sunday</dt>
+          <dd class="font-semibold text-slate">By emergency appointment</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Treatments -->
+  <section id="treatments" class="wrap mt-16" aria-labelledby="treat-h">
+    <h2 id="treat-h" class="text-2xl sm:text-3xl">Common treatments</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          ['Checkup & scaling', '₹800 – ₹1,200', '30-minute cleaning and full dental exam.'],
+          ['Tooth-coloured filling', 'From ₹1,000', 'Matches natural tooth shade, single sitting.'],
+          ['Root canal & crown', 'From ₹4,500', 'Painless rotary treatment with digital X-ray.'],
+          ['Braces & aligners', 'Monthly EMI available', 'Consultation and scan included in first visit.'],
+        ].map(([name, price, desc]) => (
+          <article class="rounded-[var(--radius-panel)] border border-line bg-surface p-5">
+            <h3 class="text-lg">{name}</h3>
+            <p class="mt-1 font-bold text-brand">{price}</p>
+            <p class="mt-2 text-sm text-slate">{desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive booking demo -->
+  <section id="book-slot" class="wrap mt-16 mb-8" aria-labelledby="slot-h">
+    <div class="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-surface p-6 sm:p-8 lg:grid-cols-2">
+      <div>
+        <h2 id="slot-h" class="text-2xl sm:text-3xl">Try the booking flow</h2>
+        <p class="mt-2 text-slate">
+          Pick a slot and type a name to see the instant WhatsApp confirmation a patient receives (demo only — nothing is sent).
+        </p>
+
+        <form id="clinic-demo-form" class="mt-6 grid gap-4">
+          <div>
+            <label for="patient-name" class="mb-1.5 block font-semibold">Patient name</label>
+            <input id="patient-name" type="text" value="Priya" maxlength="40" class="field" />
+          </div>
+          <div>
+            <span class="mb-2 block font-semibold">Preferred Saturday slot</span>
+            <div class="flex flex-wrap gap-2" id="slot-buttons">
+              {
+                ['10:30 am', '12:00 pm', '5:00 pm', '6:30 pm'].map((slot, idx) => (
+                  <button
+                    type="button"
+                    data-slot={slot}
+                    class:list={[
+                      'slot-btn rounded-full border px-4 py-2 text-sm font-bold transition-colors',
+                      idx === 1 ? 'border-brand bg-brand-soft text-brand-deep' : 'border-line bg-paper text-ink',
+                    ]}
+                  >
+                    {slot}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary justify-self-start">Preview WhatsApp confirmation</button>
+        </form>
+      </div>
+
+      <div class="rounded-2xl bg-ink p-5 text-white">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-300">WhatsApp preview</p>
+        <div class="mt-4 rounded-xl bg-[#eef2f7] p-4 text-ink">
+          <p class="rounded-xl rounded-bl-sm bg-white p-3.5 text-sm font-medium leading-relaxed shadow-sm" id="clinic-wa-preview">
+            Hi Priya, your appointment at Smile Corner Dental is confirmed for Saturday at 12:00 pm. We will send a reminder on Friday evening.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('clinic-demo-form');
+  const nameInput = document.getElementById('patient-name') as HTMLInputElement | null;
+  const preview = document.getElementById('clinic-wa-preview');
+  const slotBtns = document.querySelectorAll<HTMLButtonElement>('.slot-btn');
+  let chosenSlot = '12:00 pm';
+
+  function updatePreview() {
+    if (!preview) return;
+    const rawName = (nameInput?.value ?? '').trim() || 'Priya';
+    preview.textContent = `Hi ${rawName}, your appointment at Smile Corner Dental is confirmed for Saturday at ${chosenSlot}. We will send a reminder on Friday evening.`;
+  }
+
+  slotBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      chosenSlot = btn.dataset.slot ?? '12:00 pm';
+      slotBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-brand', active);
+        b.classList.toggle('bg-brand-soft', active);
+        b.classList.toggle('text-brand-deep', active);
+        b.classList.toggle('border-line', !active);
+        b.classList.toggle('bg-paper', !active);
+        b.classList.toggle('text-ink', !active);
+      });
+      updatePreview();
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    updatePreview();
+  });
+</script>

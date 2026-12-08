@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import CallBand from '../components/CallBand.astro';
+import { projects, shlBook } from '../data/site';
+---
+
+<Base
+  title="Demos"
+  description="shl-book (in-house billing software in testing) and live clickable sample websites for Indian small businesses by SHL Solutions."
+>
+  <section class="wrap pt-14 md:pt-20">
+    <h1 class="text-[2.5rem] sm:text-6xl">Demos &amp; products</h1>
+    <p class="mt-5 max-w-2xl text-lg text-slate sm:text-xl">
+      Real software I am building plus live, clickable sample websites so you can see how a site feels on your phone before we start.
+    </p>
+  </section>
+
+  <!-- Own product: shl-book -->
+  <section class="wrap mt-12" aria-labelledby="shlbook-h">
+    <article class="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-surface p-7 md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-9">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-sm font-bold text-brand-deep">
+          {shlBook.kind}
+        </p>
+        <h2 id="shlbook-h" class="mt-4 text-3xl sm:text-4xl">{shlBook.name}</h2>
+        <p class="mt-2 text-lg font-bold text-ink">{shlBook.headline}</p>
+        <p class="mt-3 text-slate">{shlBook.summary}</p>
+        <ul class="mt-5 grid gap-2 text-ink">
+          {
+            shlBook.highlights.map((item) => (
+              <li class="flex gap-2.5">
+                <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="/contact?need=Web%20apps%20and%20dashboards" class="btn btn-primary">Ask about shl-book</a>
+          <span class="text-sm font-semibold text-slate">Public link coming once testing wraps up</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-line bg-paper p-5" aria-hidden="true">
+        <div class="flex items-center justify-between border-b border-line pb-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate">Bill book</p>
+            <p class="text-lg font-extrabold text-ink">shl-book</p>
+          </div>
+          <span class="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">In testing</span>
+        </div>
+        <div class="mt-4 space-y-2.5 text-sm">
+          <div class="flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 border border-line">
+            <span class="font-semibold text-ink">Create bill &amp; customer record</span>
+            <span class="font-bold text-brand">Ready</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 border border-line">
+            <span class="font-semibold text-ink">Track paid &amp; pending bills</span>
+            <span class="font-bold text-brand">Ready</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 border border-line">
+            <span class="font-semibold text-ink">Built for everyday shop use</span>
+            <span class="font-bold text-slate">Testing</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Live clickable sample demos -->
+  <section class="wrap mt-16" aria-labelledby="samples-h">
+    <div class="max-w-2xl">
+      <h2 id="samples-h" class="text-2xl sm:text-3xl">Clickable sample websites</h2>
+      <p class="mt-2 text-slate">
+        Each demo below is an interactive sample project built to show what a real business site looks and works like on a phone.
+      </p>
+    </div>
+
+    <div class="mt-8 space-y-6">
+      {
+        projects.map((p) => (
+          <article id={p.slug} class="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface md:grid-cols-[0.85fr_1.15fr]">
+            <div class="relative flex flex-col justify-between gap-5 p-6 sm:p-7" style={`background:color-mix(in srgb, ${p.accent} 8%, white)`}>
+              <div class="flex items-center justify-between gap-2">
+                <span class="h-1.5 w-14 rounded-full" style={`background:${p.accent}`} aria-hidden="true" />
+                {p.sample && (
+                  <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-bold text-slate">
+                    Sample project
+                  </span>
+                )}
+              </div>
+
+              {/* Mini preview card so the left panel shows what is inside */}
+              <div class="rounded-xl border border-line bg-surface p-4 text-sm shadow-sm" aria-hidden="true">
+                {p.slug === 'dental-clinic' && (
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="font-extrabold text-ink">Saturday slots</span>
+                      <span class="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-deep">WhatsApp reply</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 text-center text-xs font-bold">
+                      <span class="rounded-lg border border-line bg-paper py-1.5 text-ink">10:30 am</span>
+                      <span class="rounded-lg border border-brand bg-brand-soft py-1.5 text-brand-deep">12:00 pm</span>
+                      <span class="rounded-lg border border-line bg-paper py-1.5 text-ink">5:00 pm</span>
+                    </div>
+                  </div>
+                )}
+                {p.slug === 'sweet-shop' && (
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between font-bold text-ink">
+                      <span>Kaju katli (500g)</span>
+                      <span>₹450</span>
+                    </div>
+                    <div class="flex justify-between text-slate">
+                      <span>Motichoor laddoo</span>
+                      <span class="font-semibold text-ink">₹240</span>
+                    </div>
+                    <div class="flex justify-between border-t border-line pt-1.5 text-xs font-bold text-brand">
+                      <span>WhatsApp order builder</span>
+                      <span>1-tap send</span>
+                    </div>
+                  </div>
+                )}
+                {p.slug === 'salon' && (
+                  <div class="space-y-2">
+                    <div class="flex gap-1.5 text-xs font-bold">
+                      <span class="rounded-full bg-ink px-2.5 py-0.5 text-white">Hair</span>
+                      <span class="rounded-full border border-line bg-paper px-2.5 py-0.5 text-slate">Skin</span>
+                      <span class="rounded-full border border-line bg-paper px-2.5 py-0.5 text-slate">Nails</span>
+                    </div>
+                    <div class="flex justify-between text-ink">
+                      <span class="font-semibold">Haircut &amp; blow dry</span>
+                      <span class="font-extrabold">₹450</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-slate">{p.kind}</p>
+                <h3 class="mt-0.5 text-2xl sm:text-3xl">{p.client}</h3>
+              </div>
+            </div>
+            <div class="p-7 md:p-9">
+              <p class="text-lg text-ink">{p.summary}</p>
+              <h4 class="mt-6 text-sm font-bold text-ink">What is inside</h4>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {p.built.map((b) => (
+                  <li class="rounded-full bg-paper px-3.5 py-1.5 text-sm font-semibold text-slate">{b}</li>
+                ))}
+              </ul>
+              <h4 class="mt-6 text-sm font-bold text-ink">The difference</h4>
+              <p class="mt-1.5 text-slate">{p.result}</p>
+              {p.demoHref && (
+                <div class="mt-6">
+                  <a href={p.demoHref} class="btn btn-primary">Open live demo</a>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CallBand heading="Want one built for your business?" text="Tell me what your business does on a free 30-minute call, or ask about pilot pricing for early clients." />
+</Base>

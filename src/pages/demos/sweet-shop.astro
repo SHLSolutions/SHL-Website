@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const sweets = [
+  { id: 'kaju', name: 'Kaju katli', unit: '500g box', price: 450, tag: 'Bestseller' },
+  { id: 'laddoo', name: 'Motichoor laddoo', unit: '500g box', price: 240, tag: 'Fresh today' },
+  { id: 'soan', name: 'Soan papdi', unit: '500g box', price: 180, tag: 'Festival special' },
+  { id: 'pedha', name: 'Malai pedha', unit: '500g box', price: 280, tag: 'Fresh today' },
+];
+---
+
+<Base
+  title="Sharma Sweets — Sample Demo"
+  description="Interactive sample sweet shop menu and WhatsApp order builder, built by SHL Solutions."
+  noindex
+>
+  <div class="border-b border-line bg-brand-soft">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+      <p class="font-semibold text-brand-deep">
+        Sample project by SHL Solutions — fictional sweet shop for demonstration.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="/demos" class="link py-1">← Back to Demos</a>
+        <a href="/contact?need=Websites%20in%20days" class="btn btn-primary !min-h-9 !px-4 !text-sm">Build one like this</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap pt-10 md:pt-14">
+    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-sm font-bold text-brand">
+      Fresh mithai daily • Same-day local delivery
+    </p>
+    <h1 class="mt-4 text-[2.2rem] sm:text-5xl">Sharma Sweets</h1>
+    <p class="mt-3 max-w-2xl text-lg text-slate">
+      Made fresh every morning with pure ghee. Tap + to build your box list and preview the WhatsApp order message sent straight to the shop counter.
+    </p>
+  </section>
+
+  <section class="wrap mt-10 mb-8 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+    <div class="rounded-[var(--radius-panel)] border border-line bg-surface p-6">
+      <h2 class="text-2xl">Today’s menu</h2>
+      <ul class="mt-5 divide-y divide-line">
+        {
+          sweets.map((item) => (
+            <li class="flex flex-wrap items-center justify-between gap-4 py-4">
+              <div>
+                <p class="text-lg font-bold text-ink">
+                  {item.name}
+                  <span class="ml-2 rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-slate border border-line">
+                    {item.tag}
+                  </span>
+                </p>
+                <p class="text-sm font-semibold text-slate">
+                  ₹{item.price} / {item.unit}
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-minus={item.id}
+                  data-name={item.name}
+                  data-price={item.price}
+                  class="qty-btn grid h-9 w-9 place-items-center rounded-full border border-line bg-paper font-bold text-ink hover:border-ink"
+                  aria-label={`Remove ${item.name}`}
+                >
+                  −
+                </button>
+                <span data-qty={item.id} class="w-6 text-center font-bold text-ink">
+                  {item.id === 'kaju' ? '1' : '0'}
+                </span>
+                <button
+                  type="button"
+                  data-plus={item.id}
+                  data-name={item.name}
+                  data-price={item.price}
+                  class="qty-btn grid h-9 w-9 place-items-center rounded-full border border-brand bg-brand-soft font-bold text-brand-deep hover:bg-brand hover:text-white"
+                  aria-label={`Add ${item.name}`}
+                >
+                  +
+                </button>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <aside class="rounded-[var(--radius-panel)] bg-ink p-6 text-white">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-300">WhatsApp order preview</p>
+      <pre id="sweet-order-preview" class="mt-4 whitespace-pre-wrap rounded-xl bg-[#eef2f7] p-4 font-sans text-sm font-medium leading-relaxed text-ink">Hi Sharma Sweets, I would like to order:
+• 1 × Kaju katli (500g) — ₹450
+
+Total: ₹450</pre>
+      <p class="mt-4 text-sm text-slate-300">
+        On a live site, tapping “Order on WhatsApp” opens the customer’s WhatsApp with this exact list pre-filled.
+      </p>
+    </aside>
+  </section>
+</Base>
+
+<script>
+  const items: Record<string, { name: string; price: number; qty: number }> = {
+    kaju: { name: 'Kaju katli (500g)', price: 450, qty: 1 },
+    laddoo: { name: 'Motichoor laddoo (500g)', price: 240, qty: 0 },
+    soan: { name: 'Soan papdi (500g)', price: 180, qty: 0 },
+    pedha: { name: 'Malai pedha (500g)', price: 280, qty: 0 },
+  };
+  const preview = document.getElementById('sweet-order-preview');
+
+  function render() {
+    let total = 0;
+    const lines: string[] = [];
+    for (const [id, item] of Object.entries(items)) {
+      const qtyEl = document.querySelector(`[data-qty="${id}"]`);
+      if (qtyEl) qtyEl.textContent = String(item.qty);
+      if (item.qty > 0) {
+        const sub = item.qty * item.price;
+        total += sub;
+        lines.push(`• ${item.qty} × ${item.name} — ₹${sub}`);
+      }
+    }
+    if (preview) {
+      preview.textContent = lines.length
+        ? `Hi Sharma Sweets, I would like to order:\n${lines.join('\n')}\n\nTotal: ₹${total}`
+        : 'Tap + on any sweet to build an order message.';
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-plus]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.plus!;
+      if (items[id]) items[id].qty = Math.min(20, items[id].qty + 1);
+      render();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-minus]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.minus!;
+      if (items[id]) items[id].qty = Math.max(0, items[id].qty - 1);
+      render();
+    });
+  });
+</script>

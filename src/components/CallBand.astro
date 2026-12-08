@@ -11,20 +11,23 @@ const {
 } = Astro.props;
 ---
 
-<section class="wrap mt-24">
+<section class="wrap mt-16 md:mt-24">
   <div class="relative overflow-hidden rounded-[var(--radius-panel)] bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
     <svg
-      class="pointer-events-none absolute -bottom-16 -right-10 h-72 w-72 opacity-25 sm:h-96 sm:w-96"
-      viewBox="0 0 84 80"
+      class="pointer-events-none absolute bottom-4 right-4 w-40 opacity-12 sm:bottom-auto sm:right-10 sm:top-1/2 sm:w-72 sm:-translate-y-1/2 sm:opacity-20 lg:right-14 lg:w-[24rem]"
+      viewBox="394 184 1384 305"
       fill="none"
-      stroke-width="5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
       aria-hidden="true"
     >
-      <path d="M30 19 C27 12 9 11 9 24 C9 36 30 33 30 48 C30 62 11 65 6 56" stroke="#818cf8"></path>
-      <path d="M40 12 V68 M40 40 H60" stroke="#22d3ee"></path>
-      <path d="M60 12 V68 H78" stroke="#fb7185"></path>
+      <defs>
+        <linearGradient id="callband-shl-b" gradientUnits="userSpaceOnUse" x1="0" y1="194" x2="0" y2="477">
+          <stop offset="0" stop-color="#38bdf8" />
+          <stop offset=".5" stop-color="#0092ff" />
+          <stop offset="1" stop-color="#0060e6" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#callband-shl-b)" d="M546.7 200.8Q554 194 564.0 194.0L584.0 194.0Q594 194 594.0 204.0L594.0 234.0Q594 240 589.6 244.1L493.9 334.3Q491 337 494.0 339.7L589.6 427.0Q594 431 594.0 437.0L594.0 467.0Q594 477 584.0 477.0L564.0 477.0Q554 477 546.6 470.2L407.6 343.1Q401 337 407.6 330.9ZM1762.4 330.9Q1769 337 1762.4 343.1L1623.4 470.2Q1616 477 1606.0 477.0L1586.0 477.0Q1576 477 1576.0 467.0L1576.0 437.0Q1576 431 1580.4 427.0L1676.0 339.7Q1679 337 1676.1 334.3L1580.4 244.1Q1576 240 1576.0 234.0L1576.0 204.0Q1576 194 1586.0 194.0L1606.0 194.0Q1616 194 1623.3 200.8Z" />
+      <path fill="#ffffff" d="M930 198V256H741V288H865A74 77 0 0 1 939 365A74 78 0 0 1 865 443H668V385H871V346H741A73 74 0 0 1 668 272A73 74 0 0 1 741 198ZM972 198H1037V288H1181V198H1246V444H1181V344H1037V444H972ZM1284 198H1348V387H1512V444H1284Z" />
     </svg>
     <div class="relative max-w-xl">
       <h2 class="text-3xl sm:text-4xl">{heading}</h2>

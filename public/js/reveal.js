@@ -27,13 +27,13 @@
         if (e.isIntersecting) show(e.target);
       });
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0 }
+    { rootMargin: '0px 0px 60px 0px', threshold: 0 }
   );
 
-  // Reveal everything whose top is above the bottom 8% of the screen
-  // (on screen now, or already scrolled past). Reads first, then writes.
+  // Reveal everything whose top is within or above 60px below the viewport
+  // (on screen now, about to enter, or already scrolled past). Reads first, then writes.
   function sweep() {
-    var limit = window.innerHeight * 0.92;
+    var limit = window.innerHeight + 60;
     var due = [];
     var rest = [];
     for (var i = 0; i < pending.length; i++) {

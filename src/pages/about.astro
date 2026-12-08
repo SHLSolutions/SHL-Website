@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CallBand from '../components/CallBand.astro';
-import { site, promises } from '../data/site';
+import { site, shlBook, projects } from '../data/site';
 ---
 
 <Base title="About" description="SHL Solutions is a one-person software studio in Virar, Maharashtra, run by a backend developer.">
@@ -45,22 +45,35 @@ import { site, promises } from '../data/site';
           <dt class="text-sm font-semibold text-slate">Email</dt>
           <dd><a href={`mailto:${site.email}`} class="link inline-block break-all py-2">{site.email}</a></dd>
         </div>
+        <div>
+          <dt class="text-sm font-semibold text-slate">Code</dt>
+          <dd><a href={site.github} class="link inline-block py-1" rel="noopener">GitHub (@SHLSolutions)</a></dd>
+        </div>
       </dl>
     </aside>
   </section>
 
-  <section class="wrap mt-24" aria-labelledby="how-h">
-    <h2 id="how-h" class="text-3xl sm:text-4xl">How I work</h2>
-    <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+  <section class="wrap mt-20" aria-labelledby="built-h">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="built-h" class="text-3xl sm:text-4xl">What I have built</h2>
+      <a href="/demos" class="link py-2">See all demos →</a>
+    </div>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/demos#shlbook-h" class="group rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-brand">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand">{shlBook.kind}</p>
+        <h3 class="mt-2 text-xl group-hover:text-brand">{shlBook.name}</h3>
+        <p class="mt-2 text-sm text-slate">{shlBook.headline}</p>
+      </a>
       {
-        promises.map((p) => (
-          <div class="border-t-2 border-ink pt-5">
-            <dt class="text-lg font-bold">{p.title}</dt>
-            <dd class="mt-2 text-slate">{p.text}</dd>
-          </div>
+        projects.map((p) => (
+          <a href={p.demoHref ?? `/demos#${p.slug}`} class="group rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-ink">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate">{p.sample ? 'Sample demo' : 'Project'}</p>
+            <h3 class="mt-2 text-xl group-hover:text-brand">{p.client}</h3>
+            <p class="mt-2 text-sm text-slate">{p.kind}</p>
+          </a>
         ))
       }
-    </dl>
+    </div>
   </section>
 
   <CallBand />

@@ -36,7 +36,7 @@ export const whatsappLink = (text: string) =>
 export const nav = [
   { href: '/services', label: 'Services' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/work', label: 'Work' },
+  { href: '/demos', label: 'Demos' },
   { href: '/about', label: 'About' },
 ];
 
@@ -57,30 +57,42 @@ export type Service = {
   accent: string;
 };
 
-// The four main offerings, shown in the scroll showcase on Home.
+// The four main offerings, shown on Home in order of what's ready to buy first.
 export const offerings: Service[] = [
+  {
+    slug: 'quick-sites',
+    title: 'Websites in days',
+    headline: 'Online in days, not months',
+    short: 'A fast static website for new businesses, launches and events.',
+    detail:
+      'Need to be online this week? A clean, fast static site with your services, photos and contact details, launched in days. It costs almost nothing to host, and you can grow it into a custom website later.',
+    includes: ['Live in days', 'Very low running cost', 'Contact form and WhatsApp button', 'Upgrade to a custom site later'],
+    cta: 'Get online fast',
+    price: '₹15,000',
+    accent: '#0060e6',
+  },
   {
     slug: 'websites',
     title: 'Custom websites',
-    headline: 'Build your custom website with us',
+    headline: 'A custom website built around your business',
     short: 'Designed and coded from scratch, with an editor so you can change it yourself.',
     detail:
       'A website made for your business and your customers, not a template. It comes with a simple content editor, so you can change text, photos, prices and posts from your phone without calling a developer.',
     includes: ['Design and page copy', 'Content editor for your team', 'Fast on any Android phone', 'Google search basics'],
     cta: 'Plan my website',
     price: 'From ₹50,000',
-    accent: '#4f46e5',
+    accent: '#0060e6',
   },
   {
     slug: 'whatsapp',
     title: 'WhatsApp messaging',
-    headline: 'Handle WhatsApp with us. No message gets ignored.',
+    headline: 'WhatsApp replies handled for you. No message gets ignored.',
     short: 'Instant replies, one shared inbox, and reminders for every chat still waiting.',
     detail:
       'Every customer message gets an answer. Instant auto-replies, one inbox your whole team can use, follow-up reminders for unanswered chats, and booking and order updates that send themselves. Built on the official WhatsApp Business Platform.',
     includes: ['Instant replies, even at midnight', 'Shared inbox for your team', 'Alerts for unanswered chats', 'Booking, order and payment updates'],
     cta: 'Set up WhatsApp',
-    accent: '#06b6d4',
+    accent: '#0891b2',
   },
   {
     slug: 'marketing',
@@ -92,19 +104,7 @@ export const offerings: Service[] = [
     includes: ['AI writes ideas and copy', 'Social posts and WhatsApp broadcasts', 'Suggested audiences and timing', 'Results in plain numbers'],
     status: 'Coming soon',
     cta: 'Join the early list',
-    accent: '#f43f5e',
-  },
-  {
-    slug: 'quick-sites',
-    title: 'Websites in days',
-    headline: 'Online in days, not months',
-    short: 'A fast static website for new businesses, launches and events.',
-    detail:
-      'Need to be online this week? A clean, fast static site with your services, photos and contact details, launched in days. It costs almost nothing to host, and you can grow it into a custom website later.',
-    includes: ['Live in days', 'Very low running cost', 'Contact form and WhatsApp button', 'Upgrade to a custom site later'],
-    cta: 'Get online fast',
-    price: '₹15,000',
-    accent: '#0f172a',
+    accent: '#3d485f',
   },
 ];
 
@@ -118,7 +118,7 @@ export const moreServices: Service[] = [
       'When a website is not enough: online booking, customer portals, stock and order tracking, or an internal tool your team actually enjoys using.',
     includes: ['Bookings and appointments', 'Customer and student portals', 'Admin dashboards and reports', 'Logins and user roles'],
     cta: 'Ask about an app',
-    accent: '#4f46e5',
+    accent: '#0060e6',
   },
   {
     slug: 'backend',
@@ -129,7 +129,7 @@ export const moreServices: Service[] = [
       'Connect the tools you already use. Take payments, sync orders with your accounts, send invoices and automate the copy-paste work.',
     includes: ['Razorpay and UPI payments', 'APIs and databases', 'Google Sheets and email automation', 'Moving data from old systems'],
     cta: 'Ask about integrations',
-    accent: '#4f46e5',
+    accent: '#0060e6',
   },
   {
     slug: 'care',
@@ -140,7 +140,7 @@ export const moreServices: Service[] = [
       'Your site stays fast, secure and up to date. Small text and photo changes are included, for one fixed monthly fee.',
     includes: ['Hosting and SSL', 'Backups and uptime checks', 'Security updates', 'Small monthly changes'],
     cta: 'Ask about care plans',
-    accent: '#4f46e5',
+    accent: '#0060e6',
   },
 ];
 
@@ -185,9 +185,22 @@ export const promises = [
   },
   {
     title: 'Fixed quotes',
-    text: 'The price we agree is the price you pay. New ideas mid-way get their own quote first.',
+    text: 'The price I quote is the price you pay. New ideas mid-way get their own quote first.',
   },
 ];
+
+export const shlBook = {
+  name: 'shl-book',
+  kind: 'Own product • In testing',
+  headline: 'Bill-book & invoicing software for Indian businesses',
+  summary:
+    'Built from scratch for everyday business billing — designed to work like a digital bill book so owners can create bills and keep clean records without heavy accounting software.',
+  highlights: [
+    'Built in-house by SHL Solutions (not a client mockup)',
+    'Designed for small-business billing workflows',
+    'Currently in active testing before public launch',
+  ],
+};
 
 export type Project = {
   slug: string;
@@ -198,43 +211,46 @@ export type Project = {
   result: string;
   accent: string;
   sample: boolean;
+  demoHref?: string;
 };
 
-// TODO: replace these example projects with real client work.
-// Keep `sample: true` until a project is real, so the page labels it honestly.
+// Live clickable sample demos + space for real client projects as they launch.
 export const projects: Project[] = [
   {
-    slug: 'clinic',
-    client: 'Neighbourhood dental clinic',
+    slug: 'dental-clinic',
+    client: 'Smile Corner Dental',
     kind: 'Website + WhatsApp bookings',
     summary:
-      'Patients book a slot from the website, get a WhatsApp confirmation, and receive a reminder the evening before.',
-    built: ['Five-page website', 'Booking form', 'WhatsApp confirmations and reminders', 'Content editor for timings and fees'],
+      'Patients view treatments and timings, pick a slot on the website, get a WhatsApp confirmation, and receive a reminder the evening before.',
+    built: ['Mobile-first clinic site', 'Slot booking form', 'WhatsApp confirmations', 'Editable timings and fees'],
     result: 'Front desk stops answering the same five questions on the phone.',
-    accent: '#06b6d4',
+    accent: '#0060e6',
     sample: true,
+    demoHref: '/demos/dental-clinic',
   },
   {
-    slug: 'restaurant',
-    client: 'Family restaurant',
+    slug: 'sweet-shop',
+    client: 'Sharma Sweets',
     kind: 'Menu site + WhatsApp orders',
     summary:
-      'A menu the owner updates from their phone, with a WhatsApp order button and daily specials sent to regulars who opted in.',
-    built: ['Mobile-first menu', 'WhatsApp ordering', 'Specials broadcast', 'Google listing setup'],
+      'A live rate-card menu the owner can update from their phone, with an instant WhatsApp order list for festival boxes and daily sweets.',
+    built: ['Phone-editable rate card', 'WhatsApp order builder', 'Festival box highlights', 'Google listing setup'],
     result: 'Orders arrive as tidy WhatsApp messages instead of missed calls.',
-    accent: '#f43f5e',
+    accent: '#0891b2',
     sample: true,
+    demoHref: '/demos/sweet-shop',
   },
   {
-    slug: 'coaching',
-    client: 'Coaching classes',
-    kind: 'Student portal',
+    slug: 'salon',
+    client: 'Ananya Hair & Beauty',
+    kind: 'Quick site + appointments',
     summary:
-      'Parents see attendance, fees due and test marks in one place. Fee reminders go out automatically on WhatsApp.',
-    built: ['Student and parent logins', 'Attendance and marks', 'Fee tracking with Razorpay', 'WhatsApp reminders'],
-    result: 'The office spends one evening a month on fees instead of a whole week.',
-    accent: '#4f46e5',
+      'A clean neighbourhood salon site with a clear service rate card, stylist availability, and direct appointment requests.',
+    built: ['Launched in days', 'Filterable service list', 'Appointment request form', 'Click-to-WhatsApp button'],
+    result: 'Customers check prices before messaging and book without back-and-forth calls.',
+    accent: '#0f172a',
     sample: true,
+    demoHref: '/demos/salon',
   },
 ];
 
@@ -301,7 +317,7 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     slug: 'static',
-    name: 'Static website',
+    name: 'Websites in days (Static)',
     need: 'Websites in days',
     bestFor: 'Shops, clinics, restaurants, coaching classes and new businesses that need to be online fast.',
     price: '₹15,000',
@@ -323,7 +339,7 @@ export const plans: Plan[] = [
   },
   {
     slug: 'dynamic',
-    name: 'Dynamic website',
+    name: 'Custom websites (Dynamic)',
     need: 'Custom websites',
     bestFor: 'Businesses that change content often, or need logins, bookings or saved enquiries.',
     pricePrefix: 'From',
@@ -356,7 +372,7 @@ export const plans: Plan[] = [
       'Your domain connected',
       'Training so you can run the store yourself',
     ],
-    running: 'Shopify plan from ₹1,499 a month, plus about 2% per online payment.',
+    running: 'Shopify plan from ₹1,499 a month (billed yearly), plus about 2% per online payment.',
   },
 ];
 
@@ -400,7 +416,7 @@ export const storeCompare = {
   checked: 'November 2026',
   years: 3,
   shopify: {
-    setup: 30000, // our Shopify store build (plans above)
+    setup: 30000, // my Shopify store build (plans above)
     premiumTheme: 30000, // one-time; premium themes are about $140–$425 (₹12,000–₹36,000)
     plan: 1769, // Basic plan ₹1,499/month on yearly billing + 18% GST
     apps: 2000, // assumed 2–4 paid apps (reviews, WhatsApp alerts, filters), per month
@@ -409,8 +425,9 @@ export const storeCompare = {
   custom: {
     build: 100000, // customStore.price
     server: 2500, // per month, at actual cost; customStore.running says ₹1,500–₹3,000
+    care: 3000, // optional Store care plan from carePlans
   },
-  sales: { min: 0, max: 500000, step: 10000, start: 100000 }, // prepaid online sales per month
+  sales: { min: 0, max: 500000, step: 10000, start: 40000 }, // prepaid online sales per month
 };
 
 export const changePrices = [
