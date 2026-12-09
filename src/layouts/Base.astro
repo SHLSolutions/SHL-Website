@@ -3,18 +3,21 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import IntroOverlay from '../components/IntroOverlay.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Play the SHL logo intro on first visit in a session. */
+  intro?: boolean;
   /** Page language, e.g. "en-IN", "hi-IN". */
   lang?: string;
   /** Same page in other languages, for search engines: [{ hreflang, href }]. */
   alternates?: { hreflang: string; href: string }[];
 }
-const { title, description = site.description, noindex = false, lang = 'en-IN', alternates = [] } = Astro.props;
+const { title, description = site.description, noindex = false, intro = false, lang = 'en-IN', alternates = [] } = Astro.props;
 const fullTitle = title
   ? `${title} | ${site.name}`
   : `${site.name}: custom websites, WhatsApp and AI marketing for small businesses`;
@@ -92,6 +95,7 @@ const jsonLd = {
     {/* "<" is escaped so the JSON can never close the script tag early. */}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    {intro && <script is:inline src="/js/intro-init.js"></script>}
   </head>
   <body class="min-h-dvh antialiased">
     <a
@@ -103,8 +107,9 @@ const jsonLd = {
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer showReplay={intro} />
     <WhatsAppButton />
+    {intro && <IntroOverlay />}
     <script is:inline src="/js/reveal.js"></script>
   </body>
 </html>

@@ -8,9 +8,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
 <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
   <div class="wrap flex h-16 items-center justify-between gap-4">
-    <a href="/" class="rounded-lg" aria-label="SHL Solutions home"><Logo height={38} alt="" /></a>
+    <a href="/" class="rounded-lg" aria-label="SHL Solutions home">
+      <span id="nav-logo-slot" class="inline-block"><Logo height={38} alt="" /></span>
+    </a>
 
-    <nav aria-label="Main" class="hidden md:block">
+    <nav aria-label="Main" class="intro-hero hidden md:block">
       <ul class="flex items-center gap-1">
         {
           nav.map((item) => (

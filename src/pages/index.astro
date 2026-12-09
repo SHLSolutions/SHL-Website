@@ -8,24 +8,26 @@ import StoreCompare from '../components/StoreCompare.astro';
 import { moreServices, steps, promises, projects, shlBook, site } from '../data/site';
 ---
 
-<Base>
+<Base intro>
   <!-- Hero -->
   <section class="wrap grid items-center gap-10 pb-8 pt-8 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-12">
     <div class="max-w-2xl">
-      <h1 class="text-[2.35rem] min-[400px]:text-[2.6rem] sm:text-[3.3rem] lg:text-[3.5rem]">
+      <h1 class="intro-hero text-[2.35rem] min-[400px]:text-[2.6rem] sm:text-[3.3rem] lg:text-[3.5rem]">
         Your website, your WhatsApp and your content, working together.
       </h1>
-      <p class="mt-5 text-lg text-slate sm:text-xl">
+      <p class="intro-hero mt-5 text-lg text-slate sm:text-xl">
         SHL Solutions is a one-person software studio in Virar. I build custom websites for small businesses
         and startups, connect them to WhatsApp so no customer message is ignored, and give you an editor to change your
         content yourself.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-5">
+      <div class="intro-hero mt-8 flex flex-wrap items-center gap-5">
         <a href="/contact" class="btn btn-primary">Book a free call</a>
         <a href="#offers-h" class="link py-2">See what I build</a>
       </div>
     </div>
-    <HeroDemo />
+    <div class="intro-hero">
+      <HeroDemo />
+    </div>
   </section>
 
   <!-- Four offerings: the scroll showcase -->
