@@ -1,163 +1,140 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import CallBand from '../components/CallBand.astro';
 import { projects, shlBook } from '../data/site';
+
+const liveSites = [
+  {
+    id: 'vaima-jewels',
+    title: 'Vaima Jewels',
+    domain: 'vaimajewels.com',
+    kind: 'Custom online store · Fine jewellery',
+    summary:
+      'Fine-jewellery online store with product categories, bespoke enquiries, order tracking, and WhatsApp updates. Prior work built during my time at Shankh Labs.',
+    highlights: ['Product category browsing', 'Bespoke jewellery enquiries', 'Order tracking flow', 'WhatsApp status updates'],
+    img: '/images/home/work-vaima.jpg',
+    alt: 'Screenshot of Vaima Jewels fine-jewellery online store',
+    href: 'https://vaimajewels.com',
+  },
+  {
+    id: 'house-of-ceramic',
+    title: 'House of Ceramic',
+    domain: 'houseofceramic.co.in',
+    kind: 'Showroom & catalogue · Tiles & sanitaryware',
+    summary:
+      'Tiles and sanitaryware showroom website featuring curated brand catalogues, buyer guides, and showroom enquiry capture. Prior work built during my time at Shankh Labs.',
+    highlights: ['Brand & tile catalogue', 'Showroom guide pages', 'Mobile-fast image browsing', 'Direct enquiry capture'],
+    img: '/images/home/work-ceramic.jpg',
+    alt: 'Screenshot of House of Ceramic showroom website',
+    href: 'https://houseofceramic.co.in/',
+  },
+];
+
+const demoImages: Record<string, { src: string; alt: string }> = {
+  'dental-clinic': {
+    src: '/images/home/work-dental.jpg',
+    alt: 'Clinic booking demo preview',
+  },
+  'sweet-shop': {
+    src: '/images/home/work-sweets.jpg',
+    alt: 'Sweet shop menu and WhatsApp order builder demo preview',
+  },
+  salon: {
+    src: '/images/home/work-salon.jpg',
+    alt: 'Salon rate card and appointment booking demo preview',
+  },
+};
 ---
 
 <Base
   title="Demos"
-  description="shl-book (in-house billing software in testing) and live clickable sample websites for Indian small businesses by SHL Solutions."
+  description="Live prior websites (Vaima Jewels, House of Ceramic), shl-book billing software, and clickable interactive sample demos by SHL Solutions."
 >
-  <section class="wrap pt-14 md:pt-20">
-    <h1 class="text-[2.5rem] sm:text-6xl">Demos &amp; products</h1>
-    <p class="mt-5 max-w-2xl text-lg text-slate sm:text-xl">
-      Real software I am building plus live, clickable sample websites so you can see how a site feels on your phone before we start.
+  <!-- Page Header -->
+  <section class="home-canvas pt-12 md:pt-18">
+    <p class="home-eyebrow">
+      <span class="home-eyebrow-dot" aria-hidden="true" />
+      <span>Live Sites, Product &amp; Samples</span>
+    </p>
+    <h1 class="home-h2 mt-3 max-w-4xl text-[2.55rem] sm:text-[3.75rem]">Demos &amp; live websites</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate sm:text-xl">
+      Real live websites alongside interactive sample demos and our in-house billing product — so you can test how a site
+      looks and feels on your phone before we start.
     </p>
   </section>
 
-  <!-- Own product: shl-book -->
-  <section class="wrap mt-12" aria-labelledby="shlbook-h">
-    <article class="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-surface p-7 md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-9">
+  <!-- Live Websites: Vaima Jewels & House of Ceramic -->
+  <section class="home-canvas mt-12 md:mt-16" aria-labelledby="live-sites-h">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-sm font-bold text-brand-deep">
-          {shlBook.kind}
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Production Websites</span>
         </p>
-        <h2 id="shlbook-h" class="mt-4 text-3xl sm:text-4xl">{shlBook.name}</h2>
-        <p class="mt-2 text-lg font-bold text-ink">{shlBook.headline}</p>
-        <p class="mt-3 text-slate">{shlBook.summary}</p>
-        <ul class="mt-5 grid gap-2 text-ink">
-          {
-            shlBook.highlights.map((item) => (
-              <li class="flex gap-2.5">
-                <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-        <div class="mt-7 flex flex-wrap items-center gap-4">
-          <a href="/contact?need=Web%20apps%20and%20dashboards" class="btn btn-primary">Ask about shl-book</a>
-          <span class="text-sm font-semibold text-slate">Public link coming once testing wraps up</span>
-        </div>
+        <h2 id="live-sites-h" class="home-h2 mt-2 text-[1.9rem] sm:text-[2.55rem]">Live client websites</h2>
       </div>
-
-      <div class="rounded-2xl border border-line bg-paper p-5" aria-hidden="true">
-        <div class="flex items-center justify-between border-b border-line pb-3">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-slate">Bill book</p>
-            <p class="text-lg font-extrabold text-ink">shl-book</p>
-          </div>
-          <span class="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">In testing</span>
-        </div>
-        <div class="mt-4 space-y-2.5 text-sm">
-          <div class="flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 border border-line">
-            <span class="font-semibold text-ink">Create bill &amp; customer record</span>
-            <span class="font-bold text-brand">Ready</span>
-          </div>
-          <div class="flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 border border-line">
-            <span class="font-semibold text-ink">Track paid &amp; pending bills</span>
-            <span class="font-bold text-brand">Ready</span>
-          </div>
-          <div class="flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 border border-line">
-            <span class="font-semibold text-ink">Built for everyday shop use</span>
-            <span class="font-bold text-slate">Testing</span>
-          </div>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- Live clickable sample demos -->
-  <section class="wrap mt-16" aria-labelledby="samples-h">
-    <div class="max-w-2xl">
-      <h2 id="samples-h" class="text-2xl sm:text-3xl">Clickable sample websites</h2>
-      <p class="mt-2 text-slate">
-        Each demo below is an interactive sample project built to show what a real business site looks and works like on a phone.
-      </p>
+      <p class="text-xs font-bold text-slate">Prior live builds created during my time at Shankh Labs</p>
     </div>
 
-    <div class="mt-8 space-y-6">
+    <div class="mt-8 grid gap-7 lg:grid-cols-2">
       {
-        projects.map((p) => (
-          <article id={p.slug} class="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface md:grid-cols-[0.85fr_1.15fr]">
-            <div class="relative flex flex-col justify-between gap-5 p-6 sm:p-7" style={`background:color-mix(in srgb, ${p.accent} 8%, white)`}>
-              <div class="flex items-center justify-between gap-2">
-                <span class="h-1.5 w-14 rounded-full" style={`background:${p.accent}`} aria-hidden="true" />
-                {p.sample && (
-                  <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-bold text-slate">
-                    Sample project
-                  </span>
-                )}
-              </div>
-
-              {/* Mini preview card so the left panel shows what is inside */}
-              <div class="rounded-xl border border-line bg-surface p-4 text-sm shadow-sm" aria-hidden="true">
-                {p.slug === 'dental-clinic' && (
-                  <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                      <span class="font-extrabold text-ink">Saturday slots</span>
-                      <span class="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-deep">WhatsApp reply</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5 text-center text-xs font-bold">
-                      <span class="rounded-lg border border-line bg-paper py-1.5 text-ink">10:30 am</span>
-                      <span class="rounded-lg border border-brand bg-brand-soft py-1.5 text-brand-deep">12:00 pm</span>
-                      <span class="rounded-lg border border-line bg-paper py-1.5 text-ink">5:00 pm</span>
-                    </div>
-                  </div>
-                )}
-                {p.slug === 'sweet-shop' && (
-                  <div class="space-y-1.5">
-                    <div class="flex justify-between font-bold text-ink">
-                      <span>Kaju katli (500g)</span>
-                      <span>₹450</span>
-                    </div>
-                    <div class="flex justify-between text-slate">
-                      <span>Motichoor laddoo</span>
-                      <span class="font-semibold text-ink">₹240</span>
-                    </div>
-                    <div class="flex justify-between border-t border-line pt-1.5 text-xs font-bold text-brand">
-                      <span>WhatsApp order builder</span>
-                      <span>1-tap send</span>
-                    </div>
-                  </div>
-                )}
-                {p.slug === 'salon' && (
-                  <div class="space-y-2">
-                    <div class="flex gap-1.5 text-xs font-bold">
-                      <span class="rounded-full bg-ink px-2.5 py-0.5 text-white">Hair</span>
-                      <span class="rounded-full border border-line bg-paper px-2.5 py-0.5 text-slate">Skin</span>
-                      <span class="rounded-full border border-line bg-paper px-2.5 py-0.5 text-slate">Nails</span>
-                    </div>
-                    <div class="flex justify-between text-ink">
-                      <span class="font-semibold">Haircut &amp; blow dry</span>
-                      <span class="font-extrabold">₹450</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <p class="text-sm font-semibold text-slate">{p.kind}</p>
-                <h3 class="mt-0.5 text-2xl sm:text-3xl">{p.client}</h3>
-              </div>
+        liveSites.map((siteItem, idx) => (
+          <article
+            id={siteItem.id}
+            class="group flex flex-col overflow-hidden rounded-[1.85rem] border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_24px_54px_-34px_rgba(15,23,42,0.18)]"
+            data-reveal
+            style={`--i:${idx}`}
+          >
+            <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
+              <img
+                src={siteItem.img}
+                alt={siteItem.alt}
+                width="1024"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+              <span class="absolute left-4 top-4 rounded-full bg-ink/88 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-xs">
+                Prior live project
+              </span>
+              <span class="absolute bottom-4 right-4 rounded-full border border-white/20 bg-white/92 px-3 py-1 font-mono text-xs font-bold text-ink shadow-xs">
+                {siteItem.domain}
+              </span>
             </div>
-            <div class="p-7 md:p-9">
-              <p class="text-lg text-ink">{p.summary}</p>
-              <h4 class="mt-6 text-sm font-bold text-ink">What is inside</h4>
-              <ul class="mt-3 flex flex-wrap gap-2">
-                {p.built.map((b) => (
-                  <li class="rounded-full bg-paper px-3.5 py-1.5 text-sm font-semibold text-slate">{b}</li>
-                ))}
+
+            <div class="flex flex-1 flex-col p-6 sm:p-8">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-brand">{siteItem.kind}</p>
+              <h3 class="home-h2 mt-1.5 text-2xl sm:text-3xl">{siteItem.title}</h3>
+              <p class="mt-2.5 text-base leading-relaxed text-slate">{siteItem.summary}</p>
+
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {
+                  siteItem.highlights.map((tag) => (
+                    <li class="rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-ink">
+                      {tag}
+                    </li>
+                  ))
+                }
               </ul>
-              <h4 class="mt-6 text-sm font-bold text-ink">The difference</h4>
-              <p class="mt-1.5 text-slate">{p.result}</p>
-              {p.demoHref && (
-                <div class="mt-6">
-                  <a href={p.demoHref} class="btn btn-primary">Open live demo</a>
-                </div>
-              )}
+
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                <button
+                  type="button"
+                  data-demo-external
+                  data-ext-title={siteItem.title}
+                  data-ext-domain={siteItem.domain}
+                  data-ext-href={siteItem.href}
+                  class="btn btn-primary"
+                >
+                  Visit {siteItem.domain} ↗
+                </button>
+                <a href="/contact?need=Online%20store" class="text-sm font-extrabold text-slate hover:text-ink">
+                  Build something similar →
+                </a>
+              </div>
             </div>
           </article>
         ))
@@ -165,5 +142,207 @@ import { projects, shlBook } from '../data/site';
     </div>
   </section>
 
-  <CallBand heading="Want one built for your business?" text="Tell me what your business does on a free 30-minute call, or ask about pilot pricing for early clients." />
+  <!-- Own product: shl-book -->
+  <section class="home-canvas mt-16 md:mt-24" aria-labelledby="shlbook-h">
+    <article
+      class="grid items-center gap-8 rounded-[2rem] border border-line bg-surface p-6 sm:p-9 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12"
+      data-reveal
+    >
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1 text-xs font-extrabold text-brand-deep">
+          {shlBook.kind}
+        </p>
+        <h2 id="shlbook-h" class="home-h2 mt-4 text-3xl sm:text-[2.65rem]">{shlBook.name}</h2>
+        <p class="mt-2 text-lg font-bold text-ink">{shlBook.headline}</p>
+        <p class="mt-3 text-slate">{shlBook.summary}</p>
+        <ul class="mt-5 grid gap-2.5 text-ink">
+          {
+            shlBook.highlights.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm font-bold sm:text-base">
+                <svg
+                  class="mt-1 shrink-0 text-brand"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="/contact?need=Web%20apps%20and%20dashboards" class="btn btn-primary">Ask about shl-book →</a>
+          <span class="text-sm font-semibold text-slate">Public link coming once testing wraps up</span>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-3xl border border-line bg-paper p-3 shadow-xs">
+        <img
+          src="/images/home/shl-books.jpg"
+          alt="SHL Books billing and GST dashboard screenshot"
+          width="1024"
+          height="504"
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full rounded-2xl border border-line object-cover"
+        />
+      </div>
+    </article>
+  </section>
+
+  <!-- Live clickable sample demos -->
+  <section class="home-canvas mt-16 md:mt-24" aria-labelledby="samples-h">
+    <div class="max-w-2xl" data-reveal>
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true" />
+        <span>Interactive Demos</span>
+      </p>
+      <h2 id="samples-h" class="home-h2 mt-2 text-3xl sm:text-[2.55rem]">Clickable sample websites</h2>
+      <p class="mt-2.5 text-slate">
+        Each demo below is a working sample site built to show what an everyday business site feels like on your phone.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {
+        projects.map((p, idx) => {
+          const thumb = demoImages[p.slug];
+          return (
+            <article
+              id={p.slug}
+              class="flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/45"
+              data-reveal
+              style={`--i:${idx}`}
+            >
+              {thumb && (
+                <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
+                  <img
+                    src={thumb.src}
+                    alt={thumb.alt}
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                  <span class="absolute left-3 top-3 rounded-full border border-line bg-surface/95 px-2.5 py-0.5 text-[0.7rem] font-extrabold text-ink">
+                    Sample project
+                  </span>
+                </div>
+              )}
+
+              <div class="flex flex-1 flex-col p-6">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-brand">{p.kind}</p>
+                <h3 class="home-h2 mt-1.5 text-2xl">{p.client}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate">{p.summary}</p>
+
+                <ul class="mt-4 flex flex-wrap gap-1.5">
+                  {p.built.map((b) => (
+                    <li class="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-slate border border-line">{b}</li>
+                  ))}
+                </ul>
+
+                <p class="mt-4 rounded-xl border border-line bg-paper/75 px-3.5 py-2.5 text-xs font-semibold text-ink">
+                  {p.result}
+                </p>
+
+                {p.demoHref && (
+                  <div class="mt-auto pt-5">
+                    <a href={p.demoHref} class="btn btn-primary w-full">Open live demo →</a>
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- External Link Confirmation Dialog -->
+  <div
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-ext-heading"
+    data-demo-ext-modal
+  >
+    <div class="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-2xl sm:p-7">
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true" />
+        <span>External Website</span>
+      </p>
+      <h3 id="demo-ext-heading" class="home-h2 mt-2 text-2xl">Opening live project</h3>
+      <p class="mt-2.5 text-sm leading-relaxed text-slate">
+        You are about to open <b class="text-ink" data-demo-ext-name>this website</b> (<span class="font-mono text-xs text-ink" data-demo-ext-domain></span>) in a new tab. This live site was built during my time at Shankh Labs.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-end gap-2.5">
+        <button type="button" class="btn btn-quiet !min-h-10" data-demo-ext-cancel>Stay here</button>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary !min-h-10"
+          data-demo-ext-confirm
+        >
+          Continue to site ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <CallBand
+    wide
+    heading="Want one built for your business?"
+    text="Tell me what your business does on a free 30-minute call, or ask about pilot pricing for early clients."
+  />
 </Base>
+
+<script>
+  const extModal = document.querySelector<HTMLElement>('[data-demo-ext-modal]');
+  if (extModal) {
+    const nameEl = extModal.querySelector<HTMLElement>('[data-demo-ext-name]');
+    const domainEl = extModal.querySelector<HTMLElement>('[data-demo-ext-domain]');
+    const confirmEl = extModal.querySelector<HTMLAnchorElement>('[data-demo-ext-confirm]');
+    const cancelBtn = extModal.querySelector<HTMLButtonElement>('[data-demo-ext-cancel]');
+    let lastTrigger: HTMLElement | null = null;
+
+    const closeExt = () => {
+      extModal.classList.add('hidden');
+      extModal.classList.remove('flex');
+      lastTrigger?.focus();
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-demo-external]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lastTrigger = btn;
+        const href = btn.dataset.extHref || '#';
+        const title = btn.dataset.extTitle || 'external site';
+        const domain = btn.dataset.extDomain || '';
+        if (nameEl) nameEl.textContent = title;
+        if (domainEl) domainEl.textContent = domain;
+        if (confirmEl) confirmEl.href = href;
+        extModal.classList.remove('hidden');
+        extModal.classList.add('flex');
+        confirmEl?.focus();
+      });
+    });
+
+    cancelBtn?.addEventListener('click', closeExt);
+    confirmEl?.addEventListener('click', closeExt);
+    extModal.addEventListener('click', (e) => {
+      if (e.target === extModal) closeExt();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !extModal.classList.contains('hidden')) closeExt();
+    });
+  }
+</script>
