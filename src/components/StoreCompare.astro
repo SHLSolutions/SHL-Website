@@ -6,6 +6,11 @@
 // SECURITY: the script only writes numbers via textContent / attributes.
 import { storeCompare as c } from '../data/site';
 
+interface Props {
+  wide?: boolean;
+}
+const { wide = false } = Astro.props;
+
 const months = c.years * 12;
 const inr = (n: number) => '₹' + (Math.round(n / 100) * 100).toLocaleString('en-IN');
 
@@ -33,12 +38,22 @@ const evenText = (even: number) =>
     : `With these numbers, Shopify stays cheaper for the first ${c.years} years.`;
 ---
 
-<section id="shopify-or-custom" class="wrap mt-16 md:mt-24" aria-labelledby="cmp-h">
+<section id="shopify-or-custom" class:list={[wide ? 'home-canvas' : 'wrap', 'mt-20 md:mt-28']} aria-labelledby="cmp-h">
   <div class="max-w-2xl" data-reveal>
-    <h2 id="cmp-h" class="text-[2rem] sm:text-[2.6rem]">Shopify or a custom store?</h2>
-    <p class="mt-4 text-lg text-slate">
+    {
+      wide && (
+        <p class="home-eyebrow mb-3">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Cost clarity</span>
+        </p>
+      )
+    }
+    <h2 id="cmp-h" class:list={[wide ? 'home-h2 text-[2.1rem] sm:text-[2.85rem]' : 'text-[2rem] sm:text-[2.6rem]']}>
+      Shopify or a custom store?
+    </h2>
+    <p class="mt-3 text-lg text-slate">
       Shopify is cheaper to start. A custom store costs more on day one, but has no platform rent and no fee on every
-      order. Here's what each really costs over {c.years} years.
+      order. Compare both over {c.years} years.
     </p>
   </div>
 

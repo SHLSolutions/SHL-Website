@@ -1,29 +1,36 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import CallBand from '../components/CallBand.astro';
+import ServiceMockup from '../components/ServiceMockup.astro';
 import { services, offerings, moreServices, faqs } from '../data/site';
-const groups = [
-  { heading: '', items: offerings },
-  { heading: 'Also on request', items: moreServices },
-];
 ---
 
 <Base
   title="Services"
   description="Custom websites with a content editor, WhatsApp messaging, AI marketing, websites in days, web apps and integrations for small businesses and startups."
 >
-  <section class="wrap pt-14 md:pt-20">
-    <h1 class="max-w-3xl text-[2.5rem] sm:text-6xl">Services</h1>
-    <p class="mt-5 max-w-2xl text-lg text-slate sm:text-xl">
-      Most clients start with a website and add WhatsApp or marketing later. Pick what you need now. Everything fits
-      together when you grow.
+  <section class="home-canvas pt-14 md:pt-20">
+    <p class="home-eyebrow">
+      <span class="home-eyebrow-dot" aria-hidden="true" />
+      <span>Connected studio services</span>
     </p>
-    <nav aria-label="Services on this page" class="mt-8">
+    <h1 class="home-h2 mt-3 max-w-4xl text-[2.5rem] sm:text-[3.8rem]">
+      Start with one service. Connect the rest as you grow.
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate sm:text-xl">
+      Every website, WhatsApp workflow, and custom app is built to fit together cleanly without monthly platform bloat.
+    </p>
+    <nav aria-label="Jump to service" class="mt-8">
       <ul class="flex flex-wrap gap-2">
         {
           services.map((s) => (
             <li>
-              <a href={`#${s.slug}`} class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-ink">
+              <a
+                href={`/services/${s.slug}`}
+                class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+              >
                 {s.title}
               </a>
             </li>
@@ -33,54 +40,94 @@ const groups = [
     </nav>
   </section>
 
-  <div class="wrap mt-14">
+  <!-- Main Offerings: Visual Alternating Grid -->
+  <section class="home-canvas mt-14 space-y-12 md:mt-20 md:space-y-16" aria-label="Core services">
     {
-      groups.map((g) => (
-        <>
-          {g.heading && <h2 class="pb-2 pt-10 text-[1.75rem] sm:text-3xl">{g.heading}</h2>}
-          {g.items.map((s) => (
-        <section id={s.slug} class="grid gap-6 border-t border-line py-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:py-16">
-          <div>
-            <p class="flex flex-wrap items-center gap-2.5 font-bold">
-              <span class="h-2.5 w-2.5 rounded-full" style={`background:${s.accent}`} aria-hidden="true" />
-              {s.title}
-              {s.status && <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 text-sm font-bold text-slate">{s.status}</span>}
-            </p>
-            <h2 class="mt-3 text-[1.85rem] sm:text-4xl">{s.headline}</h2>
-            <p class="mt-3 text-lg font-semibold text-slate">{s.short}</p>
-            {s.price && (
-              <p class="mt-3 font-bold">
-                {s.price} <a href="/pricing" class="link ml-1 inline-block py-1 text-[0.95rem]">See pricing</a>
+      offerings.map((s, idx) => (
+        <article
+          id={s.slug}
+          class="grid items-center gap-8 rounded-[2rem] border border-line bg-surface p-6 sm:p-9 lg:grid-cols-2 lg:gap-12"
+          data-reveal
+        >
+          <div class:list={['max-w-xl', idx % 2 === 1 && 'lg:order-2']}>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <p class="home-eyebrow">
+                <span class="h-2.5 w-2.5 rounded-full" style={`background:${s.accent}`} aria-hidden="true" />
+                <span>{s.title}</span>
               </p>
-            )}
-          </div>
-          <div>
-            <p class="text-lg">{s.detail}</p>
-            <h3 class="mt-7 text-sm font-bold">What's included</h3>
-            <ul class="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+              {s.status && (
+                <span class="rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-extrabold text-slate">
+                  {s.status}
+                </span>
+              )}
+              {s.price && (
+                <span class="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-extrabold text-brand-deep">
+                  {s.price}
+                </span>
+              )}
+            </div>
+
+            <h2 class="home-h2 mt-3 text-[1.9rem] sm:text-[2.45rem]">{s.headline}</h2>
+            <p class="mt-3 text-lg text-slate">{s.short}</p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
               {s.includes.map((item) => (
-                <li class="flex gap-2.5 text-slate">
-                  <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
+                <span class="rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-ink">
                   {item}
-                </li>
+                </span>
               ))}
-            </ul>
-            <a href={`/contact?need=${encodeURIComponent(s.title)}`} class="btn btn-quiet mt-7">
-              {s.cta}
-            </a>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-4">
+              <a href={`/services/${s.slug}`} class="btn btn-primary">Explore {s.title} →</a>
+              <a href={`/contact?need=${encodeURIComponent(s.title)}`} class="btn btn-quiet">{s.cta}</a>
+            </div>
           </div>
-        </section>
-          ))}
-        </>
+
+          <div class:list={['w-full', idx % 2 === 1 && 'lg:order-1']}>
+            <ServiceMockup visual={s.slug} />
+          </div>
+        </article>
       ))
     }
-  </div>
+  </section>
 
-  <section class="wrap mt-12" aria-labelledby="faq-h">
-    <div class="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-      <h2 id="faq-h" class="text-3xl sm:text-4xl">Common questions</h2>
+  <!-- Additional Services -->
+  <section class="home-canvas mt-16 md:mt-24" aria-labelledby="more-srv-h">
+    <h2 id="more-srv-h" class="home-h2 text-2xl sm:text-3xl">Also available on request</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {
+        moreServices.map((s) => (
+          <article
+            id={s.slug}
+            class="flex flex-col rounded-3xl border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand"
+            data-reveal
+          >
+            <div class="srv-compact mb-5">
+              <ServiceMockup visual={s.slug === 'apps' ? 'apps' : s.slug === 'backend' ? 'backend-flow' : 'care-monitor'} />
+            </div>
+            <h3 class="text-xl font-extrabold text-ink">{s.title}</h3>
+            <p class="mt-2 text-sm text-slate">{s.short}</p>
+            <div class="mt-auto flex items-center justify-between pt-5 text-sm font-extrabold">
+              <a href={`/services/${s.slug}`} class="text-brand hover:underline">Explore service →</a>
+              <a href={`/contact?need=${encodeURIComponent(s.title)}`} class="text-slate hover:text-ink">{s.cta}</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="home-canvas mt-16 md:mt-24" aria-labelledby="faq-h">
+    <div class="grid gap-8 rounded-[2rem] border border-line bg-surface p-6 sm:p-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+      <div>
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Common questions</span>
+        </p>
+        <h2 id="faq-h" class="home-h2 mt-3 text-3xl sm:text-4xl">Everything clear before we start.</h2>
+      </div>
       <div class="border-t border-line">
         {
           faqs.map((f) => (
@@ -99,5 +146,5 @@ const groups = [
     </div>
   </section>
 
-  <CallBand heading="Not sure which of these you need?" text="That is what the free call is for. Tell me about the business and I will suggest the smallest thing that helps." />
+  <CallBand wide heading="Not sure which of these you need?" text="That is what the free call is for. Tell me about the business and I will suggest the smallest thing that helps." />
 </Base>

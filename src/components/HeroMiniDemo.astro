@@ -1,0 +1,887 @@
+---
+// Miniature interactive demo drawer rendered inside the hero stage when a visitor
+// clicks any of the 5 floating service cards (or taps a synergy preview).
+---
+
+<div
+  class="mini-demo-backdrop"
+  data-mini-demo-backdrop
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mini-demo-title"
+>
+  <div class="mini-demo-shell" data-mini-demo-shell>
+    <header class="mini-demo-top">
+      <div class="mini-demo-tabs" role="tablist" aria-label="Service previews">
+        <button type="button" role="tab" class="md-tab" data-demo-tab="website" aria-selected="true">Website</button>
+        <button type="button" role="tab" class="md-tab" data-demo-tab="whatsapp" aria-selected="false">WhatsApp</button>
+        <button type="button" role="tab" class="md-tab" data-demo-tab="cms" aria-selected="false">CMS</button>
+        <button type="button" role="tab" class="md-tab" data-demo-tab="software" aria-selected="false">Software</button>
+        <button type="button" role="tab" class="md-tab" data-demo-tab="marketing" aria-selected="false">AI Marketing</button>
+      </div>
+      <button type="button" class="md-close" data-mini-demo-close aria-label="Close preview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="mini-demo-head">
+      <div>
+        <p class="md-kicker" data-demo-kicker>Interactive Browser Preview</p>
+        <h2 id="mini-demo-title" class="md-title" data-demo-title>Website Development</h2>
+      </div>
+      <a href="/contact" class="md-cta" data-demo-cta>Start this project →</a>
+    </div>
+
+    <!-- 1. Website Development: mini browser -->
+    <div class="md-pane" data-demo-pane="website">
+      <div class="mini-browser">
+        <div class="mb-bar">
+          <div class="mb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="mb-url">smilecorner.in</span>
+          <div class="mb-view-toggle" role="group" aria-label="Preview size">
+            <button type="button" class="is-on" data-web-view="desktop">Desktop</button>
+            <button type="button" data-web-view="phone">Phone</button>
+          </div>
+        </div>
+        <div class="mb-screen" data-web-screen data-mode="desktop">
+          <div class="mb-site-nav">
+            <span class="font-extrabold text-ink">Smile Corner</span>
+            <span class="mb-pill-ok">Fast static · 99 Lighthouse</span>
+          </div>
+          <p class="mb-hero-h">Gentle dental care in Virar West.</p>
+          <p class="mb-hero-p">Transparent rates, Saturday slots, and instant WhatsApp confirmation.</p>
+          <div class="mb-actions">
+            <button type="button" class="mb-btn-book" data-web-book>Book Saturday Slot</button>
+            <span class="mb-lead-status" data-web-status>Tap to test enquiry →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. WhatsApp Automation: mini phone -->
+    <div class="md-pane" data-demo-pane="whatsapp" hidden>
+      <div class="mini-phone">
+        <div class="mp-head">
+          <span class="mp-avatar" aria-hidden="true">SC</span>
+          <div>
+            <p class="mp-name">Smile Corner Dental</p>
+            <p class="mp-sub">Official WhatsApp Auto-Reply</p>
+          </div>
+          <span class="mp-badge">Instant</span>
+        </div>
+        <div class="mp-chat">
+          <p class="mp-msg in">Hi Priya! Pick a Saturday slot:</p>
+          <div class="mp-slots" role="group" aria-label="Choose appointment time">
+            <button type="button" class="mp-slot" data-wa-slot="10:30 AM">10:30 AM</button>
+            <button type="button" class="mp-slot is-picked" data-wa-slot="12:00 PM">12:00 PM</button>
+            <button type="button" class="mp-slot" data-wa-slot="4:30 PM">4:30 PM</button>
+          </div>
+          <p class="mp-msg out" data-wa-out>12:00 PM please</p>
+          <p class="mp-msg in" data-wa-in>Confirmed for Sat 12:00 PM ✓ Reminder set for Friday 7 PM.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Content Management: mini live editor -->
+    <div class="md-pane" data-demo-pane="cms" hidden>
+      <div class="mini-cms">
+        <div class="mc-controls">
+          <p class="mc-label">Tap an edit from your phone:</p>
+          <div class="mc-presets">
+            <button type="button" class="mc-preset is-active" data-cms-title="Festive Mithai Box" data-cms-price="₹420 / 500g" data-cms-note="Same-day Virar delivery">Festive Box</button>
+            <button type="button" class="mc-preset" data-cms-title="Kaju Katli Special" data-cms-price="₹900 / kg" data-cms-note="Fresh morning batch">Kaju Katli</button>
+            <button type="button" class="mc-preset" data-cms-title="Sunday Offer: 10% Off" data-cms-price="From ₹240" data-cms-note="Open Sundays 9 AM – 9 PM">Sunday Offer</button>
+          </div>
+        </div>
+        <div class="mc-preview">
+          <div class="mc-pub-row">
+            <span class="text-xs font-bold text-slate">sharmasweets.in</span>
+            <span class="mc-pub-pill" data-cms-badge>Published ✓</span>
+          </div>
+          <p class="mc-live-title" data-cms-live-title>Festive Mithai Box</p>
+          <p class="mc-live-price" data-cms-live-price>₹420 / 500g</p>
+          <p class="mc-live-note" data-cms-live-note>Same-day Virar delivery</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Business Software: mini SHL Books dashboard -->
+    <div class="md-pane" data-demo-pane="software" hidden>
+      <div class="mini-dash">
+        <div class="mds-metrics">
+          <div class="mds-stat">
+            <small>Today's collection</small>
+            <strong data-sw-total>₹12,400</strong>
+          </div>
+          <div class="mds-stat">
+            <small>Open bills</small>
+            <strong data-sw-open>1</strong>
+          </div>
+        </div>
+        <div class="mds-invoice">
+          <div>
+            <p class="text-xs font-bold text-slate">INV #1049 · SHL Books</p>
+            <p class="font-extrabold text-ink">Priya Shah · ₹500</p>
+          </div>
+          <span class="mds-pill is-pending" data-sw-badge>Pending</span>
+        </div>
+        <div class="mds-foot">
+          <button type="button" class="mb-btn-book" data-sw-pay>Mark Paid &amp; Send Receipt</button>
+          <button type="button" class="mds-reset" data-sw-reset>New bill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. AI Marketing: mini campaign generator -->
+    <div class="md-pane" data-demo-pane="marketing" hidden>
+      <div class="mini-ai">
+        <div class="mai-goals">
+          <button type="button" class="mai-goal is-on" data-ai-goal="festive" data-ai-copy="Diwali Gift Boxes are ready! Pre-book before Friday and get free local delivery." data-ai-reach="180" data-ai-conv="24">Festive Offer</button>
+          <button type="button" class="mai-goal" data-ai-goal="recall" data-ai-copy="Hi! It's been 6 months since your last checkup. Reply 1 to lock a Saturday slot." data-ai-reach="95" data-ai-conv="19">6-Month Reminder</button>
+          <button type="button" class="mai-goal" data-ai-goal="launch" data-ai-copy="New weekend combo menu just dropped. Tap to order directly on WhatsApp." data-ai-reach="240" data-ai-conv="31">New Launch</button>
+        </div>
+        <div class="mai-card">
+          <p class="text-xs font-bold text-violet-700">AI-Drafted WhatsApp Broadcast</p>
+          <p class="mai-copy" data-ai-text>Diwali Gift Boxes are ready! Pre-book before Friday and get free local delivery.</p>
+          <div class="mai-stats">
+            <span>Est. reach: <strong data-ai-reach-val>180</strong></span>
+            <span>Expected replies: <strong data-ai-conv-val>24</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mini-demo-backdrop[hidden] {
+    display: none;
+  }
+
+  .mini-demo-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.36);
+    backdrop-filter: blur(8px);
+    animation: md-fade 180ms ease-out;
+  }
+
+  .mini-demo-shell {
+    width: 100%;
+    max-width: 34rem;
+    border-radius: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 30px 70px -20px rgba(15, 23, 42, 0.34);
+    padding: 1.15rem;
+    animation: md-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (min-width: 640px) {
+    .mini-demo-shell {
+      padding: 1.35rem;
+    }
+  }
+
+  .mini-demo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .mini-demo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .md-tab {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.32rem 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-slate);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .md-tab[aria-selected='true'] {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  .md-close {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .md-close:hover {
+    border-color: var(--color-ink);
+  }
+
+  .mini-demo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .md-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  .md-title {
+    margin-top: 0.15rem;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: var(--color-ink);
+  }
+
+  .md-cta {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-brand);
+    text-decoration: none;
+  }
+  .md-cta:hover {
+    text-decoration: underline;
+  }
+
+  .md-pane {
+    margin-top: 1rem;
+  }
+
+  /* 1. Browser */
+  .mini-browser {
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .mb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .mb-dots {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .mb-dots span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #cbd5e1;
+  }
+
+  .mb-url {
+    border-radius: 999px;
+    background: var(--color-paper);
+    padding: 0.18rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  .mb-view-toggle {
+    display: inline-flex;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    padding: 2px;
+    background: var(--color-paper);
+  }
+
+  .mb-view-toggle button {
+    border-radius: 999px;
+    padding: 0.16rem 0.52rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+  .mb-view-toggle button.is-on {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
+
+  .mb-screen {
+    margin: 0.75rem auto;
+    border-radius: 0.85rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 1rem;
+    transition: max-width 220ms ease;
+  }
+
+  .mb-screen[data-mode='phone'] {
+    max-width: 18.5rem;
+  }
+
+  .mb-site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .mb-pill-ok {
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+
+  .mb-hero-h {
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .mb-hero-p {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--color-slate);
+  }
+
+  .mb-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .mb-btn-book {
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mb-btn-book:hover {
+    background: var(--color-brand-deep);
+  }
+
+  .mb-lead-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  /* 2. Phone WhatsApp */
+  .mini-phone {
+    overflow: hidden;
+    border-radius: 1.1rem;
+    border: 1px solid var(--color-line);
+    background: #efeae2;
+  }
+
+  .mp-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #075e54;
+    color: #fff;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .mp-avatar {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .mp-name {
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .mp-sub {
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+
+  .mp-badge {
+    margin-left: auto;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 0.16rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .mp-chat {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.85rem;
+  }
+
+  .mp-msg {
+    max-width: 85%;
+    border-radius: 0.75rem;
+    padding: 0.48rem 0.72rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .mp-msg.in {
+    justify-self: start;
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .mp-msg.out {
+    justify-self: end;
+    background: #d9fdd3;
+    color: var(--color-ink);
+  }
+
+  .mp-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .mp-slot {
+    border-radius: 999px;
+    border: 1px solid #16a34a;
+    background: #fff;
+    color: #15803d;
+    padding: 0.28rem 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mp-slot.is-picked {
+    background: #16a34a;
+    color: #fff;
+  }
+
+  /* 3. CMS */
+  .mini-cms {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .mc-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  .mc-presets {
+    margin-top: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .mc-preset {
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .mc-preset.is-active {
+    border-color: #ea580c;
+    background: #ffedd5;
+    color: #9a3412;
+  }
+
+  .mc-preview {
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.9rem 1rem;
+  }
+
+  .mc-pub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mc-pub-pill {
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.14rem 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .mc-live-title {
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .mc-live-price {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ea580c;
+  }
+  .mc-live-note {
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    color: var(--color-slate);
+  }
+
+  /* 4. Software Dashboard */
+  .mini-dash {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .mds-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .mds-stat {
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.65rem 0.85rem;
+  }
+  .mds-stat small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+  .mds-stat strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .mds-invoice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .mds-pill {
+    border-radius: 999px;
+    padding: 0.2rem 0.62rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .mds-pill.is-pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .mds-pill.is-paid {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .mds-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .mds-reset {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+
+  /* 5. AI Marketing */
+  .mini-ai {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .mai-goals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .mai-goal {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.36rem 0.78rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .mai-goal.is-on {
+    border-color: #7c3aed;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+
+  .mai-card {
+    border-radius: 1rem;
+    border: 1px solid #ddd6fe;
+    background: #faf5ff;
+    padding: 0.9rem 1rem;
+  }
+
+  .mai-copy {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .mai-stats {
+    margin-top: 0.7rem;
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--color-slate);
+  }
+
+  @keyframes md-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes md-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import type { HeroServiceId } from '../data/hero';
+
+  const META: Record<HeroServiceId, { kicker: string; title: string; need: string }> = {
+    website: { kicker: 'Interactive Browser Preview', title: 'Website Development', need: 'Custom website' },
+    whatsapp: { kicker: 'Interactive Phone Chat', title: 'WhatsApp Automation', need: 'WhatsApp messaging' },
+    cms: { kicker: 'Live Phone Editor', title: 'Content Management', need: 'Custom website' },
+    software: { kicker: 'SHL Books Mini Dashboard', title: 'Business Software', need: 'Web apps and dashboards' },
+    marketing: { kicker: 'Campaign Generator Preview', title: 'AI Marketing', need: 'AI marketing' },
+  };
+
+  const backdrop = document.querySelector<HTMLElement>('[data-mini-demo-backdrop]');
+  if (backdrop) {
+    const closeBtn = backdrop.querySelector<HTMLButtonElement>('[data-mini-demo-close]');
+    const tabs = [...backdrop.querySelectorAll<HTMLButtonElement>('[data-demo-tab]')];
+    const panes = [...backdrop.querySelectorAll<HTMLElement>('[data-demo-pane]')];
+    const kickerEl = backdrop.querySelector<HTMLElement>('[data-demo-kicker]');
+    const titleEl = backdrop.querySelector<HTMLElement>('[data-demo-title]');
+    const ctaEl = backdrop.querySelector<HTMLAnchorElement>('[data-demo-cta]');
+    let lastTrigger: HTMLElement | null = null;
+
+    function selectTab(id: HeroServiceId) {
+      const m = META[id];
+      if (kickerEl) kickerEl.textContent = m.kicker;
+      if (titleEl) titleEl.textContent = m.title;
+      if (ctaEl) ctaEl.href = `/contact?need=${encodeURIComponent(m.need)}`;
+
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.demoTab === id)));
+      panes.forEach((p) => {
+        p.hidden = p.dataset.demoPane !== id;
+      });
+    }
+
+    function openDemo(id: HeroServiceId, trigger?: HTMLElement | null) {
+      lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
+      selectTab(id);
+      backdrop!.hidden = false;
+      closeBtn?.focus();
+    }
+
+    function closeDemo() {
+      backdrop!.hidden = true;
+      lastTrigger?.focus();
+      lastTrigger = null;
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        const id = t.dataset.demoTab as HeroServiceId;
+        if (id) selectTab(id);
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeDemo);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeDemo();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) closeDemo();
+    });
+
+    // Listen for card clicks & synergy preview button from HeroStage
+    document.addEventListener('shl:open-hero-demo', (e) => {
+      const custom = e as CustomEvent<{ id: HeroServiceId; trigger?: HTMLElement | null }>;
+      openDemo(custom.detail?.id || 'website', custom.detail?.trigger);
+    });
+
+    // 1. Website mini-browser interactions
+    const webScreen = backdrop.querySelector<HTMLElement>('[data-web-screen]');
+    const webViews = [...backdrop.querySelectorAll<HTMLButtonElement>('[data-web-view]')];
+    const webBook = backdrop.querySelector<HTMLButtonElement>('[data-web-book]');
+    const webStatus = backdrop.querySelector<HTMLElement>('[data-web-status]');
+
+    webViews.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.webView || 'desktop';
+        if (webScreen) webScreen.dataset.mode = mode;
+        webViews.forEach((b) => b.classList.toggle('is-on', b === btn));
+      });
+    });
+
+    webBook?.addEventListener('click', () => {
+      if (webStatus) {
+        webStatus.textContent = 'Enquiry routed to WhatsApp ✓';
+        webStatus.style.color = '#15803d';
+      }
+    });
+
+    // 2. WhatsApp mini-phone interactions
+    const waSlots = [...backdrop.querySelectorAll<HTMLButtonElement>('[data-wa-slot]')];
+    const waOut = backdrop.querySelector<HTMLElement>('[data-wa-out]');
+    const waIn = backdrop.querySelector<HTMLElement>('[data-wa-in]');
+
+    waSlots.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slot = btn.dataset.waSlot || '12:00 PM';
+        waSlots.forEach((b) => b.classList.toggle('is-picked', b === btn));
+        if (waOut) waOut.textContent = `${slot} please`;
+        if (waIn) waIn.textContent = `Confirmed for Sat ${slot} ✓ Reminder set for Friday 7 PM.`;
+      });
+    });
+
+    // 3. CMS mini-editor interactions
+    const cmsPresets = [...backdrop.querySelectorAll<HTMLButtonElement>('[data-cms-title]')];
+    const cmsTitle = backdrop.querySelector<HTMLElement>('[data-cms-live-title]');
+    const cmsPrice = backdrop.querySelector<HTMLElement>('[data-cms-live-price]');
+    const cmsNote = backdrop.querySelector<HTMLElement>('[data-cms-live-note]');
+
+    cmsPresets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cmsPresets.forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (cmsTitle) cmsTitle.textContent = btn.dataset.cmsTitle || '';
+        if (cmsPrice) cmsPrice.textContent = btn.dataset.cmsPrice || '';
+        if (cmsNote) cmsNote.textContent = btn.dataset.cmsNote || '';
+      });
+    });
+
+    // 4. Business software interactions
+    const swTotal = backdrop.querySelector<HTMLElement>('[data-sw-total]');
+    const swOpen = backdrop.querySelector<HTMLElement>('[data-sw-open]');
+    const swBadge = backdrop.querySelector<HTMLElement>('[data-sw-badge]');
+    const swPay = backdrop.querySelector<HTMLButtonElement>('[data-sw-pay]');
+    const swReset = backdrop.querySelector<HTMLButtonElement>('[data-sw-reset]');
+    let collected = 12400;
+    let paid = false;
+
+    swPay?.addEventListener('click', () => {
+      if (paid) return;
+      paid = true;
+      collected += 500;
+      if (swTotal) swTotal.textContent = `₹${collected.toLocaleString('en-IN')}`;
+      if (swOpen) swOpen.textContent = '0';
+      if (swBadge) {
+        swBadge.textContent = 'Paid ✓';
+        swBadge.classList.remove('is-pending');
+        swBadge.classList.add('is-paid');
+      }
+      swPay.textContent = 'Receipt Sent on WhatsApp ✓';
+    });
+
+    swReset?.addEventListener('click', () => {
+      paid = false;
+      if (swOpen) swOpen.textContent = '1';
+      if (swBadge) {
+        swBadge.textContent = 'Pending';
+        swBadge.classList.remove('is-paid');
+        swBadge.classList.add('is-pending');
+      }
+      if (swPay) swPay.textContent = 'Mark Paid & Send Receipt';
+    });
+
+    // 5. AI Marketing interactions
+    const aiGoals = [...backdrop.querySelectorAll<HTMLButtonElement>('[data-ai-goal]')];
+    const aiText = backdrop.querySelector<HTMLElement>('[data-ai-text]');
+    const aiReach = backdrop.querySelector<HTMLElement>('[data-ai-reach-val]');
+    const aiConv = backdrop.querySelector<HTMLElement>('[data-ai-conv-val]');
+
+    aiGoals.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        aiGoals.forEach((b) => b.classList.toggle('is-on', b === btn));
+        if (aiText) aiText.textContent = btn.dataset.aiCopy || '';
+        if (aiReach) aiReach.textContent = btn.dataset.aiReach || '180';
+        if (aiConv) aiConv.textContent = btn.dataset.aiConv || '24';
+      });
+    });
+  }
+</script>

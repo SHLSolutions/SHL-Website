@@ -1,0 +1,761 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/anton/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import { heroCards, heroCopy, heroSpheres, type HeroServiceId } from '../data/hero';
+import HeroMiniDemo from './HeroMiniDemo.astro';
+
+const renderIcon = (id: HeroServiceId) => id;
+---
+
+<section class="hero-stage" data-hero-stage aria-labelledby="hero-heading">
+  <!-- Decorative orbital hairline arcs + soft bottom fade into paper -->
+  <svg class="hero-orbits" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <ellipse cx="960" cy="360" rx="520" ry="260" transform="rotate(-12 960 360)" />
+    <ellipse cx="980" cy="370" rx="340" ry="340" />
+    <path d="M 180 680 Q 620 460 1380 80" />
+  </svg>
+
+  <!-- Canvas for cursor pond ripples and synergy connection beams -->
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+  <!-- Glossy 3D-style spheres across back, mid, and edge-front depth planes -->
+  <div class="hero-spheres" aria-hidden="true">
+    {
+      heroSpheres.map((s) => (
+        <span
+          class:list={['hero-sphere', `sp-${s.palette}`, `sp-layer-${s.layer}`]}
+          data-hero-sphere
+          data-size={s.size}
+          data-x={s.xPct}
+          data-y={s.yPct}
+          data-depth={s.depth}
+          data-phase={s.phase}
+          data-layer={s.layer}
+          style={`--sp-size:${s.size}px;--sp-x:${s.xPct}%;--sp-y:${s.yPct}%;--sp-blur:${s.blur ?? 0}px;`}
+        />
+      ))
+    }
+  </div>
+
+  <div class="hero-inner hero-wrap">
+    <!-- Left editorial column (protected safe-zone from floating cards) -->
+    <div class="hero-copy intro-hero" data-hero-copy>
+      <p class="hero-eyebrow">
+        <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+        <span>{heroCopy.eyebrow}</span>
+      </p>
+
+      <h1 id="hero-heading" class="hero-h1">
+        <span class="hl-block">Your Business</span>
+        <span class="hl-block">Deserves <span class="hl-more-serif">more</span></span>
+        <span class="hl-block">Than Just</span>
+        <span class="hl-block">a Website.</span>
+      </h1>
+
+      <p class="hero-sub">{heroCopy.supporting}</p>
+
+      <div class="hero-ctas">
+        <a href={heroCopy.primaryCta.href} class="btn btn-primary hero-primary-btn">
+          <span>{heroCopy.primaryCta.label}</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <a href={heroCopy.secondaryCta.href} class="hero-secondary-btn">
+          <span class="hero-play-ring" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" style="margin-left:2px">
+              <path d="M5.5 3.6L16.5 10l-11 6.4V3.6z" />
+            </svg>
+          </span>
+          <span>{heroCopy.secondaryCta.label}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 5 Floating interactive service cards -->
+    <div class="hero-cards-layer intro-hero" data-hero-cards>
+      {
+        heroCards.map((card) => (
+          <button
+            type="button"
+            class="hero-card"
+            data-hero-card={card.id}
+            data-tilt={card.anchor.tilt}
+            data-phase={card.float.phase}
+            data-speed-x={card.float.speedX}
+            data-speed-y={card.float.speedY}
+            data-amp-x={card.float.ampX}
+            data-amp-y={card.float.ampY}
+            style={`--card-tint:${card.tint};--card-accent:${card.accent};--card-icon-bg:${card.iconBg};--card-x:${card.anchor.xPct}%;--card-y:${card.anchor.yPct}%;--card-tilt:${card.anchor.tilt}deg;`}
+            aria-label={`${card.title} — click to preview interactive demo`}
+          >
+            <span class="hc-icon" aria-hidden="true">
+              {renderIcon(card.id) === 'website' && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="4.5" width="17" height="11.5" rx="2.2" fill="#2563eb" />
+                  <rect x="5.2" y="6.2" width="13.6" height="8" rx="1" fill="#dbeafe" />
+                  <path d="M2 18.2h20l-1.4 1.8H3.4L2 18.2Z" fill="#1d4ed8" />
+                </svg>
+              )}
+              {renderIcon(card.id) === 'whatsapp' && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3a8.8 8.8 0 0 0-7.6 13.2L3.2 21l4.9-1.2A8.8 8.8 0 1 0 12 3Z" fill="#22c55e" />
+                  <path d="M9.4 8.7c-.2-.4-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#fff" />
+                </svg>
+              )}
+              {renderIcon(card.id) === 'cms' && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4 4.5 8.2 12 12.4l7.5-4.2L12 4Z" fill="#fb923c" />
+                  <path d="m4.5 12 7.5 4.2 7.5-4.2" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="m4.5 15.8 7.5 4.2 7.5-4.2" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {renderIcon(card.id) === 'software' && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="7" height="7" rx="2" fill="#34d399" />
+                  <rect x="13" y="4" width="7" height="7" rx="2" fill="#10b981" />
+                  <rect x="4" y="13" width="7" height="7" rx="2" fill="#0d9488" />
+                  <rect x="13" y="13" width="7" height="7" rx="2" fill="#5eead4" />
+                </svg>
+              )}
+              {renderIcon(card.id) === 'marketing' && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="4.5" y="13" width="3.5" height="6.5" rx="1.2" fill="#a78bfa" />
+                  <rect x="10.2" y="9" width="3.5" height="10.5" rx="1.2" fill="#8b5cf6" />
+                  <rect x="16" y="4.5" width="3.5" height="15" rx="1.2" fill="#6d28d9" />
+                </svg>
+              )}
+            </span>
+            <span class="hc-label">{card.title}</span>
+            <span class="hc-arrow" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Synergy outcome toast + quick-connect bar -->
+  <div class="hero-dock hero-wrap intro-hero" data-hero-dock>
+    <div class="synergy-toast" data-synergy-toast hidden role="status" aria-live="polite">
+      <div class="syn-text">
+        <span class="syn-pair" data-synergy-pair>Website + WhatsApp</span>
+        <strong class="syn-title" data-synergy-title>More Customer Enquiries</strong>
+        <span class="syn-desc" data-synergy-desc>Website visitors book or enquire and get an instant WhatsApp reply within seconds.</span>
+      </div>
+      <div class="syn-actions">
+        <button type="button" class="syn-open" data-synergy-open data-open-demo="whatsapp">Try preview →</button>
+        <button type="button" class="syn-close" data-synergy-close aria-label="Dismiss outcome">×</button>
+      </div>
+    </div>
+
+    <div class="hero-hint-bar">
+      <span class="hint-lead">Tap any card to preview · Connect two:</span>
+      <div class="combo-chips">
+        <button type="button" class="combo-chip" data-combo-pair="website+whatsapp">Website + WhatsApp</button>
+        <button type="button" class="combo-chip" data-combo-pair="whatsapp+software">WhatsApp + Software</button>
+        <button type="button" class="combo-chip" data-combo-pair="website+cms">Website + CMS</button>
+      </div>
+    </div>
+  </div>
+
+  <HeroMiniDemo />
+</section>
+
+<style>
+  .hero-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(62% 55% at 72% 40%, rgba(219, 234, 254, 0.34), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(45% 45% at 92% 18%, rgba(252, 231, 243, 0.36), rgba(255, 255, 255, 0) 72%),
+      radial-gradient(45% 45% at 10% 90%, rgba(224, 231, 255, 0.32), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, #ffffff 0%, #ffffff 86%, var(--color-paper) 100%);
+    padding-top: 2rem;
+    padding-bottom: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-stage {
+      min-height: 50rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 2.75rem;
+      padding-bottom: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-stage {
+      min-height: 46rem;
+      padding-top: 3.75rem;
+      padding-bottom: 2rem;
+    }
+  }
+
+  .hero-orbits {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-orbits ellipse,
+  .hero-orbits path {
+    fill: none;
+    stroke: rgba(15, 23, 42, 0.055);
+    stroke-width: 1.15;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Glossy spheres layer */
+  .hero-spheres {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-sphere {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--sp-size);
+    height: var(--sp-size);
+    border-radius: 999px;
+    transform: translate3d(calc(var(--sp-x) - var(--sp-size) / 2), calc(var(--sp-y) - var(--sp-size) / 2), 0);
+    filter: blur(var(--sp-blur, 0px));
+    will-change: transform;
+  }
+
+  /* Specular inner glass sheen */
+  .hero-sphere::before {
+    content: '';
+    position: absolute;
+    inset: 9% 16% 45% 14%;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at 36% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0) 75%);
+    transform: rotate(-18deg);
+  }
+
+  .hero-sphere::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    box-shadow: inset -6px -10px 18px rgba(15, 23, 42, 0.14), inset 4px 5px 12px rgba(255, 255, 255, 0.72);
+  }
+
+  .sp-layer-back {
+    z-index: 1;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .sp-layer-mid {
+    z-index: 3;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+  }
+  .sp-layer-mid.is-dragging {
+    cursor: grabbing;
+  }
+  .sp-layer-front {
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .sp-blue {
+    background:
+      radial-gradient(circle at 30% 28%, #dbeafe 0%, #60a5fa 32%, #2563eb 68%, #4338ca 100%);
+    box-shadow: 0 24px 48px -14px rgba(37, 99, 235, 0.42);
+  }
+
+  .sp-pink {
+    background:
+      radial-gradient(circle at 32% 28%, #ffe4e6 0%, #fda4af 36%, #f43f5e 72%, #be185d 100%);
+    box-shadow: 0 20px 40px -14px rgba(244, 63, 94, 0.36);
+  }
+
+  .sp-violet {
+    background:
+      radial-gradient(circle at 30% 28%, #f3e8ff 0%, #c084fc 38%, #9333ea 74%, #5b21b6 100%);
+    box-shadow: 0 20px 42px -14px rgba(147, 51, 234, 0.32);
+  }
+
+  .sp-amber {
+    background:
+      radial-gradient(circle at 32% 28%, #fef3c7 0%, #fbbf24 35%, #f97316 74%, #c2410c 100%);
+    box-shadow: 0 18px 34px -12px rgba(249, 115, 22, 0.36);
+  }
+
+  .sp-mint {
+    background:
+      radial-gradient(circle at 32% 28%, #d1fae5 0%, #6ee7b7 38%, #10b981 74%, #047857 100%);
+    box-shadow: 0 18px 34px -12px rgba(16, 185, 129, 0.34);
+  }
+
+  @media (max-width: 767px) {
+    .hero-sphere {
+      opacity: 0.45;
+    }
+    .sp-layer-front {
+      display: none;
+    }
+  }
+
+  /* Hero inner & copy */
+  .hero-inner {
+    position: relative;
+    z-index: 4;
+  }
+
+  .hero-wrap {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-wrap {
+      width: min(92vw, 96rem);
+      padding-inline: 0;
+    }
+  }
+
+  .hero-copy {
+    position: relative;
+    max-width: 48rem;
+    padding: 0.75rem 0.5rem 0.75rem 0;
+    background: transparent;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.4rem 1rem;
+    font-family: "Plus Jakarta Sans Variable", var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.2);
+  }
+
+  .hero-eyebrow-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 3px rgba(0, 96, 230, 0.16);
+  }
+
+  .hero-h1 {
+    margin-top: 1.25rem;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.15rem, 5.25vw, 5.45rem);
+    line-height: 0.91;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    color: #0b1120;
+  }
+
+  .hl-block {
+    display: block;
+  }
+
+  .hero-h1 .hl-more-serif {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: lowercase;
+    color: var(--color-brand);
+    font-size: 1.08em;
+    letter-spacing: -0.02em;
+    padding-left: 0.06em;
+  }
+
+  .hero-sub {
+    margin-top: 1.3rem;
+    max-width: 39rem;
+    font-family: "Plus Jakarta Sans Variable", var(--font-sans);
+    font-size: clamp(1.06rem, 1.28vw, 1.26rem);
+    line-height: 1.62;
+    color: var(--color-slate);
+  }
+
+  .hero-ctas {
+    margin-top: 1.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .hero-primary-btn {
+    min-height: 3.35rem;
+    padding-inline: 1.65rem;
+    font-family: "Plus Jakarta Sans Variable", var(--font-sans);
+    font-size: 1.04rem;
+    box-shadow: 0 14px 28px -12px rgba(0, 96, 230, 0.55);
+  }
+
+  .hero-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-height: 3.35rem;
+    padding: 0.25rem 0.45rem;
+    font-family: "Plus Jakarta Sans Variable", var(--font-sans);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    transition: color 150ms ease;
+  }
+  .hero-secondary-btn:hover {
+    color: var(--color-brand);
+  }
+
+  .hero-play-ring {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 999px;
+    border: 1.75px solid var(--color-brand);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-brand);
+    box-shadow: 0 8px 20px -10px rgba(0, 96, 230, 0.4);
+    transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .hero-secondary-btn:hover .hero-play-ring {
+    background: var(--color-brand);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  /* Floating service cards */
+  .hero-cards-layer {
+    position: relative;
+    z-index: 6;
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  @media (max-width: 420px) {
+    .hero-cards-layer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero-inner {
+      position: static;
+    }
+
+    .hero-cards-layer {
+      position: absolute;
+      inset: 0;
+      margin-top: 0;
+      display: block;
+      pointer-events: none;
+    }
+  }
+
+  .hero-card {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+    border-radius: 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    background: var(--card-tint, rgba(255, 255, 255, 0.82));
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    padding: 0.68rem 0.78rem;
+    text-align: left;
+    color: var(--color-ink);
+    box-shadow:
+      0 18px 38px -18px rgba(15, 23, 42, 0.24),
+      0 2px 6px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .hero-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      min-width: 12.6rem;
+      max-width: 14.4rem;
+      padding: 0.74rem 0.85rem;
+      touch-action: none;
+      will-change: transform;
+      transform: translate3d(calc(var(--card-x) - 50%), calc(var(--card-y) - 50%), 0) rotate(var(--card-tilt));
+    }
+  }
+
+  .hero-card:hover {
+    border-color: var(--card-accent, var(--color-brand));
+    box-shadow:
+      0 22px 44px -16px rgba(15, 23, 42, 0.28),
+      0 0 0 1px color-mix(in srgb, var(--card-accent, #0060e6) 28%, transparent);
+  }
+
+  .hero-card.is-dragging {
+    z-index: 20;
+    cursor: grabbing;
+    box-shadow: 0 28px 54px -16px rgba(15, 23, 42, 0.34);
+  }
+
+  .hero-card.is-paired {
+    border-color: var(--card-accent, var(--color-brand));
+    box-shadow:
+      0 20px 44px -12px color-mix(in srgb, var(--card-accent, #0060e6) 42%, transparent),
+      0 0 0 2px color-mix(in srgb, var(--card-accent, #0060e6) 38%, transparent);
+  }
+
+  .hc-icon {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+    border-radius: 0.72rem;
+    background: var(--card-icon-bg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .hc-label {
+    font-family: "Plus Jakarta Sans Variable", var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--color-ink);
+  }
+
+  .hc-arrow {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--color-slate);
+    transition: transform 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .hero-card:hover .hc-arrow {
+    transform: translateX(2px);
+    border-color: var(--card-accent);
+    color: var(--card-accent);
+  }
+
+  /* Bottom dock: synergy outcome toast + hint bar */
+  .hero-dock {
+    position: relative;
+    z-index: 8;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-dock {
+      margin-top: 2.25rem;
+    }
+  }
+
+  .synergy-toast[hidden] {
+    display: none;
+  }
+
+  .synergy-toast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    max-width: 39rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--syn-accent, #0060e6) 35%, white);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 0.72rem 0.95rem;
+    box-shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.28);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .synergy-toast {
+      position: absolute;
+      bottom: calc(100% + 0.7rem);
+      left: 0;
+      z-index: 12;
+    }
+  }
+
+  .synergy-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .syn-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.55rem;
+  }
+
+  .syn-pair {
+    border-radius: 999px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+    padding: 0.14rem 0.52rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .syn-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .syn-desc {
+    flex-basis: 100%;
+    font-size: 0.82rem;
+    color: var(--color-slate);
+  }
+
+  .syn-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .syn-open {
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    padding: 0.36rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .syn-close {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+
+  .hero-hint-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .hint-lead {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  .combo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .combo-chip {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.86);
+    padding: 0.34rem 0.72rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .combo-chip:hover,
+  .combo-chip.is-active {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-sphere,
+    .hero-card {
+      transition: none;
+    }
+    .hero-canvas {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { initHeroStage } from '../scripts/hero-physics';
+  import type { HeroServiceId } from '../data/hero';
+
+  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+  if (stage) {
+    initHeroStage(stage);
+
+    // Open miniature interactive demo when a card is clicked (ignoring drag releases)
+    const cards = [...stage.querySelectorAll<HTMLButtonElement>('[data-hero-card]')];
+    cards.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.suppressClick === '1') return;
+        const id = btn.dataset.heroCard as HeroServiceId;
+        if (!id) return;
+        document.dispatchEvent(new CustomEvent('shl:open-hero-demo', { detail: { id, trigger: btn } }));
+      });
+    });
+  }
+</script>

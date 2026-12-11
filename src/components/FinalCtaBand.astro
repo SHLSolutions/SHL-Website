@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="home-canvas mt-20 md:mt-28">
+  <div class="relative grid items-center gap-8 overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:p-14">
+    <div class="relative z-10 max-w-2xl">
+      <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-sky-300">
+        <span class="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true"></span>
+        <span>Ready when you are</span>
+      </p>
+      <h2 class="home-h2 mt-3 !text-white text-[2.2rem] sm:text-[3.1rem]">
+        Tell me what your business needs.
+      </h2>
+      <p class="mt-4 max-w-xl text-lg text-slate-300">
+        Start with a free 30-minute call and zero obligation. {site.replyPromise}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="/contact" class="btn bg-white text-ink hover:bg-brand-soft">Book a free call →</a>
+        <a
+          href={`mailto:${site.email}`}
+          class="btn text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)] hover:shadow-[inset_0_0_0_1.5px_#fff]"
+        >
+          Email {site.email}
+        </a>
+        <a href="/pricing" class="ml-1 text-sm font-bold text-sky-300 hover:underline">See public pricing →</a>
+      </div>
+    </div>
+
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 aspect-[4/3]">
+      <img
+        src="/images/home/cta-studio.jpg"
+        alt="Deep navy and cobalt glass geometric studio artwork"
+        width="1024"
+        height="768"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</section>

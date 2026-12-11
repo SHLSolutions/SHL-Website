@@ -1,67 +1,301 @@
 ---
-import Logo from './Logo.astro';
-import { nav } from '../data/site';
+import { nav, whatsappLink } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const waHref = whatsappLink('Hi SHL Solutions, I found your website and would like to talk about a project.');
+const waTarget = waHref || '/contact';
+const waLabel = waHref ? 'Chat on WhatsApp' : 'Contact SHL Solutions';
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-  <div class="wrap flex h-16 items-center justify-between gap-4">
-    <a href="/" class="rounded-lg" aria-label="SHL Solutions home">
-      <span id="nav-logo-slot" class="inline-block"><Logo height={38} alt="" /></span>
+<header class="site-header sticky top-0 z-40" data-site-header>
+  <div class="site-edge header-row">
+    <!-- Clear one-line logo: <S> vector mark + bold "SHL Solutions" -->
+    <a href="/" class="logo-link rounded-lg focus-visible:outline-offset-4" aria-label="SHL Solutions home">
+      <span id="nav-logo-slot" class="inline-flex items-center gap-2.5">
+        <svg
+          class="h-7 w-auto shrink-0 sm:h-8"
+          viewBox="92 344 816 310"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="nav-shl-b" gradientUnits="userSpaceOnUse" x1="0" y1="194" x2="0" y2="477">
+              <stop offset="0" stop-color="#0092ff" />
+              <stop offset=".45" stop-color="#0068f7" />
+              <stop offset=".75" stop-color="#003bc4" />
+              <stop offset="1" stop-color="#001a94" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(-298.5 165.1) scale(0.99379)">
+            <path fill="url(#nav-shl-b)" d="M546.7 200.8Q554 194 564.0 194.0L584.0 194.0Q594 194 594.0 204.0L594.0 234.0Q594 240 589.6 244.1L493.9 334.3Q491 337 494.0 339.7L589.6 427.0Q594 431 594.0 437.0L594.0 467.0Q594 477 584.0 477.0L564.0 477.0Q554 477 546.6 470.2L407.6 343.1Q401 337 407.6 330.9Z" />
+            <path fill="url(#nav-shl-b)" transform="translate(-563 0)" d="M1762.4 330.9Q1769 337 1762.4 343.1L1623.4 470.2Q1616 477 1606.0 477.0L1586.0 477.0Q1576 477 1576.0 467.0L1576.0 437.0Q1576 431 1580.4 427.0L1676.0 339.7Q1679 337 1676.1 334.3L1580.4 244.1Q1576 240 1576.0 234.0L1576.0 204.0Q1576 194 1586.0 194.0L1606.0 194.0Q1616 194 1623.3 200.8Z" />
+            <path fill="#0b1120" transform="translate(0 16.5)" d="M930 198V256H741V288H865A74 77 0 0 1 939 365A74 78 0 0 1 865 443H668V385H871V346H741A73 74 0 0 1 668 272A73 74 0 0 1 741 198Z" />
+          </g>
+        </svg>
+        <span class="whitespace-nowrap text-[1.15rem] font-extrabold tracking-[-0.025em] text-ink sm:text-[1.28rem]">
+          SHL Solutions
+        </span>
+      </span>
     </a>
 
-    <nav aria-label="Main" class="intro-hero hidden md:block">
-      <ul class="flex items-center gap-1">
+    <!-- Desktop navigation: 4 links with sliding blue underline + CTA -->
+    <nav aria-label="Main" class="intro-hero hidden md:flex md:items-center md:gap-4">
+      <ul class="relative flex items-center gap-1" data-nav-list>
         {
           nav.map((item) => (
             <li>
               <a
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                class="rounded-full px-4 py-2 font-semibold text-slate transition-colors hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink"
+                data-nav-link
+                class="nav-link relative inline-flex min-h-10 items-center px-3.5 py-2 text-[0.98rem] font-semibold text-slate transition-colors hover:text-ink aria-[current=page]:font-bold aria-[current=page]:text-ink"
               >
                 {item.label}
               </a>
             </li>
           ))
         }
-        <li class="ml-2">
-          <a href="/contact" class="btn btn-primary !min-h-10 !px-5">Book a free call</a>
-        </li>
+        <span class="nav-underline" data-nav-underline aria-hidden="true"></span>
       </ul>
+
+      <a href="/contact" class="btn btn-primary !min-h-10 !px-5">Book a free call</a>
     </nav>
 
-    <details class="group relative md:hidden">
-      <summary
-        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden"
-        aria-label="Menu"
+    <!-- Mobile controls: WhatsApp icon + Menu toggle -->
+    <div class="flex items-center gap-2 md:hidden">
+      <a
+        href={waTarget}
+        aria-label={waLabel}
+        title={waLabel}
+        class="grid h-11 w-11 place-items-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white"
+        {...waHref ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
       >
-        <svg class="group-open:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-        <svg class="hidden group-open:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-      </summary>
-      <nav
-        aria-label="Mobile"
-        class="absolute right-0 top-14 w-64 rounded-2xl border border-line bg-surface p-2 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.35)]"
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.3.6 4.5 1.8 6.4L3.5 28.5l6.5-1.7c1.8 1 3.9 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.4S22.9 3.5 16 3.5z"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M11.6 9.6c.3 0 .6 0 .8.6l1 2.4c.1.3 0 .6-.1.8l-.7.9c-.2.2-.2.5 0 .8.6 1 1.4 1.9 2.3 2.6.7.5 1.3.9 2.1 1.2.3.1.6.1.8-.2l.9-1.1c.2-.3.5-.3.8-.2l2.4 1.1c.3.1.5.4.5.7 0 .9-.4 1.8-1.1 2.3-.8.6-1.9.8-2.9.5-2.5-.7-4.6-2.1-6.2-4.1-1.1-1.4-2-3-2.2-4.8-.1-1 .3-2 1-2.7.2-.3.5-.5.6-.5z"
+            fill="currentColor"
+          />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        data-mobile-toggle
       >
-        <ul>
-          {
-            nav.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  class="block rounded-xl px-4 py-3 font-semibold hover:bg-paper aria-[current=page]:text-brand"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-          <li class="p-1 pt-2"><a href="/contact" class="btn btn-primary w-full">Book a free call</a></li>
-        </ul>
-      </nav>
-    </details>
+        <svg data-icon-open width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="hidden" data-icon-close width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
   </div>
+
+  <!-- Mobile full-width drawer with large tap links & Book a free call at bottom -->
+  <nav
+    id="mobile-nav-panel"
+    aria-label="Mobile"
+    class="mobile-drawer md:hidden"
+    data-mobile-panel
+    hidden
+  >
+    <div class="site-edge py-4">
+      <ul class="space-y-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="flex min-h-[3.35rem] items-center justify-between rounded-2xl px-4 text-lg font-bold text-ink transition-colors hover:bg-paper aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-deep"
+              >
+                <span>{item.label}</span>
+                <span class="text-sm text-slate" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-4 border-t border-line pt-4">
+        <a href="/contact" class="btn btn-primary w-full !min-h-[3.35rem] text-base">Book a free call →</a>
+      </div>
+    </div>
+  </nav>
 </header>
+
+<style>
+  .site-header {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .header-row {
+    display: flex;
+    height: 4.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: height 220ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .header-row {
+      height: 4.75rem;
+    }
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(216, 222, 233, 0.8);
+    box-shadow: 0 10px 28px -24px rgba(15, 23, 42, 0.35);
+  }
+
+  .site-header.is-scrolled .header-row {
+    height: 3.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-header.is-scrolled .header-row {
+      height: 3.85rem;
+    }
+  }
+
+  /* Sliding blue underline indicator */
+  .nav-underline {
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    height: 2.5px;
+    width: 0;
+    border-radius: 999px;
+    background: var(--color-brand);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 160ms ease;
+  }
+
+  /* Mobile drawer */
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .header-row,
+    .nav-underline {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    // 1. Scroll state: transparent at top -> compact soft white after scrolling
+    function syncHeaderScroll() {
+      header!.classList.toggle('is-scrolled', window.scrollY > 16);
+    }
+    syncHeaderScroll();
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
+    // 2. Desktop sliding blue underline
+    const navList = header.querySelector<HTMLElement>('[data-nav-list]');
+    const underline = header.querySelector<HTMLElement>('[data-nav-underline]');
+    const navLinks = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+    const activeLink = navLinks.find((a) => a.getAttribute('aria-current') === 'page') ?? null;
+
+    function moveUnderline(target: HTMLAnchorElement | null) {
+      if (!underline || !navList) return;
+      if (!target) {
+        underline.style.opacity = '0';
+        return;
+      }
+      const x = target.offsetLeft + 12;
+      const w = Math.max(20, target.offsetWidth - 24);
+      underline.style.width = `${w}px`;
+      underline.style.transform = `translateX(${x}px)`;
+      underline.style.opacity = '1';
+    }
+
+    if (navList && underline) {
+      moveUnderline(activeLink);
+      navLinks.forEach((link) => {
+        link.addEventListener('mouseenter', () => moveUnderline(link));
+        link.addEventListener('focus', () => moveUnderline(link));
+      });
+      navList.addEventListener('mouseleave', () => moveUnderline(activeLink));
+      navList.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (!next || !navList.contains(next)) moveUnderline(activeLink);
+      });
+      window.addEventListener('resize', () => moveUnderline(activeLink));
+    }
+
+    // 3. Mobile menu toggle
+    const toggleBtn = header.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+    const panel = header.querySelector<HTMLElement>('[data-mobile-panel]');
+    const iconOpen = header.querySelector<SVGElement>('[data-icon-open]');
+    const iconClose = header.querySelector<SVGElement>('[data-icon-close]');
+
+    function setMenuOpen(open: boolean) {
+      if (!panel || !toggleBtn) return;
+      panel.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
+      if (open) header!.classList.add('is-scrolled');
+      else syncHeaderScroll();
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      setMenuOpen(Boolean(panel?.hidden));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel && !panel.hidden) {
+        setMenuOpen(false);
+        toggleBtn?.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (panel && !panel.hidden && !header.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    });
+  }
+</script>

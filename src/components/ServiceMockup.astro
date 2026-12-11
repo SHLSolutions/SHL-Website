@@ -1,0 +1,1492 @@
+---
+// Fixed-size white showcase card containing taller portrait Mobile Phones or spacious Laptops.
+// Shared across /services, /services/[slug], and ServicePreviewModal.
+
+interface Props {
+  visual: string;
+}
+const { visual } = Astro.props;
+---
+
+<div class="smk-root" data-smk={visual}>
+  <div class="smk-stage-card">
+    {/* 1. Custom Websites: Laptop <-> Tall Mobile Phone Morph inside fixed white card */}
+    {(visual === 'websites' || visual === 'browser-responsive') && (
+      <div class="smk-stage-inner">
+        <div class="smk-stage-top">
+          <span class="smk-live-dot"><i aria-hidden="true" /> Live preview</span>
+          <div class="smk-seg" role="group" aria-label="Switch device view">
+            <button type="button" class="is-on" data-smk-view="desktop">Laptop</button>
+            <button type="button" data-smk-view="phone">Mobile</button>
+          </div>
+        </div>
+
+        <div class="smk-stage-body">
+          <div class="smk-morph-wrap">
+            <div class="smk-morph-device" data-smk-viewport data-mode="desktop">
+              <div class="smk-device-chrome-top">
+                <span class="smk-cam" aria-hidden="true" />
+                <span class="smk-island" aria-hidden="true" />
+              </div>
+
+              <div class="smk-morph-screen">
+                <div class="smk-bar">
+                  <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+                  <span class="smk-url">ananyasalon.in</span>
+                  <span class="smk-badge-green">99 Speed</span>
+                </div>
+
+                <div class="smk-site-body">
+                  <div class="smk-site-head">
+                    <span class="font-extrabold text-ink">Ananya Hair &amp; Beauty</span>
+                    <span class="text-[0.68rem] font-bold text-slate">Virar West</span>
+                  </div>
+
+                  <div class="smk-site-grid">
+                    <div>
+                      <p class="text-sm font-extrabold leading-tight text-ink sm:text-[0.95rem]">Hair, skin &amp; bridal slots without calls.</p>
+                      <p class="mt-1 text-xs text-slate">Transparent rate card &amp; instant WhatsApp booking.</p>
+                      <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <button type="button" class="smk-cta" data-smk-book>Book Saturday Slot</button>
+                        <span class="text-[0.7rem] font-bold text-slate" data-smk-book-msg>Tap to test</span>
+                      </div>
+                    </div>
+                    <div class="smk-site-card" aria-hidden="true">
+                      <p class="text-[0.64rem] font-extrabold uppercase tracking-wider text-brand">Popular Rates</p>
+                      <div class="mt-1.5 space-y-1 text-[0.7rem] font-bold text-ink">
+                        <div class="flex justify-between gap-2"><span>Haircut &amp; Style</span><span>₹450</span></div>
+                        <div class="flex justify-between gap-2"><span>Cleanup Facial</span><span>₹900</span></div>
+                        <div class="flex justify-between gap-2"><span>Bridal Trial</span><span>₹2,500</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="smk-home-bar" aria-hidden="true" />
+            </div>
+            <div class="smk-laptop-base" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* 2. CMS Editor: Laptop showing Phone Edit -> Live Website sync */}
+    {visual === 'cms-editor' && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">sharmasweets.in / cms</span>
+            <span class="smk-badge-green" data-smk-cms-status>Published ✓</span>
+          </div>
+
+          <div class="mt-3 grid items-stretch gap-3 sm:grid-cols-[0.92fr_1.08fr]">
+            <div class="smk-mini-phone flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[0.66rem] font-extrabold text-slate">
+                  <span>Phone Editor</span>
+                  <span class="text-brand">Tap item</span>
+                </div>
+                <div class="mt-2 grid gap-1.5">
+                  <button type="button" class="smk-list-btn is-on" data-smk-cms-title="Festive Mithai Box" data-smk-cms-price="₹420 / 500g" data-smk-cms-note="Same-day Virar delivery">
+                    Festive Box · ₹420
+                  </button>
+                  <button type="button" class="smk-list-btn" data-smk-cms-title="Kaju Katli Special" data-smk-cms-price="₹900 / kg" data-smk-cms-note="Fresh morning batch">
+                    Kaju Katli · ₹900
+                  </button>
+                  <button type="button" class="smk-list-btn" data-smk-cms-title="Soan Papdi Offer" data-smk-cms-price="₹320 / kg" data-smk-cms-note="Weekend rate live">
+                    Soan Papdi · ₹320
+                  </button>
+                </div>
+              </div>
+              <p class="mt-2.5 text-[0.64rem] font-bold text-slate">Syncs directly from mobile</p>
+            </div>
+
+            <div class="flex flex-col justify-between rounded-xl border border-line bg-white p-4 shadow-xs">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[0.66rem] font-bold text-slate">Live customer view</span>
+                  <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                </div>
+                <p class="mt-2.5 text-base font-extrabold text-ink" data-smk-cms-live-title>Festive Mithai Box</p>
+                <p class="mt-0.5 text-xl font-extrabold text-brand" data-smk-cms-live-price>₹420 / 500g</p>
+                <p class="mt-1 text-xs text-slate" data-smk-cms-live-note>Same-day Virar delivery</p>
+              </div>
+              <div class="mt-3 inline-flex w-fit rounded-full bg-emerald-50 px-2.5 py-1 text-[0.68rem] font-extrabold text-emerald-700">
+                Updated without a developer ✓
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 3. Websites in Days Hero: Laptop 01 Call -> 04 Live Assembly */}
+    {visual === 'quick-sites' && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url" data-smk-launch-url>planning-call...</span>
+            <span class="smk-badge-blue" data-smk-launch-badge>Step 01 · Call</span>
+          </div>
+
+          <div class="mt-3 grid grid-cols-4 gap-2">
+            {[
+              { id: '0', label: '01 Call' },
+              { id: '1', label: '02 Design' },
+              { id: '2', label: '03 Build' },
+              { id: '3', label: '04 Live' },
+            ].map((st, idx) => (
+              <button
+                type="button"
+                data-smk-launch-step={st.id}
+                class:list={['smk-step-pill', idx === 0 && 'is-on']}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="mt-3 flex min-h-[10.8rem] flex-col justify-center rounded-xl border border-line bg-white p-4">
+            <div data-smk-launch-screen="0">
+              <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-brand">Day 1 · 30-Min Discovery Call</p>
+              <p class="mt-1.5 text-base font-extrabold text-ink">Capturing pages, photos &amp; rate list</p>
+              <p class="mt-1 text-xs text-slate">We confirm your goal, page count, and WhatsApp details on one call.</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-slate">
+                <div class="rounded-lg bg-paper px-3 py-1.5 font-semibold">✓ Home, Services &amp; Contact</div>
+                <div class="rounded-lg bg-paper px-3 py-1.5 font-semibold">✓ WhatsApp + Google Map</div>
+              </div>
+            </div>
+
+            <div data-smk-launch-screen="1" hidden>
+              <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-brand">Day 2 · Clean Wireframe Draft</p>
+              <div class="mt-2.5 space-y-2" aria-hidden="true">
+                <div class="flex items-center justify-between rounded-lg bg-paper px-3 py-2">
+                  <span class="h-2.5 w-24 rounded-full bg-ink/80" />
+                  <span class="h-2 w-12 rounded-full bg-brand/60" />
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="h-14 rounded-lg border border-dashed border-brand/45 bg-brand-soft/45" />
+                  <div class="h-14 rounded-lg border border-dashed border-brand/45 bg-brand-soft/45" />
+                  <div class="h-14 rounded-lg border border-dashed border-brand/45 bg-brand-soft/45" />
+                </div>
+              </div>
+            </div>
+
+            <div data-smk-launch-screen="2" hidden>
+              <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-brand">Day 4 · Coded Static Build</p>
+              <p class="mt-1.5 text-base font-extrabold text-ink">Zero bloat · Tuned for Android phones</p>
+              <p class="mt-1 text-xs text-slate">Clean HTML, fast assets, and working contact form pushed to preview link.</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="smk-badge-green">Android Speed 99/100</span>
+                <span class="smk-badge-blue">Free Cloudflare Pages</span>
+              </div>
+            </div>
+
+            <div data-smk-launch-screen="3" hidden>
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-emerald-700">Live · Domain Connected</p>
+                <span class="smk-badge-green">HTTPS ✓</span>
+              </div>
+              <p class="mt-1.5 text-base font-extrabold text-ink">your-business.in is online</p>
+              <p class="mt-1 text-xs text-slate">Contact form, map pin, and click-to-WhatsApp button active with ₹0/month hosting.</p>
+            </div>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 3b. Quick-sites Feature 1: Tall Portrait Mobile Phone Preview */}
+    {visual === 'fast-pipeline' && (
+      <div class="smk-phone-chassis">
+        <div class="smk-phone-topbar">
+          <span class="text-[0.66rem] font-bold">9:41</span>
+          <span class="smk-notch" aria-hidden="true" />
+          <span class="text-[0.62rem] font-extrabold text-emerald-700">Cloudflare</span>
+        </div>
+
+        <div class="flex flex-1 flex-col px-3.5 pb-2 pt-2">
+          <div class="flex items-center justify-between rounded-full border border-line bg-paper px-3 py-1">
+            <span class="text-[0.68rem] font-bold text-slate" data-smk-qp-url>your-business.in</span>
+            <span class="text-[0.64rem] font-extrabold text-emerald-700">HTTPS ✓</span>
+          </div>
+
+          <div class="mt-2.5 flex gap-1">
+            <button type="button" class="smk-chip is-on flex-1 !px-2 !py-1 !text-[0.68rem]" data-smk-qp-tab="home">Home</button>
+            <button type="button" class="smk-chip flex-1 !px-2 !py-1 !text-[0.68rem]" data-smk-qp-tab="services">Services</button>
+            <button type="button" class="smk-chip flex-1 !px-2 !py-1 !text-[0.68rem]" data-smk-qp-tab="contact">Contact</button>
+          </div>
+
+          <div class="mt-3 flex flex-1 flex-col justify-between rounded-2xl border border-line bg-paper p-3.5">
+            <div data-smk-qp-pane="home" class="flex h-full flex-col justify-between">
+              <div>
+                <span class="smk-badge-blue">Static · Up to 20 pages</span>
+                <p class="mt-2.5 text-base font-extrabold leading-snug text-ink">Open Mon–Sat · Fast Mobile Showcase</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate">
+                  Built cleanly for budget Android phones with crisp rates, photos, and timings.
+                </p>
+              </div>
+              <div class="mt-4 space-y-2">
+                <div class="rounded-xl border border-line bg-white px-3 py-2 text-[0.72rem] font-bold text-ink">
+                  ✓ Free Cloudflare Pages hosting
+                </div>
+                <div class="rounded-xl bg-emerald-600 px-3 py-2 text-center text-xs font-extrabold text-white">
+                  Chat on WhatsApp →
+                </div>
+              </div>
+            </div>
+
+            <div data-smk-qp-pane="services" hidden class="flex h-full flex-col justify-between">
+              <div>
+                <span class="smk-badge-blue">Clear Rate Card</span>
+                <p class="mt-2 text-sm font-extrabold text-ink">Services customers can scan fast</p>
+                <div class="mt-2.5 space-y-2 text-xs">
+                  <div class="flex justify-between rounded-xl border border-line bg-white px-3 py-2 font-bold"><span>Standard Visit</span><span class="text-brand">₹1,200</span></div>
+                  <div class="flex justify-between rounded-xl border border-line bg-white px-3 py-2 font-bold"><span>Priority Slot</span><span class="text-brand">₹2,000</span></div>
+                  <div class="flex justify-between rounded-xl border border-line bg-white px-3 py-2 font-bold"><span>Home Follow-up</span><span class="text-brand">₹800</span></div>
+                </div>
+              </div>
+              <p class="text-[0.68rem] font-bold text-slate">Zero hidden fees · Instant load</p>
+            </div>
+
+            <div data-smk-qp-pane="contact" hidden class="flex h-full flex-col justify-between">
+              <div>
+                <span class="smk-badge-green">Direct Enquiries</span>
+                <p class="mt-2 text-sm font-extrabold text-ink">One-tap WhatsApp &amp; Google Map</p>
+                <p class="mt-1.5 text-xs text-slate">
+                  Customers send enquiries straight to your WhatsApp or inbox without creating accounts.
+                </p>
+              </div>
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-extrabold text-emerald-800">
+                ₹0/month server fee · Stays fast all year
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="smk-home-bar" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 3c. Quick-sites Feature 2: Room to Grow Laptop Upgrade Simulator */}
+    {visual === 'upgrade-path' && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">your-business.in</span>
+            <span class="smk-badge-blue" data-smk-up-tier>Static Base</span>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center gap-1.5">
+            <span class="text-[0.68rem] font-extrabold uppercase tracking-wider text-slate">Add anytime:</span>
+            <button type="button" class="smk-chip" data-smk-up-toggle="cms">+ CMS Editor</button>
+            <button type="button" class="smk-chip" data-smk-up-toggle="booking">+ Bookings</button>
+            <button type="button" class="smk-chip" data-smk-up-toggle="wa">+ WhatsApp Bot</button>
+          </div>
+
+          <div class="mt-3 flex min-h-[10.8rem] flex-col justify-center rounded-xl border border-line bg-white p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-ink">Same Domain &amp; Codebase</span>
+              <span class="smk-badge-green">Zero rebuild needed</span>
+            </div>
+
+            <div class="mt-3 grid grid-cols-3 gap-2.5">
+              <div class="rounded-xl border border-line bg-paper p-3 opacity-45 transition-all" data-smk-up-mod="cms">
+                <p class="text-xs font-extrabold text-ink">Phone CMS</p>
+                <p class="mt-1 text-[0.68rem] text-slate" data-smk-up-state="cms">Add later</p>
+              </div>
+              <div class="rounded-xl border border-line bg-paper p-3 opacity-45 transition-all" data-smk-up-mod="booking">
+                <p class="text-xs font-extrabold text-ink">Bookings</p>
+                <p class="mt-1 text-[0.68rem] text-slate" data-smk-up-state="booking">Add later</p>
+              </div>
+              <div class="rounded-xl border border-line bg-paper p-3 opacity-45 transition-all" data-smk-up-mod="wa">
+                <p class="text-xs font-extrabold text-ink">WhatsApp Bot</p>
+                <p class="mt-1 text-[0.68rem] text-slate" data-smk-up-state="wa">Add later</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 4. WhatsApp Tall Portrait Mobile Phone inside fixed white card */}
+    {visual === 'whatsapp' && (
+      <div class="smk-phone-chassis">
+        <div class="smk-phone-topbar !bg-[#075e54] !text-white">
+          <span class="text-[0.66rem] font-bold">9:41</span>
+          <span class="smk-notch !bg-black/40" aria-hidden="true" />
+          <span class="text-[0.62rem] font-extrabold">Meta API</span>
+        </div>
+
+        <div class="smk-phone flex flex-1 flex-col">
+          <div class="smk-phone-head">
+            <span class="smk-ava" aria-hidden="true">SS</span>
+            <div>
+              <p class="text-xs font-extrabold leading-tight">Sharma Sweets</p>
+              <p class="text-[0.64rem] opacity-85">Official WhatsApp</p>
+            </div>
+            <div class="ml-auto flex gap-1">
+              <button type="button" class="smk-wa-mode is-on" data-smk-wa-tab="reply">Reply</button>
+              <button type="button" class="smk-wa-mode" data-smk-wa-tab="tpl">Template</button>
+              <button type="button" class="smk-wa-mode" data-smk-wa-tab="camp">List</button>
+            </div>
+          </div>
+
+          <div class="smk-phone-body flex-1" data-smk-wa-pane="reply">
+            <p class="smk-bubble in">Hi! Which pickup slot works today?</p>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" class="smk-slot" data-smk-slot="10:30 AM">10:30 AM</button>
+              <button type="button" class="smk-slot is-picked" data-smk-slot="12:00 PM">12:00 PM</button>
+              <button type="button" class="smk-slot" data-smk-slot="6:30 PM">6:30 PM</button>
+            </div>
+            <p class="smk-bubble out" data-smk-wa-out>12:00 PM please</p>
+            <p class="smk-bubble in" data-smk-wa-in>Confirmed for 12:00 PM ✓ Reminder set automatically.</p>
+          </div>
+
+          <div class="smk-phone-body flex-1" data-smk-wa-pane="tpl" hidden>
+            <div class="rounded-xl bg-white p-3 text-xs text-ink shadow-xs">
+              <p class="font-extrabold text-emerald-700">Template · order_confirm</p>
+              <p class="mt-1.5 leading-relaxed">
+                Hello <mark class="rounded bg-emerald-100 px-1 font-bold">&#123;&#123;1&#125;&#125; Priya</mark>, ready at{' '}
+                <mark class="rounded bg-emerald-100 px-1 font-bold">&#123;&#123;2&#125;&#125; 12:00 PM</mark>.
+              </p>
+            </div>
+            <p class="text-[0.68rem] font-bold text-slate">Approved on Official Meta Cloud API.</p>
+          </div>
+
+          <div class="smk-phone-body flex-1" data-smk-wa-pane="camp" hidden>
+            <div class="rounded-xl bg-white p-3 text-xs text-ink shadow-xs">
+              <p class="font-extrabold text-emerald-700">Opt-in Broadcast · Festive Menu</p>
+              <p class="mt-1 text-slate">Sent cleanly to customers who opted in.</p>
+              <div class="mt-2 flex gap-2 font-extrabold text-emerald-800">
+                <span>Queued ✓</span>
+                <span>API Safe</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mx-2.5 mb-2 flex items-center justify-between rounded-full bg-white px-3 py-1.5 text-[0.68rem] text-slate shadow-xs" aria-hidden="true">
+            <span>Auto-reply active 24/7</span>
+            <span class="font-extrabold text-emerald-700">Meta API</span>
+          </div>
+        </div>
+        <div class="smk-home-bar" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 5. WhatsApp Feature Mockups */}
+    {visual === 'wa-templates' && (
+      <div class="smk-phone-chassis">
+        <div class="smk-phone-topbar">
+          <span class="text-[0.66rem] font-bold">9:41</span>
+          <span class="smk-notch" aria-hidden="true" />
+          <span class="text-[0.62rem] font-extrabold text-emerald-700">Meta API</span>
+        </div>
+        <div class="flex flex-1 flex-col justify-between p-3.5">
+          <div>
+            <span class="smk-badge-green">Meta Template Manager</span>
+            <div class="mt-3 flex flex-wrap gap-1">
+              <button type="button" class="smk-chip is-on !px-2.5 !py-1 !text-[0.68rem]" data-smk-tpl="Booking Confirmed" data-smk-tpl-body="Hi Priya, your Saturday 12:00 PM slot is confirmed.">Booking</button>
+              <button type="button" class="smk-chip !px-2.5 !py-1 !text-[0.68rem]" data-smk-tpl="Payment Receipt" data-smk-tpl-body="Thank you! Invoice #1052 (₹1,450) paid. Reply BILL for PDF.">Receipt</button>
+              <button type="button" class="smk-chip !px-2.5 !py-1 !text-[0.68rem]" data-smk-tpl="Order Ready" data-smk-tpl-body="Hi Anita, your Sharma Sweets Festive Box is ready.">Ready</button>
+            </div>
+          </div>
+          <div class="my-auto flex min-h-[10rem] flex-col justify-center rounded-2xl border border-emerald-200 bg-emerald-50/75 p-4">
+            <p class="text-xs font-extrabold text-emerald-800" data-smk-tpl-name>Booking Confirmed</p>
+            <p class="mt-2 text-xs leading-relaxed font-semibold text-ink" data-smk-tpl-text>
+              Hi Priya, your Saturday 12:00 PM slot is confirmed.
+            </p>
+          </div>
+          <p class="text-center text-[0.66rem] font-bold text-slate">Utility Category · Auto-filled variables</p>
+        </div>
+        <div class="smk-home-bar" aria-hidden="true" />
+      </div>
+    )}
+
+    {visual === 'wa-campaigns' && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">broadcast-studio</span>
+            <span class="smk-badge-green">Opt-in API</span>
+          </div>
+          <div class="mt-3 flex min-h-[12.5rem] flex-col justify-center rounded-xl border border-line bg-white p-5">
+            <p class="text-xs font-bold text-slate">Preview Broadcast Message</p>
+            <p class="mt-1.5 text-sm font-semibold text-ink">
+              Festive gift hampers are open for pre-order. Tap below to reserve your box on WhatsApp.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5">
+              <span class="text-xs font-extrabold text-emerald-700" data-smk-camp-status>Ready for opt-in list</span>
+              <button type="button" class="smk-cta" data-smk-camp-send>Simulate API send</button>
+            </div>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {visual === 'wa-inbox' && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">shared-team-inbox</span>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[0.66rem] font-extrabold text-amber-800">2 waiting</span>
+          </div>
+          <ul class="mt-3 flex min-h-[12.5rem] flex-col justify-center space-y-2.5 text-sm">
+            <li class="flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3">
+              <div>
+                <p class="font-bold text-ink">Rahul K.</p>
+                <p class="text-xs text-slate">Is Saturday 6pm open?</p>
+              </div>
+              <span class="smk-badge-green">Auto-replied</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3">
+              <div>
+                <p class="font-bold text-ink">Anita P.</p>
+                <p class="text-xs text-slate">Do you deliver to Vasai?</p>
+              </div>
+              <button type="button" class="smk-chip" data-smk-claim>Claim chat</button>
+            </li>
+          </ul>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {visual === 'wa-ai-planned' && (
+      <div class="smk-phone-chassis">
+        <div class="smk-phone-topbar">
+          <span class="text-[0.66rem] font-bold">9:41</span>
+          <span class="smk-notch" aria-hidden="true" />
+          <span class="text-[0.62rem] font-extrabold text-brand">Planned</span>
+        </div>
+        <div class="flex flex-1 flex-col justify-between p-3.5">
+          <span class="smk-badge-blue w-fit">Planned / Human Approval First</span>
+          <div class="my-auto space-y-3 rounded-2xl border border-line bg-paper p-3.5">
+            <div>
+              <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-slate">Incoming enquiry</p>
+              <p class="mt-1 rounded-xl bg-white p-2.5 text-xs font-semibold text-ink shadow-xs">
+                "What are your Sunday timings?"
+              </p>
+            </div>
+            <div class="rounded-xl border border-blue-200 bg-white p-3">
+              <p class="text-[0.66rem] font-extrabold uppercase tracking-wider text-brand">AI Suggested Draft</p>
+              <p class="mt-1 text-xs font-semibold text-ink">
+                We are open Sundays 10 AM – 2 PM. Want to book a slot?
+              </p>
+            </div>
+          </div>
+          <p class="text-center text-[0.66rem] font-bold text-slate">Requires team review before send</p>
+        </div>
+        <div class="smk-home-bar" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 6. Business Software / SHL Books Laptop */}
+    {(visual === 'apps' || visual === 'apps-shlbooks' || visual === 'apps-portal') && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">shl-book.in / billing</span>
+            <span class="smk-badge-blue">Live Preview</span>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl border border-line bg-white p-3">
+              <p class="text-[0.68rem] font-bold text-slate">Today's collection</p>
+              <p class="mt-0.5 text-lg font-extrabold text-ink" data-smk-sw-total>₹12,400</p>
+            </div>
+            <div class="rounded-xl border border-line bg-white p-3">
+              <p class="text-[0.68rem] font-bold text-slate">Pending bills</p>
+              <p class="mt-0.5 text-lg font-extrabold text-ink" data-smk-sw-open>1</p>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between rounded-xl border border-line bg-white p-3">
+            <div>
+              <p class="text-[0.66rem] font-bold text-slate">INV #1052 · SHL Books</p>
+              <p class="text-sm font-extrabold text-ink">Sharma Sweets · ₹1,450</p>
+            </div>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800" data-smk-sw-badge>Pending</span>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" class="smk-cta" data-smk-sw-pay>Mark paid &amp; send receipt</button>
+            <button type="button" class="smk-chip" data-smk-sw-reset>Reset</button>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 7. AI Marketing Laptop */}
+    {(visual === 'marketing' || visual === 'ai-campaign-builder') && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">campaign-planner</span>
+            <span class="rounded-full bg-violet-100 px-2.5 py-0.5 text-[0.66rem] font-extrabold text-violet-800">Coming soon</span>
+          </div>
+
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button type="button" class="smk-chip is-on" data-smk-ai-copy="Diwali Gift Boxes are ready! Pre-book before Friday for free local delivery." data-smk-ai-time="Friday · 7:00 PM">Festive Offer</button>
+            <button type="button" class="smk-chip" data-smk-ai-copy="Time for a fresh check-in! Reply 1 to book your Saturday visit in 10 seconds." data-smk-ai-time="Saturday · 10:00 AM">Monthly Nudge</button>
+          </div>
+          <div class="mt-3 flex min-h-[9.5rem] flex-col justify-center rounded-xl border border-violet-200 bg-violet-50/75 p-4">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-violet-800">AI Campaign Draft</p>
+            <p class="mt-1.5 text-sm font-semibold text-ink" data-smk-ai-text>
+              Diwali Gift Boxes are ready! Pre-book before Friday for free local delivery.
+            </p>
+            <p class="mt-2.5 text-xs font-bold text-slate">
+              Best send time: <strong class="text-ink" data-smk-ai-time-val>Friday · 7:00 PM</strong>
+            </p>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 8. Backend & Integrations Laptop */}
+    {(visual === 'backend' || visual === 'backend-flow') && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">api-webhook-sync</span>
+            <span class="smk-badge-blue">Connected Pipeline</span>
+          </div>
+          <div class="mt-3 grid min-h-[12rem] content-center gap-2 text-xs">
+            {[
+              ['1. Checkout', 'Razorpay / UPI verified'],
+              ['2. Records', 'Order & GST invoice saved'],
+              ['3. Notify', 'WhatsApp receipt sent'],
+            ].map(([step, desc], idx) => (
+              <button
+                type="button"
+                data-smk-pipe-step={idx}
+                class:list={[
+                  'flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all',
+                  idx === 0 ? 'border-brand bg-brand-soft/65 shadow-xs' : 'border-line bg-white',
+                ]}
+              >
+                <span class="font-extrabold text-ink">{step}</span>
+                <span class="font-semibold text-slate">{desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+
+    {/* 9. Hosting & Care Laptop */}
+    {(visual === 'care' || visual === 'care-monitor') && (
+      <div class="smk-laptop-wrap">
+        <div class="smk-laptop-screen">
+          <div class="smk-bar">
+            <span class="smk-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="smk-url">site-health-monitor</span>
+            <span class="smk-badge-green">All checks passing</span>
+          </div>
+          <div class="mt-3 grid min-h-[12rem] content-center gap-2.5 text-xs">
+            <div class="flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3">
+              <span class="font-bold text-ink">SSL &amp; Domain Renewal</span>
+              <span class="font-extrabold text-emerald-700">Covered ✓</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3">
+              <span class="font-bold text-ink">Daily Backups &amp; Monthly Edits</span>
+              <span class="font-extrabold text-brand">Included ✓</span>
+            </div>
+          </div>
+        </div>
+        <div class="smk-laptop-base" aria-hidden="true" />
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .smk-root {
+    width: 100%;
+  }
+
+  /* Fixed-size white card sized to Phone Height + Laptop Width */
+  .smk-stage-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-line);
+    background: #ffffff;
+    padding: 1.25rem;
+    box-shadow: 0 20px 44px -34px rgba(15, 23, 42, 0.22);
+  }
+
+  @media (min-width: 640px) {
+    .smk-stage-card {
+      height: 35rem;
+      padding: 1.35rem 1.75rem;
+    }
+  }
+
+  /* Compact height inside modals & bottom 3-column grid cards on /services */
+  :global(.spv-shell) .smk-stage-card,
+  :global(.srv-compact) .smk-stage-card {
+    height: auto;
+    min-height: 17.5rem;
+    padding: 1rem;
+  }
+
+  :global(.srv-compact) .smk-phone-chassis,
+  :global(.spv-shell) .smk-phone-chassis {
+    min-height: 19rem;
+  }
+
+  .smk-stage-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+
+  .smk-stage-body {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+
+  /* Laptop Frame */
+  .smk-laptop-wrap {
+    width: 100%;
+    max-width: 34.5rem;
+    margin-inline: auto;
+  }
+
+  .smk-laptop-screen {
+    border-radius: 1.05rem 1.05rem 0.35rem 0.35rem;
+    border: 6px solid #0f172a;
+    background: var(--color-paper);
+    padding: 0.85rem 0.95rem;
+    box-shadow: 0 22px 44px -26px rgba(15, 23, 42, 0.36);
+  }
+
+  .smk-laptop-base {
+    position: relative;
+    height: 10px;
+    width: 106%;
+    margin-left: -3%;
+    border-radius: 0 0 0.65rem 0.65rem;
+    background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+    box-shadow: 0 6px 14px -7px rgba(15, 23, 42, 0.44);
+    transition: opacity 420ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1), height 420ms ease;
+  }
+  .smk-laptop-base::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 3.4rem;
+    height: 4px;
+    border-radius: 0 0 3px 3px;
+    background: #64748b;
+  }
+
+  /* Tall Portrait Mobile Phone Frame (~19rem wide x 27.5rem tall) */
+  .smk-phone-chassis {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 19.25rem;
+    min-height: 27.5rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 2rem;
+    border: 7px solid #0f172a;
+    background: #ffffff;
+    box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.4);
+  }
+
+  .smk-phone-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.9rem 0.3rem;
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+
+  .smk-notch {
+    width: 4.1rem;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: #0f172a;
+  }
+
+  .smk-home-bar {
+    width: 5.4rem;
+    height: 4px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    margin: 0.45rem auto 0.5rem;
+  }
+
+  /* Responsive Morphing Laptop <-> Tall Portrait Phone */
+  .smk-stage-top {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 0.75rem;
+  }
+
+  .smk-live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--color-slate);
+  }
+  .smk-live-dot i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    animation: smk-pulse 2s ease-in-out infinite;
+  }
+  @keyframes smk-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.3); }
+  }
+
+  .smk-morph-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .smk-morph-device {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 34.5rem;
+    min-height: 19rem;
+    border: 6px solid #0f172a;
+    border-radius: 1.05rem 1.05rem 0.35rem 0.35rem;
+    background: var(--color-paper);
+    overflow: hidden;
+    box-shadow: 0 22px 44px -26px rgba(15, 23, 42, 0.36);
+    transition:
+      max-width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-width 620ms ease,
+      background-color 420ms ease;
+  }
+  @media (min-width: 640px) {
+    .smk-morph-device {
+      height: 20.5rem;
+    }
+  }
+  .smk-morph-device[data-mode='phone'] {
+    max-width: 19rem;
+    height: 27.5rem;
+    border-width: 7px;
+    border-radius: 2rem;
+    background: #ffffff;
+  }
+
+  .smk-device-chrome-top {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.35rem;
+  }
+  .smk-cam {
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 999px;
+    background: #94a3b8;
+  }
+  .smk-island {
+    display: none;
+    width: 4.1rem;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: #0f172a;
+  }
+  .smk-morph-device[data-mode='phone'] .smk-cam {
+    display: none;
+  }
+  .smk-morph-device[data-mode='phone'] .smk-island {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .smk-morph-device[data-mode='desktop'] .smk-home-bar {
+    display: none;
+  }
+  .smk-morph-device[data-mode='phone'] + .smk-laptop-base {
+    opacity: 0;
+    transform: scaleX(0.4);
+    height: 0;
+  }
+
+  .smk-morph-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0.65rem 0.85rem 0.85rem;
+  }
+
+  .smk-site-body {
+    flex: 1;
+    margin-top: 0.65rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: #ffffff;
+    padding: 0.9rem;
+  }
+
+  .smk-site-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.82rem;
+  }
+
+  .smk-site-grid {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+  }
+  .smk-morph-device[data-mode='phone'] .smk-site-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smk-site-card {
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.7rem;
+  }
+
+  .smk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .smk-dots {
+    display: flex;
+    gap: 0.26rem;
+  }
+  .smk-dots i {
+    width: 0.44rem;
+    height: 0.44rem;
+    border-radius: 999px;
+    background: #cbd5e1;
+  }
+
+  .smk-url {
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--color-line);
+    padding: 0.12rem 0.65rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  .smk-seg {
+    display: inline-flex;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 2px;
+  }
+  .smk-seg button {
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+  .smk-seg button.is-on {
+    background: var(--color-brand);
+    color: #ffffff;
+  }
+
+  .smk-step-pill {
+    border-radius: 0.7rem;
+    border: 1px solid var(--color-line);
+    background: #ffffff;
+    padding: 0.45rem 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--color-slate);
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .smk-step-pill.is-on {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: #ffffff;
+  }
+
+  .smk-mini-phone {
+    border-radius: 0.95rem;
+    border: 3px solid #0f172a;
+    background: #ffffff;
+    padding: 0.7rem;
+  }
+
+  .smk-list-btn {
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.38rem 0.55rem;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .smk-list-btn.is-on {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+  }
+
+  .smk-badge-green {
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.14rem 0.55rem;
+    font-size: 0.66rem;
+    font-weight: 800;
+  }
+
+  .smk-badge-blue {
+    border-radius: 999px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+    padding: 0.14rem 0.55rem;
+    font-size: 0.66rem;
+    font-weight: 800;
+  }
+
+  .smk-cta {
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #ffffff;
+    padding: 0.42rem 0.9rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .smk-cta:hover {
+    background: var(--color-brand-deep);
+  }
+
+  .smk-chip {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #ffffff;
+    color: var(--color-ink);
+    padding: 0.28rem 0.68rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .smk-chip.is-on {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+  }
+
+  /* WhatsApp internals */
+  .smk-phone {
+    overflow: hidden;
+    background: #efeae2;
+  }
+  .smk-phone-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.48rem;
+    background: #075e54;
+    color: #ffffff;
+    padding: 0.6rem 0.85rem;
+  }
+  .smk-ava {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+  .smk-wa-mode {
+    border-radius: 999px;
+    padding: 0.14rem 0.44rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+  }
+  .smk-wa-mode.is-on {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+  .smk-phone-body {
+    display: grid;
+    align-content: start;
+    gap: 0.48rem;
+    padding: 0.78rem;
+  }
+  .smk-phone-body[hidden] {
+    display: none;
+  }
+  .smk-bubble {
+    max-width: 88%;
+    border-radius: 0.7rem;
+    padding: 0.42rem 0.68rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .smk-bubble.in {
+    justify-self: start;
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+  .smk-bubble.out {
+    justify-self: end;
+    background: #d9fdd3;
+    color: var(--color-ink);
+  }
+  .smk-slot {
+    border-radius: 999px;
+    border: 1px solid #16a34a;
+    background: #ffffff;
+    color: #15803d;
+    padding: 0.2rem 0.56rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .smk-slot.is-picked {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .smk-live-dot i {
+      animation: none;
+    }
+    .smk-morph-device,
+    .smk-laptop-base {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-smk]').forEach((root) => {
+    let manualStop = false;
+    let isVisible = false;
+    let isHovered = false;
+    const stepFns: Array<() => void> = [];
+
+    root.addEventListener('pointerenter', () => {
+      isHovered = true;
+    });
+    root.addEventListener('pointerleave', () => {
+      isHovered = false;
+    });
+
+    const markManual = () => {
+      manualStop = true;
+    };
+
+    // 1. Browser Laptop / Mobile morph toggle
+    const vp = root.querySelector<HTMLElement>('[data-smk-viewport]');
+    const viewBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-view]')];
+    if (viewBtns.length && vp) {
+      let idx = 0;
+      const setView = (targetBtn: HTMLButtonElement) => {
+        vp.dataset.mode = targetBtn.dataset.smkView || 'desktop';
+        viewBtns.forEach((b) => b.classList.toggle('is-on', b === targetBtn));
+      };
+      viewBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          idx = i;
+          setView(btn);
+        });
+      });
+      stepFns.push(() => {
+        idx = (idx + 1) % viewBtns.length;
+        setView(viewBtns[idx]);
+      });
+    }
+
+    const bookBtn = root.querySelector<HTMLButtonElement>('[data-smk-book]');
+    const bookMsg = root.querySelector<HTMLElement>('[data-smk-book-msg]');
+    bookBtn?.addEventListener('click', () => {
+      markManual();
+      if (bookMsg) {
+        bookMsg.textContent = 'Sent to WhatsApp ✓';
+        bookMsg.style.color = '#15803d';
+      }
+    });
+
+    // 2. CMS presets
+    const cmsBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-cms-title]')];
+    const cmsTitle = root.querySelector<HTMLElement>('[data-smk-cms-live-title]');
+    const cmsPrice = root.querySelector<HTMLElement>('[data-smk-cms-live-price]');
+    const cmsNote = root.querySelector<HTMLElement>('[data-smk-cms-live-note]');
+    const cmsStatus = root.querySelector<HTMLElement>('[data-smk-cms-status]');
+    if (cmsBtns.length) {
+      let cIdx = 0;
+      const pickCms = (btn: HTMLButtonElement) => {
+        cmsBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+        if (cmsTitle) cmsTitle.textContent = btn.dataset.smkCmsTitle || '';
+        if (cmsPrice) cmsPrice.textContent = btn.dataset.smkCmsPrice || '';
+        if (cmsNote) cmsNote.textContent = btn.dataset.smkCmsNote || '';
+        if (cmsStatus) cmsStatus.textContent = 'Published ✓';
+      };
+      cmsBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          cIdx = i;
+          pickCms(btn);
+        });
+      });
+      stepFns.push(() => {
+        cIdx = (cIdx + 1) % cmsBtns.length;
+        pickCms(cmsBtns[cIdx]);
+      });
+    }
+
+    // 3. Quick-sites 01 Call -> 04 Live Laptop
+    const launchBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-launch-step]')];
+    const launchScreens = [...root.querySelectorAll<HTMLElement>('[data-smk-launch-screen]')];
+    const launchUrl = root.querySelector<HTMLElement>('[data-smk-launch-url]');
+    const launchBadge = root.querySelector<HTMLElement>('[data-smk-launch-badge]');
+    const launchMeta = [
+      { url: 'planning-call...', badge: 'Step 01 · Call' },
+      { url: 'wireframe-preview', badge: 'Step 02 · Design' },
+      { url: 'staging.pages.dev', badge: 'Step 03 · Build' },
+      { url: 'your-business.in', badge: 'Step 04 · Live ✓' },
+    ];
+    if (launchBtns.length) {
+      let lIdx = 0;
+      const showLaunch = (n: number) => {
+        launchBtns.forEach((b, i) => b.classList.toggle('is-on', i === n));
+        launchScreens.forEach((sc, i) => {
+          sc.hidden = i !== n;
+        });
+        if (launchUrl) launchUrl.textContent = launchMeta[n]?.url || '';
+        if (launchBadge) launchBadge.textContent = launchMeta[n]?.badge || '';
+      };
+      launchBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          lIdx = i;
+          showLaunch(lIdx);
+        });
+      });
+      stepFns.push(() => {
+        lIdx = (lIdx + 1) % launchBtns.length;
+        showLaunch(lIdx);
+      });
+    }
+
+    // 4. Quick-sites Mobile Phone Pages (Home / Services / Contact)
+    const qpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-qp-tab]')];
+    const qpPanes = [...root.querySelectorAll<HTMLElement>('[data-smk-qp-pane]')];
+    const qpUrl = root.querySelector<HTMLElement>('[data-smk-qp-url]');
+    if (qpBtns.length) {
+      let qIdx = 0;
+      const pickQp = (btn: HTMLButtonElement) => {
+        const target = btn.dataset.smkQpTab || 'home';
+        qpBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+        qpPanes.forEach((p) => {
+          p.hidden = p.dataset.smkQpPane !== target;
+        });
+        if (qpUrl) qpUrl.textContent = target === 'home' ? 'your-business.in' : `your-business.in/${target}`;
+      };
+      qpBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          qIdx = i;
+          pickQp(btn);
+        });
+      });
+      stepFns.push(() => {
+        qIdx = (qIdx + 1) % qpBtns.length;
+        pickQp(qpBtns[qIdx]);
+      });
+    }
+
+    // 5. Room to Grow Upgrade Simulator
+    const upBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-up-toggle]')];
+    const upTier = root.querySelector<HTMLElement>('[data-smk-up-tier]');
+    if (upBtns.length) {
+      const enabled = new Set<string>();
+      const syncUpgradeUI = () => {
+        upBtns.forEach((btn) => {
+          const key = btn.dataset.smkUpToggle || '';
+          const on = enabled.has(key);
+          btn.classList.toggle('is-on', on);
+          const card = root.querySelector<HTMLElement>(`[data-smk-up-mod="${key}"]`);
+          const st = root.querySelector<HTMLElement>(`[data-smk-up-state="${key}"]`);
+          if (card) {
+            card.classList.toggle('opacity-45', !on);
+            card.classList.toggle('border-brand', on);
+            card.classList.toggle('bg-brand-soft/50', on);
+          }
+          if (st) {
+            st.textContent = on ? 'Active ✓' : 'Add later';
+            st.classList.toggle('text-brand-deep', on);
+            st.classList.toggle('font-bold', on);
+          }
+        });
+        if (upTier) {
+          upTier.textContent =
+            enabled.size === 0 ? 'Static Base' : enabled.size === 3 ? 'Full Platform' : `Static + ${enabled.size} upgrade${enabled.size > 1 ? 's' : ''}`;
+        }
+      };
+
+      upBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          const key = btn.dataset.smkUpToggle || '';
+          if (enabled.has(key)) enabled.delete(key);
+          else enabled.add(key);
+          syncUpgradeUI();
+        });
+      });
+
+      let cycleStep = 0;
+      const keys = upBtns.map((b) => b.dataset.smkUpToggle || '');
+      stepFns.push(() => {
+        cycleStep = (cycleStep + 1) % (keys.length + 1);
+        enabled.clear();
+        for (let i = 0; i < cycleStep; i++) {
+          if (keys[i]) enabled.add(keys[i]);
+        }
+        syncUpgradeUI();
+      });
+    }
+
+    // 6. WhatsApp tabs & slots
+    const waTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-wa-tab]')];
+    const waPanes = [...root.querySelectorAll<HTMLElement>('[data-smk-wa-pane]')];
+    waTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        markManual();
+        const target = tab.dataset.smkWaTab;
+        waTabs.forEach((t) => t.classList.toggle('is-on', t === tab));
+        waPanes.forEach((p) => {
+          p.hidden = p.dataset.smkWaPane !== target;
+        });
+      });
+    });
+
+    const waSlots = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-slot]')];
+    const waOut = root.querySelector<HTMLElement>('[data-smk-wa-out]');
+    const waIn = root.querySelector<HTMLElement>('[data-smk-wa-in]');
+    if (waSlots.length) {
+      let sIdx = 1;
+      const pickSlot = (btn: HTMLButtonElement) => {
+        const s = btn.dataset.smkSlot || '12:00 PM';
+        waSlots.forEach((b) => b.classList.toggle('is-picked', b === btn));
+        if (waOut) waOut.textContent = `${s} please`;
+        if (waIn) waIn.textContent = `Confirmed for ${s} ✓ Reminder set automatically.`;
+      };
+      waSlots.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          sIdx = i;
+          pickSlot(btn);
+        });
+      });
+      stepFns.push(() => {
+        sIdx = (sIdx + 1) % waSlots.length;
+        pickSlot(waSlots[sIdx]);
+      });
+    }
+
+    // 7. WhatsApp template switcher
+    const tplBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-tpl]')];
+    const tplName = root.querySelector<HTMLElement>('[data-smk-tpl-name]');
+    const tplText = root.querySelector<HTMLElement>('[data-smk-tpl-text]');
+    if (tplBtns.length) {
+      let tIdx = 0;
+      const pickTpl = (btn: HTMLButtonElement) => {
+        tplBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+        if (tplName) tplName.textContent = btn.dataset.smkTpl || '';
+        if (tplText) tplText.textContent = btn.dataset.smkTplBody || '';
+      };
+      tplBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          tIdx = i;
+          pickTpl(btn);
+        });
+      });
+      stepFns.push(() => {
+        tIdx = (tIdx + 1) % tplBtns.length;
+        pickTpl(tplBtns[tIdx]);
+      });
+    }
+
+    // 8. Campaign simulate & inbox claim
+    const campBtn = root.querySelector<HTMLButtonElement>('[data-smk-camp-send]');
+    const campStatus = root.querySelector<HTMLElement>('[data-smk-camp-status]');
+    campBtn?.addEventListener('click', () => {
+      markManual();
+      if (campStatus) campStatus.textContent = 'Queued via Official Meta API ✓';
+    });
+
+    const claimBtn = root.querySelector<HTMLButtonElement>('[data-smk-claim]');
+    claimBtn?.addEventListener('click', () => {
+      markManual();
+      claimBtn.textContent = 'Assigned to you ✓';
+      claimBtn.classList.add('is-on');
+    });
+
+    // 9. SHL Books live invoice toggle
+    const swPay = root.querySelector<HTMLButtonElement>('[data-smk-sw-pay]');
+    const swReset = root.querySelector<HTMLButtonElement>('[data-smk-sw-reset]');
+    const swTotal = root.querySelector<HTMLElement>('[data-smk-sw-total]');
+    const swOpen = root.querySelector<HTMLElement>('[data-smk-sw-open]');
+    const swBadge = root.querySelector<HTMLElement>('[data-smk-sw-badge]');
+    if (swPay && swReset) {
+      let paid = false;
+      const setPaid = (next: boolean) => {
+        paid = next;
+        if (paid) {
+          if (swTotal) swTotal.textContent = '₹13,850';
+          if (swOpen) swOpen.textContent = '0';
+          if (swBadge) {
+            swBadge.textContent = 'Paid ✓';
+            swBadge.className = 'smk-badge-green';
+          }
+          swPay.textContent = 'Receipt sent on WhatsApp ✓';
+        } else {
+          if (swTotal) swTotal.textContent = '₹12,400';
+          if (swOpen) swOpen.textContent = '1';
+          if (swBadge) {
+            swBadge.textContent = 'Pending';
+            swBadge.className = 'rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800';
+          }
+          swPay.textContent = 'Mark paid & send receipt';
+        }
+      };
+      swPay.addEventListener('click', () => {
+        markManual();
+        setPaid(true);
+      });
+      swReset.addEventListener('click', () => {
+        markManual();
+        setPaid(false);
+      });
+      stepFns.push(() => setPaid(!paid));
+    }
+
+    // 10. AI Marketing draft cycle
+    const aiBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-ai-copy]')];
+    const aiText = root.querySelector<HTMLElement>('[data-smk-ai-text]');
+    const aiTime = root.querySelector<HTMLElement>('[data-smk-ai-time-val]');
+    if (aiBtns.length) {
+      let aIdx = 0;
+      const pickAi = (btn: HTMLButtonElement) => {
+        aiBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+        if (aiText) aiText.textContent = btn.dataset.smkAiCopy || '';
+        if (aiTime) aiTime.textContent = btn.dataset.smkAiTime || '';
+      };
+      aiBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          markManual();
+          aIdx = i;
+          pickAi(btn);
+        });
+      });
+      stepFns.push(() => {
+        aIdx = (aIdx + 1) % aiBtns.length;
+        pickAi(aiBtns[aIdx]);
+      });
+    }
+
+    // 11. Backend Pipeline live step highlight
+    const pipeSteps = [...root.querySelectorAll<HTMLButtonElement>('[data-smk-pipe-step]')];
+    if (pipeSteps.length) {
+      let pIdx = 0;
+      const pickPipe = (n: number) => {
+        pipeSteps.forEach((el, i) => {
+          el.classList.toggle('border-brand', i === n);
+          el.classList.toggle('bg-brand-soft/65', i === n);
+          el.classList.toggle('shadow-xs', i === n);
+          el.classList.toggle('border-line', i !== n);
+          el.classList.toggle('bg-white', i !== n);
+        });
+      };
+      pipeSteps.forEach((el, i) => {
+        el.addEventListener('click', () => {
+          markManual();
+          pIdx = i;
+          pickPipe(pIdx);
+        });
+      });
+      stepFns.push(() => {
+        pIdx = (pIdx + 1) % pipeSteps.length;
+        pickPipe(pIdx);
+      });
+    }
+
+    if (!reducedMotion && stepFns.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? false;
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(root);
+
+      window.setInterval(() => {
+        if (manualStop || !isVisible || isHovered || document.hidden) return;
+        stepFns.forEach((fn) => fn());
+      }, 3600);
+    }
+  });
+</script>

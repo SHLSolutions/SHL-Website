@@ -1,14 +1,101 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
+import StoreCompare from '../components/StoreCompare.astro';
 import CallBand from '../components/CallBand.astro';
-import { plans, customStore, changePrices, carePlans, payment } from '../data/site';
+import { plans, customStore, changePrices, carePlans, payment, share } from '../data/site';
 
 const quote = (need: string) => `/contact?need=${encodeURIComponent(need)}`;
+
 const jump = [
-  { href: '#plans', label: 'Websites and stores' },
+  { href: '#plans', label: 'Websites & stores' },
   { href: '#custom-store', label: 'Custom store' },
+  { href: '#shopify-or-custom', label: 'Shopify vs custom' },
   { href: '#changes', label: 'Changes after launch' },
   { href: '#care', label: 'Care plans' },
+  { href: '#payment', label: 'How payment works' },
+];
+
+const estimatorTiers = [
+  {
+    id: 'static',
+    label: 'Websites in days',
+    total: 15000,
+    priceText: '₹15,000',
+    note: 'One-time · Up to 20 pages',
+    running: '~₹1,000/yr domain · Hosting is free',
+    need: 'Websites in days',
+  },
+  {
+    id: 'shopify',
+    label: 'Shopify store',
+    total: 30000,
+    priceText: 'From ₹30,000',
+    note: 'One-time setup · Plus Shopify plan',
+    running: 'Shopify from ₹1,499/mo (yearly) + ~2% fee',
+    need: 'Online store',
+  },
+  {
+    id: 'dynamic',
+    label: 'Custom website',
+    total: 50000,
+    priceText: 'From ₹50,000',
+    note: 'One-time · Built from scratch + CMS',
+    running: '~₹1,000–₹2,500/mo server & database',
+    need: 'Custom websites',
+  },
+  {
+    id: 'custom-store',
+    label: 'Custom store',
+    total: 100000,
+    priceText: '₹1,00,000',
+    note: 'One-time v1 · Full ownership',
+    running: '~₹1,500–₹3,000/mo server, DB & email',
+    need: 'Online store',
+  },
+];
+
+const defaultTier = estimatorTiers[0];
+
+const parseInr = (formatted: string) => {
+  const digits = formatted.replace(/[^\d]/g, '');
+  return digits ? Number.parseInt(digits, 10) : 0;
+};
+
+const formatInr = (n: number) => '₹' + n.toLocaleString('en-IN');
+
+const planBadges: Record<string, { tag: string; highlight?: boolean }> = {
+  static: { tag: 'Fastest launch' },
+  dynamic: { tag: 'Most flexible', highlight: true },
+  shopify: { tag: 'Hosted store' },
+};
+
+const paymentSteps = [
+  {
+    num: '01',
+    badge: 'Before work starts',
+    title: 'Fixed written quote',
+    body: 'You know the exact price, included scope, and delivery timeline in writing before anything starts.',
+  },
+  {
+    num: '02',
+    badge: `${payment.advance} / ${payment.midway} / ${payment.final} split`,
+    title: 'Paid across 3 clear stages',
+    body: `${payment.advance}% to start, ${payment.midway}% when half the work is done, and ${payment.final}% at final delivery.`,
+  },
+  {
+    num: '03',
+    badge: 'Zero markup',
+    title: 'Running costs at actuals',
+    body: 'Domain, server, and platform fees are always billed separately at exact provider rates — never marked up.',
+  },
+  {
+    num: '04',
+    badge: 'Day-one ownership',
+    title: '100% yours on delivery',
+    body: 'Your domain stays in your name from day one. After the final payment, all code is handed over to you.',
+  },
 ];
 ---
 
@@ -16,218 +103,658 @@ const jump = [
   title="Pricing"
   description="Clear prices for static websites (₹15,000), dynamic websites (from ₹50,000), Shopify stores and custom online stores, plus changes and monthly care plans."
 >
-  <section class="wrap pt-14 md:pt-20">
-    <h1 class="text-[2.5rem] sm:text-6xl">Pricing</h1>
-    <p class="mt-5 max-w-2xl text-lg text-slate sm:text-xl">
-      Clear prices, and a fixed written quote before any work starts. Running costs like your domain and server are
-      always listed separately, at actual cost, and stay in your name.
-    </p>
-    <nav aria-label="Sections on this page" class="mt-8">
-      <ul class="flex flex-wrap gap-2">
-        {
-          jump.map((j) => (
-            <li>
-              <a href={j.href} class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-ink">
-                {j.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+  <!-- Wide Pricing Hero + Interactive Milestone Breakdown -->
+  <section class="home-canvas pt-12 md:pt-18">
+    <div class="grid items-start gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+      <div class="max-w-2xl">
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Transparent Pricing</span>
+        </p>
+        <h1 class="home-h2 mt-3 text-[2.55rem] sm:text-[3.75rem]">
+          Clear prices.<br class="hidden sm:block" /> Fixed written quotes.
+        </h1>
+        <p class="mt-4 text-lg text-slate sm:text-xl">
+          Every project gets a written scope and fixed price before work begins. Domain, server, and app costs are
+          always listed separately at actual cost — and stay in your name.
+        </p>
+
+        <nav aria-label="Sections on this page" class="mt-7">
+          <ul class="flex flex-wrap gap-2">
+            {
+              jump.map((j) => (
+                <li>
+                  <a
+                    href={j.href}
+                    class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+                  >
+                    {j.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Interactive Quote & Milestone Preview -->
+      <aside
+        class="rounded-[1.75rem] border border-line bg-surface p-5 shadow-[0_24px_60px_-34px_rgba(15,23,42,0.16)] sm:p-7"
+        aria-label="Interactive milestone payment estimator"
+        data-price-estimator
+        data-advance={payment.advance}
+        data-midway={payment.midway}
+        data-final={payment.final}
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="home-eyebrow">
+            <span class="home-eyebrow-dot" aria-hidden="true" />
+            <span>See how payments split</span>
+          </p>
+          <span class="rounded-full bg-brand-soft px-3 py-1 text-xs font-extrabold text-brand-deep">
+            {payment.advance}% · {payment.midway}% · {payment.final}%
+          </span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Choose a tier to inspect milestones">
+          {
+            estimatorTiers.map((tier, idx) => (
+              <button
+                type="button"
+                data-est-tab
+                data-total={tier.total}
+                data-price-text={tier.priceText}
+                data-note={tier.note}
+                data-running={tier.running}
+                data-need={tier.need}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-extrabold transition-all',
+                  idx === 0
+                    ? 'border-brand bg-brand-soft/70 text-brand-deep shadow-xs'
+                    : 'border-line bg-paper text-slate hover:border-ink/40 hover:text-ink',
+                ]}
+              >
+                <span class="block truncate">{tier.label}</span>
+                <span class="mt-0.5 block font-semibold opacity-80">{tier.priceText}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-line bg-paper/75 p-4 sm:p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate">Starting estimate</p>
+              <p class="home-h2 mt-1 text-[2.1rem] sm:text-[2.45rem]" data-est-price>{defaultTier.priceText}</p>
+              <p class="mt-1 text-xs font-semibold text-slate" data-est-note>{defaultTier.note}</p>
+            </div>
+            <a href={quote(defaultTier.need)} class="btn btn-primary !min-h-10 !px-4 !text-sm" data-est-cta>
+              Get quote →
+            </a>
+          </div>
+
+          <div class="mt-5 grid grid-cols-3 gap-2.5">
+            <div class="rounded-xl border border-line bg-surface p-3">
+              <p class="text-[0.7rem] font-extrabold uppercase tracking-wider text-slate">1. Start ({payment.advance}%)</p>
+              <p class="mt-1 text-base font-extrabold text-ink sm:text-lg" data-est-m1>
+                {share(defaultTier.total, payment.advance)}
+              </p>
+            </div>
+            <div class="rounded-xl border border-line bg-surface p-3">
+              <p class="text-[0.7rem] font-extrabold uppercase tracking-wider text-slate">2. Midway ({payment.midway}%)</p>
+              <p class="mt-1 text-base font-extrabold text-ink sm:text-lg" data-est-m2>
+                {share(defaultTier.total, payment.midway)}
+              </p>
+            </div>
+            <div class="rounded-xl border border-brand/30 bg-brand-soft/45 p-3">
+              <p class="text-[0.7rem] font-extrabold uppercase tracking-wider text-brand-deep">3. Launch ({payment.final}%)</p>
+              <p class="mt-1 text-base font-extrabold text-brand-deep sm:text-lg" data-est-m3>
+                {share(defaultTier.total, payment.final)}
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-slate">
+            <span><b class="text-ink">Running cost (direct to provider):</b></span>
+            <span class="font-semibold text-ink" data-est-running>{defaultTier.running}</span>
+          </p>
+        </div>
+      </aside>
+    </div>
   </section>
 
   <!-- Websites and stores -->
-  <section id="plans" class="wrap mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-label="Websites and stores">
-    {
-      plans.map((p, i) => (
-        <article id={p.slug} class="flex flex-col rounded-[var(--radius-panel)] border border-line bg-surface p-6 sm:p-7" data-reveal style={`--i:${i}`}>
-          <h2 class="text-2xl">{p.name}</h2>
-          <p class="mt-2 text-[0.95rem] text-slate">{p.bestFor}</p>
+  <section id="plans" class="home-canvas mt-16 md:mt-20" aria-labelledby="plans-h">
+    <div class="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
+      <div>
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Core Builds</span>
+        </p>
+        <h2 id="plans-h" class="home-h2 mt-2 text-[2rem] sm:text-[2.75rem]">Websites and stores</h2>
+      </div>
+      <p class="max-w-md text-sm text-slate sm:text-right">
+        Every build includes mobile-first layout, 2 revision rounds during build, and 15 days of post-launch bug fixes.
+      </p>
+    </div>
 
-          <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
-            {p.pricePrefix && <span class="font-semibold text-slate">{p.pricePrefix}</span>}
-            <span class="text-[2.4rem] font-extrabold leading-none tracking-tight">{p.price}</span>
-          </p>
-          <p class="mt-1.5 text-sm text-slate">{p.priceNote}</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        plans.map((p, i) => {
+          const badge = planBadges[p.slug];
+          const isHighlight = Boolean(badge?.highlight);
+          return (
+            <article
+              id={p.slug}
+              class:list={[
+                'relative flex flex-col rounded-[1.75rem] border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_54px_-34px_rgba(15,23,42,0.18)] sm:p-8',
+                isHighlight ? 'border-brand/55 shadow-[0_20px_50px_-34px_rgba(0,96,230,0.3)]' : 'border-line',
+              ]}
+              data-reveal
+              data-plan-card
+              style={`--i:${i}`}
+            >
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class:list={[
+                    'inline-flex rounded-full px-3 py-1 text-xs font-extrabold',
+                    isHighlight ? 'bg-brand text-white' : 'bg-paper text-slate border border-line',
+                  ]}
+                >
+                  {badge?.tag ?? 'Website build'}
+                </span>
+                <span class="text-xs font-bold text-slate">{p.priceNote}</span>
+              </div>
 
-          <ul class="mt-6 grid gap-2.5">
-            {p.includes.map((item) => (
-              <li class="flex gap-2.5">
-                <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                {item}
-              </li>
-            ))}
-          </ul>
+              <h3 class="home-h2 mt-4 text-[1.55rem] sm:text-[1.75rem]">{p.name}</h3>
+              <p class="mt-2 min-h-[2.8rem] text-[0.95rem] text-slate">{p.bestFor}</p>
 
-          {p.variants && (
-            <div class="mt-6 border-t border-line pt-4">
-              <h3 class="text-sm font-bold">Bigger sites</h3>
-              <ul class="mt-2">
-                {p.variants.map((v) => (
-                  <li class="flex items-baseline justify-between gap-4 py-1.5">
-                    <span class="text-slate">{v.label}</span>
-                    <b class="whitespace-nowrap">{v.price}</b>
+              <div class="mt-5 flex flex-wrap items-baseline gap-x-2 border-y border-line py-4">
+                {p.pricePrefix && <span class="text-sm font-bold text-slate" data-plan-prefix>{p.pricePrefix}</span>}
+                <span class="home-h2 text-[2.45rem] leading-none" data-plan-price>{p.price}</span>
+              </div>
+
+              {p.variants && (
+                <div class="mt-4" data-variant-picker>
+                  <p class="text-[0.72rem] font-extrabold uppercase tracking-wider text-slate">Choose size / languages</p>
+                  <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Static website size options">
+                    <button
+                      type="button"
+                      data-variant-btn
+                      data-variant-price={p.price}
+                      data-variant-need={p.need}
+                      aria-pressed="true"
+                      class="min-h-9 cursor-pointer rounded-full border border-brand bg-brand-soft/75 px-3 py-1 text-xs font-bold text-brand-deep transition-colors"
+                    >
+                      Up to 20 pages · {p.price}
+                    </button>
+                    {p.variants.map((v) => (
+                      <button
+                        type="button"
+                        data-variant-btn
+                        data-variant-price={v.price}
+                        data-variant-need={`${p.need} (${v.label})`}
+                        aria-pressed="false"
+                        class="min-h-9 cursor-pointer rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-slate transition-colors hover:border-ink/40 hover:text-ink"
+                      >
+                        {v.label} · {v.price}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <ul class="mt-5 grid gap-2.5 text-[0.93rem]">
+                {p.includes.map((item) => (
+                  <li class="flex items-start gap-2.5 text-ink/90">
+                    <svg
+                      class="mt-1 shrink-0 text-brand"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
 
-          <p class="mt-6 rounded-xl bg-paper px-4 py-3 text-[0.95rem]">
-            <b class="block text-sm">Running cost</b>
-            <span class="text-slate">{p.running}</span>
-          </p>
+              <div class="mt-6 rounded-2xl border border-line bg-paper px-4 py-3 text-[0.88rem]">
+                <b class="block text-xs font-extrabold uppercase tracking-wider text-ink">Running cost (at actuals)</b>
+                <span class="mt-0.5 block text-slate">{p.running}</span>
+              </div>
 
-          {/* mt-auto pushes the button to the card bottom so buttons line up across cards */}
-          <div class="mt-auto pt-6">
-            <a href={quote(p.need)} class="btn btn-primary w-full">Get a quote</a>
-          </div>
-        </article>
-      ))
-    }
+              <div class="mt-auto pt-6">
+                <a
+                  href={quote(p.need)}
+                  data-plan-cta
+                  class:list={['btn w-full', isHighlight ? 'btn-primary' : 'border border-line bg-ink text-white hover:bg-brand']}
+                >
+                  Get a quote →
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
   </section>
 
-  <!-- Custom online store -->
-  <section id={customStore.slug} class="wrap mt-5" aria-labelledby="store-h">
-    <div class="grid gap-8 rounded-[var(--radius-panel)] bg-ink p-6 text-white sm:p-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14" data-reveal>
+  <!-- Custom online store Flagship Band -->
+  <section id={customStore.slug} class="home-canvas mt-16 md:mt-24" aria-labelledby="store-h">
+    <div
+      class="relative overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:p-10 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12 lg:p-12"
+      data-reveal
+    >
       <div class="flex flex-col">
-        <h2 id="store-h" class="text-[1.9rem] sm:text-4xl">{customStore.name}</h2>
-        <p class="mt-3 max-w-md text-slate-300">{customStore.bestFor}</p>
-        <p class="mt-7 text-[2.6rem] font-extrabold leading-none tracking-tight">{customStore.price}</p>
-        <p class="mt-2 text-sm text-slate-300">{customStore.priceNote}</p>
-        <p class="mt-6 rounded-xl bg-white/10 px-4 py-3 text-[0.95rem]">
-          <b class="block text-sm">Running cost</b>
-          <span class="text-slate-300">{customStore.running}</span>
+        <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-sky-300">
+          <span class="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
+          <span>Full-Ownership Commerce</span>
         </p>
-        <div class="mt-7">
-          <a href={quote(customStore.need)} class="btn bg-white text-ink hover:bg-brand-soft">Get a quote</a>
+        <h2 id="store-h" class="home-h2 mt-3 !text-white text-[2rem] sm:text-[2.85rem]">{customStore.name}</h2>
+        <p class="mt-3 max-w-md text-slate-300">{customStore.bestFor}</p>
+
+        <div class="mt-6 flex flex-wrap items-baseline gap-3">
+          <span class="home-h2 !text-white text-[2.6rem] sm:text-[3.1rem]">{customStore.price}</span>
+          <span class="text-sm font-semibold text-slate-300">{customStore.priceNote}</span>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-white/12 bg-white/8 px-4 py-3.5 text-[0.94rem]">
+          <b class="block text-xs font-extrabold uppercase tracking-wider text-sky-300">Running cost (at actuals)</b>
+          <span class="mt-1 block text-slate-200">{customStore.running}</span>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href={quote(customStore.need)} class="btn bg-white text-ink hover:bg-brand-soft">
+            Get a custom store quote →
+          </a>
+          <a href="#shopify-or-custom" class="text-sm font-bold text-sky-300 hover:underline">
+            Compare 3-year cost ↓
+          </a>
         </div>
       </div>
 
-      <div class="grid gap-8 sm:grid-cols-2">
+      <div class="mt-8 grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:grid-cols-2 sm:p-7 lg:mt-0">
         <div>
-          <h3 class="font-bold">Included in {customStore.price}</h3>
-          <ul class="mt-4 grid gap-2.5">
-            {customStore.includes.map((item) => (
-              <li class="flex gap-2.5 text-slate-200">
-                <svg class="mt-1.5 shrink-0 text-cyan-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                {item}
-              </li>
-            ))}
+          <div class="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
+            <h3 class="text-base font-extrabold text-white">Included in {customStore.price}</h3>
+            <span class="rounded-full bg-cyan-400/15 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
+              {customStore.includes.length} modules
+            </span>
+          </div>
+          <ul class="mt-4 grid gap-2.5 text-[0.92rem]">
+            {
+              customStore.includes.map((item) => (
+                <li class="flex items-start gap-2.5 text-slate-200">
+                  <svg
+                    class="mt-1 shrink-0 text-cyan-300"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
           </ul>
         </div>
+
         <div>
-          <h3 class="font-bold">Quoted separately</h3>
-          <ul class="mt-4 grid gap-2.5">
-            {customStore.extras.map((item) => (
-              <li class="flex gap-2.5 text-slate-300">
-                <svg class="mt-1.5 shrink-0 text-rose-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                {item}
-              </li>
-            ))}
+          <div class="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
+            <h3 class="text-base font-extrabold text-white">Quoted separately</h3>
+            <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-slate-300">Optional</span>
+          </div>
+          <ul class="mt-4 grid gap-2 text-[0.9rem]">
+            {
+              customStore.extras.map((item) => (
+                <li class="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-slate-200">
+                  <svg
+                    class="mt-1 shrink-0 text-sky-300"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
           </ul>
-          <p class="mt-5 text-sm text-slate-300">Each extra gets its own price before any work starts.</p>
-          <p class="mt-5 text-sm text-slate-300">
-            Shopify or custom?{' '}
-            <a href="/#shopify-or-custom" class="font-semibold text-white underline underline-offset-4">See what each costs over 3 years</a>
+          <p class="mt-4 text-xs leading-relaxed text-slate-300">
+            Each optional module receives a fixed separate quote before any extra work begins.
           </p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Interactive 3-year Shopify vs Custom Cost Calculator -->
+  <StoreCompare wide />
 
   <!-- Changes after launch -->
-  <section id="changes" class="wrap mt-24 md:mt-28" aria-labelledby="changes-h">
-    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+  <section id="changes" class="home-canvas mt-20 md:mt-28" aria-labelledby="changes-h">
+    <div class="grid items-start gap-8 rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
       <div data-reveal>
-        <h2 id="changes-h" class="text-[2rem] sm:text-[2.6rem]">Changes after launch</h2>
-        <p class="mt-4 text-lg text-slate">
-          Every project includes <b class="text-ink">2 rounds of changes</b> while building and{' '}
-          <b class="text-ink">15 days of free bug fixes</b> after launch.
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Post-Launch Flexibility</span>
         </p>
-        <p class="mt-3 text-slate">
-          A bug is something that doesn't work as agreed. A new idea is a change, and changes are priced like this:
+        <h2 id="changes-h" class="home-h2 mt-3 text-[2rem] sm:text-[2.65rem]">Changes after launch</h2>
+        <p class="mt-3 text-lg text-slate">
+          Bugs are fixed free. New ideas after go-live have simple, upfront rates so you never pay a mystery retainer.
         </p>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-paper p-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-brand-deep">Included during build</p>
+            <p class="mt-1.5 text-lg font-extrabold text-ink">2 rounds of changes</p>
+            <p class="mt-1 text-sm text-slate">Refine layout, text, and colours before launch.</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/65 p-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Included after launch</p>
+            <p class="mt-1.5 text-lg font-extrabold text-ink">15 days free fixes</p>
+            <p class="mt-1 text-sm text-slate">Anything not working as agreed is fixed at ₹0.</p>
+          </div>
+        </div>
       </div>
-      <ul class="border-t border-line" data-reveal style="--i:1">
-        {
-          changePrices.map((c) => (
-            <li class="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <span>{c.item}</span>
-              <b class="shrink-0 sm:text-right">{c.price}</b>
-            </li>
-          ))
-        }
-      </ul>
+
+      <div class="rounded-2xl border border-line bg-paper/55 p-2 sm:p-3" data-reveal style="--i:1">
+        <ul class="divide-y divide-line">
+          {
+            changePrices.map((c) => (
+              <li class="flex flex-col justify-between gap-2 rounded-xl px-4 py-4 transition-colors hover:bg-surface sm:flex-row sm:items-center sm:gap-6">
+                <span class="font-medium text-ink">{c.item}</span>
+                <span class="inline-flex w-fit shrink-0 rounded-full border border-line bg-surface px-3.5 py-1 text-sm font-extrabold text-brand-deep">
+                  {c.price}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- Care plans -->
-  <section id="care" class="mt-24 bg-surface py-20 md:mt-28 md:py-24" aria-labelledby="care-h">
-    <div class="wrap">
-      <h2 id="care-h" class="text-[2rem] sm:text-[2.6rem]" data-reveal>Monthly care plans</h2>
-      <p class="mt-4 max-w-2xl text-lg text-slate" data-reveal style="--i:1">
-        Your bill shows two separate lines: my care fee, and running costs (domain, server, database) at exactly what they
-        cost. Pay yearly and get <b class="text-ink">12 months for the price of 10</b>.
-      </p>
+  <!-- Monthly care plans (Interactive Monthly / Yearly Switch) -->
+  <section id="care" class="mt-20 border-y border-line bg-surface py-16 md:mt-28 md:py-24" aria-labelledby="care-h">
+    <div class="home-canvas" data-care-section>
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl" data-reveal>
+          <p class="home-eyebrow">
+            <span class="home-eyebrow-dot" aria-hidden="true" />
+            <span>Optional Ongoing Support</span>
+          </p>
+          <h2 id="care-h" class="home-h2 mt-3 text-[2rem] sm:text-[2.75rem]">Monthly care plans</h2>
+          <p class="mt-3 text-lg text-slate">
+            Your invoice separates our care fee from actual domain/server costs. Pay yearly and get{' '}
+            <b class="text-ink">12 months for the price of 10</b>.
+          </p>
+        </div>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <div
+          class="inline-flex w-fit items-center gap-1 rounded-full border border-line bg-paper p-1.5"
+          role="group"
+          aria-label="Billing cycle"
+        >
+          <button
+            type="button"
+            data-care-cycle="monthly"
+            aria-pressed="true"
+            class="min-h-10 cursor-pointer rounded-full bg-ink px-4 py-1.5 text-sm font-extrabold text-white transition-all"
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            data-care-cycle="yearly"
+            aria-pressed="false"
+            class="min-h-10 cursor-pointer rounded-full px-4 py-1.5 text-sm font-bold text-slate transition-all hover:text-ink"
+          >
+            Yearly <span class="ml-1 rounded-full bg-brand-soft px-2 py-0.5 text-[0.7rem] font-extrabold text-brand-deep">2 months free</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
         {
-          carePlans.map((c, i) => (
-            <article class="rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-7" data-reveal style={`--i:${i}`}>
-              <h3 class="text-xl">{c.name}</h3>
-              <p class="mt-1 text-sm text-slate">{c.for}</p>
-              <p class="mt-5 flex flex-wrap items-baseline gap-x-2">
-                {c.pricePrefix && <span class="font-semibold text-slate">{c.pricePrefix}</span>}
-                <span class="text-[2rem] font-extrabold leading-none tracking-tight">{c.price}</span>
-                <span class="text-slate">/month</span>
-              </p>
-              <ul class="mt-5 grid gap-2.5">
-                {c.includes.map((item) => (
-                  <li class="flex gap-2.5">
-                    <svg class="mt-1.5 shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))
+          carePlans.map((c, i) => {
+            const monthlyNum = parseInr(c.price);
+            const yearlyNum = monthlyNum * 10;
+            const yearlyFormatted = formatInr(yearlyNum);
+            const saveFormatted = formatInr(monthlyNum * 2);
+            return (
+              <article
+                class="flex flex-col rounded-[1.75rem] border border-line bg-paper p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/45 hover:bg-surface sm:p-8"
+                data-reveal
+                data-care-card
+                data-monthly-price={c.price}
+                data-yearly-price={yearlyFormatted}
+                data-yearly-save={`Save ${saveFormatted}/yr`}
+                style={`--i:${i}`}
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="home-h2 text-2xl">{c.name}</h3>
+                  <span
+                    class="hidden rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800"
+                    data-care-save
+                  >
+                    Save {saveFormatted}/yr
+                  </span>
+                </div>
+                <p class="mt-1 text-sm font-medium text-slate">{c.for}</p>
+
+                <p class="mt-6 flex flex-wrap items-baseline gap-x-2 border-y border-line py-4">
+                  {c.pricePrefix && <span class="text-sm font-bold text-slate">{c.pricePrefix}</span>}
+                  <span class="home-h2 text-[2.2rem] leading-none" data-care-price>{c.price}</span>
+                  <span class="text-sm font-bold text-slate" data-care-unit>/month</span>
+                </p>
+
+                <ul class="mt-5 grid gap-2.5 text-[0.94rem]">
+                  {c.includes.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        class="mt-1 shrink-0 text-brand"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
         }
       </div>
 
-      <p class="mt-8 max-w-2xl rounded-xl border border-line px-5 py-4 text-slate" data-reveal>
-        <b class="text-ink">Example:</b> a static website costs about ₹1,000 a year for the domain, plus ₹500 a month for
-        Static care. Hosting is free.
-      </p>
+      <div
+        class="mt-8 flex flex-col justify-between gap-3 rounded-2xl border border-line bg-paper px-5 py-4 text-sm text-slate sm:flex-row sm:items-center"
+        data-reveal
+      >
+        <p>
+          <b class="text-ink">Real example:</b> a static website runs about <b class="text-ink">₹1,000/year</b> for
+          your domain + <b class="text-ink">₹500/month</b> if you opt into Static care. Hosting is free.
+        </p>
+        <a href="/contact?need=Care%20plan" class="shrink-0 font-extrabold text-brand hover:underline">
+          Ask about care plans →
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- How payment works -->
-  <section class="wrap mt-24 md:mt-28" aria-labelledby="pay-h">
-    <h2 id="pay-h" class="text-[2rem] sm:text-[2.6rem]" data-reveal>How payment works</h2>
-    <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+  <section id="payment" class="home-canvas mt-20 md:mt-28" aria-labelledby="pay-h">
+    <div class="max-w-2xl" data-reveal>
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true" />
+        <span>Zero Surprises</span>
+      </p>
+      <h2 id="pay-h" class="home-h2 mt-3 text-[2rem] sm:text-[2.75rem]">How payment works</h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
-        [
-          ['Fixed written quote', 'You know the full price, what is included and the timeline before anything starts.'],
-          [
-            `Paid in 3 parts: ${payment.advance} / ${payment.midway} / ${payment.final}`,
-            `${payment.advance}% to start, ${payment.midway}% when half the work is done, and ${payment.final}% at delivery.`,
-          ],
-          ['Running costs at actual cost', 'Domain, server and app fees are listed separately, with no markup.'],
-          [
-            'Yours after the final payment',
-            'Once the final payment is made, the code is handed over to you and I keep no copy. Your domain is in your name from day one.',
-          ],
-        ].map(([t, d], i) => (
-          <div class="border-t-2 border-ink pt-5" data-reveal style={`--i:${i}`}>
-            <dt class="text-lg font-bold">{t}</dt>
-            <dd class="mt-2 text-slate">{d}</dd>
-          </div>
+        paymentSteps.map((step, i) => (
+          <article
+            class="flex flex-col rounded-[1.5rem] border border-line bg-surface p-6 transition-colors hover:border-brand/45"
+            data-reveal
+            style={`--i:${i}`}
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="home-h2 text-sm text-brand">{step.num}</span>
+              <span class="rounded-full bg-paper px-2.5 py-0.5 text-[0.72rem] font-extrabold text-slate border border-line">
+                {step.badge}
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-extrabold text-ink">{step.title}</h3>
+            <p class="mt-2 text-[0.94rem] text-slate">{step.body}</p>
+          </article>
         ))
       }
-    </dl>
+    </div>
   </section>
 
-  <CallBand heading="Not sure which one you need?" text="Tell me about your business on a free 30-minute call, and I'll suggest the smallest option that does the job." />
+  <CallBand
+    wide
+    heading="Not sure which option fits your budget?"
+    text="Tell me about your business on a free 30-minute call, and I'll suggest the smallest option that gets the job done."
+  />
 </Base>
+
+<script>
+  const formatInr = (num: number) => '₹' + Math.round(num).toLocaleString('en-IN');
+
+  // 1. Interactive Payment Milestone Estimator
+  const est = document.querySelector<HTMLElement>('[data-price-estimator]');
+  if (est) {
+    const tabs = est.querySelectorAll<HTMLButtonElement>('[data-est-tab]');
+    const priceEl = est.querySelector<HTMLElement>('[data-est-price]');
+    const noteEl = est.querySelector<HTMLElement>('[data-est-note]');
+    const runEl = est.querySelector<HTMLElement>('[data-est-running]');
+    const ctaEl = est.querySelector<HTMLAnchorElement>('[data-est-cta]');
+    const m1El = est.querySelector<HTMLElement>('[data-est-m1]');
+    const m2El = est.querySelector<HTMLElement>('[data-est-m2]');
+    const m3El = est.querySelector<HTMLElement>('[data-est-m3]');
+
+    const advPct = Number(est.dataset.advance || 40);
+    const midPct = Number(est.dataset.midway || 30);
+    const finPct = Number(est.dataset.final || 30);
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const total = Number(btn.dataset.total || 0);
+        const priceText = btn.dataset.priceText || '';
+        const note = btn.dataset.note || '';
+        const running = btn.dataset.running || '';
+        const need = btn.dataset.need || '';
+
+        tabs.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          other.className = active
+            ? 'min-h-11 cursor-pointer rounded-xl border border-brand bg-brand-soft/70 px-3 py-2 text-left text-xs font-extrabold text-brand-deep shadow-xs transition-all'
+            : 'min-h-11 cursor-pointer rounded-xl border border-line bg-paper px-3 py-2 text-left text-xs font-extrabold text-slate transition-all hover:border-ink/40 hover:text-ink';
+        });
+
+        if (priceEl) priceEl.textContent = priceText;
+        if (noteEl) noteEl.textContent = note;
+        if (runEl) runEl.textContent = running;
+        if (ctaEl && need) ctaEl.href = `/contact?need=${encodeURIComponent(need)}`;
+        if (m1El) m1El.textContent = formatInr((total * advPct) / 100);
+        if (m2El) m2El.textContent = formatInr((total * midPct) / 100);
+        if (m3El) m3El.textContent = formatInr((total * finPct) / 100);
+      });
+    });
+  }
+
+  // 2. Static Website Variant Switcher (inside first plan card)
+  document.querySelectorAll<HTMLElement>('[data-plan-card]').forEach((card) => {
+    const picker = card.querySelector<HTMLElement>('[data-variant-picker]');
+    if (!picker) return;
+    const buttons = picker.querySelectorAll<HTMLButtonElement>('[data-variant-btn]');
+    const priceEl = card.querySelector<HTMLElement>('[data-plan-price]');
+    const ctaEl = card.querySelector<HTMLAnchorElement>('[data-plan-cta]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextPrice = btn.dataset.variantPrice || '';
+        const nextNeed = btn.dataset.variantNeed || '';
+        buttons.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          other.className = active
+            ? 'min-h-9 cursor-pointer rounded-full border border-brand bg-brand-soft/75 px-3 py-1 text-xs font-bold text-brand-deep transition-colors'
+            : 'min-h-9 cursor-pointer rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-slate transition-colors hover:border-ink/40 hover:text-ink';
+        });
+        if (priceEl && nextPrice) priceEl.textContent = nextPrice;
+        if (ctaEl && nextNeed) ctaEl.href = `/contact?need=${encodeURIComponent(nextNeed)}`;
+      });
+    });
+  });
+
+  // 3. Monthly / Yearly Care Plans Toggle (12 months for the price of 10)
+  const careSection = document.querySelector<HTMLElement>('[data-care-section]');
+  if (careSection) {
+    const cycleBtns = careSection.querySelectorAll<HTMLButtonElement>('[data-care-cycle]');
+    const careCards = careSection.querySelectorAll<HTMLElement>('[data-care-card]');
+
+    cycleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.careCycle === 'yearly' ? 'yearly' : 'monthly';
+        cycleBtns.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          other.className = active
+            ? 'min-h-10 cursor-pointer rounded-full bg-ink px-4 py-1.5 text-sm font-extrabold text-white transition-all'
+            : 'min-h-10 cursor-pointer rounded-full px-4 py-1.5 text-sm font-bold text-slate transition-all hover:text-ink';
+        });
+
+        careCards.forEach((card) => {
+          const priceEl = card.querySelector<HTMLElement>('[data-care-price]');
+          const unitEl = card.querySelector<HTMLElement>('[data-care-unit]');
+          const saveEl = card.querySelector<HTMLElement>('[data-care-save]');
+          if (mode === 'yearly') {
+            if (priceEl) priceEl.textContent = card.dataset.yearlyPrice || '';
+            if (unitEl) unitEl.textContent = '/year (2 months free)';
+            if (saveEl) saveEl.classList.remove('hidden');
+          } else {
+            if (priceEl) priceEl.textContent = card.dataset.monthlyPrice || '';
+            if (unitEl) unitEl.textContent = '/month';
+            if (saveEl) saveEl.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+</script>

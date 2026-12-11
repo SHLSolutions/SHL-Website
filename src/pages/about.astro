@@ -1,80 +1,775 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import CallBand from '../components/CallBand.astro';
 import { site, shlBook, projects } from '../data/site';
+
+const salon = projects.find((p) => p.slug === 'salon');
+
+const journeySteps = [
+  {
+    step: '01',
+    phase: 'The Beginning',
+    title: 'Commerce & business',
+    summary: 'Studied commerce (investment management) — understanding how real businesses handle pricing, cashflow, and customers.',
+    visual: 'commerce',
+  },
+  {
+    step: '02',
+    phase: 'The Transition',
+    title: 'From business to technology',
+    summary: 'Learned full-stack development alongside college and spent ~3 years across a job, internships, and builds — specializing in backend safety.',
+    visual: 'backend',
+  },
+  {
+    step: '03',
+    phase: 'Today',
+    title: 'Building SHL Solutions',
+    summary: 'Websites, billing tools like shl-book, and WhatsApp workflows built directly with owners to solve practical everyday problems.',
+    visual: 'shl',
+  },
+];
+
+const trustCards = [
+  {
+    title: 'Direct communication',
+    text: 'You work directly with the person writing your code — zero account managers or lost messages.',
+    kind: 'chat',
+  },
+  {
+    title: 'Built to grow',
+    text: 'Start with what you need today and connect bookings, billing, or WhatsApp later without rebuilding.',
+    kind: 'grow',
+    img: '/images/home/eco-website.jpg',
+    alt: 'Connected laptop website and mobile phone editing preview',
+  },
+  {
+    title: 'Reliable backend foundations',
+    text: 'Practical engineering focused on database backups, reconciled payments, and uptime you do not have to babysit.',
+    kind: 'backup',
+  },
+  {
+    title: 'You stay in control',
+    text: 'Your domain is in your name from day one, your code is handed over on final payment, and you can edit content yourself.',
+    kind: 'control',
+    img: '/images/home/eco-overview.jpg',
+    alt: 'Connected business website, dashboard, and WhatsApp tools overview',
+  },
+];
+
+interface BuiltCard {
+  title: string;
+  tag: string;
+  kind: string;
+  summary: string;
+  img: string;
+  alt: string;
+  href: string;
+  external: boolean;
+  cta: string;
+  badgeTone: 'brand' | 'ink' | 'slate';
+}
+
+const builtItems: BuiltCard[] = [
+  {
+    title: shlBook.name,
+    tag: shlBook.kind,
+    kind: shlBook.headline,
+    summary: 'Built from scratch for everyday Indian business billing without bloated menus.',
+    img: '/images/home/shl-books.jpg',
+    alt: 'SHL Books billing and invoicing dashboard interface',
+    href: '/#shl-book',
+    external: false,
+    cta: 'Explore SHL Books →',
+    badgeTone: 'brand',
+  },
+  {
+    title: 'Vaima Jewels',
+    tag: 'Prior live project',
+    kind: 'Custom online store · vaimajewels.com',
+    summary: 'Fine-jewellery online store. Prior work built during my time at Shankh Labs.',
+    img: '/images/home/work-vaima.jpg',
+    alt: 'Vaima Jewels fine-jewellery online store screenshot',
+    href: 'https://vaimajewels.com',
+    external: true,
+    cta: 'Visit live site ↗',
+    badgeTone: 'ink',
+  },
+  {
+    title: 'House of Ceramic',
+    tag: 'Prior live project',
+    kind: 'Showroom & catalogue · houseofceramic.co.in',
+    summary: 'Tiles & sanitaryware showroom website. Prior work built during my time at Shankh Labs.',
+    img: '/images/home/work-ceramic.jpg',
+    alt: 'House of Ceramic showroom website screenshot',
+    href: 'https://houseofceramic.co.in/',
+    external: true,
+    cta: 'Visit live site ↗',
+    badgeTone: 'ink',
+  },
+  {
+    title: salon?.client ?? 'Ananya Hair & Beauty',
+    tag: 'Interactive sample',
+    kind: salon?.kind ?? 'Quick site + appointments',
+    summary: salon?.result ?? 'Clean rate card and appointment requests without phone tag.',
+    img: '/images/home/work-salon.jpg',
+    alt: 'Salon website and smartphone booking preview',
+    href: salon?.demoHref ?? '/demos/salon',
+    external: false,
+    cta: 'Try live demo →',
+    badgeTone: 'slate',
+  },
+];
 ---
 
-<Base title="About" description="SHL Solutions is a one-person software studio in Virar, Maharashtra, run by a backend developer.">
-  <section class="wrap grid gap-12 pt-14 md:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-    <div class="max-w-2xl">
-      <h1 class="text-[2.5rem] sm:text-6xl">About</h1>
-      <div class="mt-8 space-y-5 text-lg">
-        <p>
-          SHL Solutions is run by a backend developer from Virar, started to build software for the businesses
-          around me: clinics, shops, restaurants, coaching classes and new startups.
+<Base
+  title="About"
+  description="Meet Chirag Mali — founder and backend-focused developer behind SHL Solutions in Virar, Maharashtra. Working directly with businesses from Virar to Andheri and across India."
+>
+  <!-- 1. Personal Founder Hero + Portrait Placeholder -->
+  <section class="home-canvas pt-12 md:pt-18">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+      <div class="max-w-2xl">
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>SHL Solutions · Founder &amp; Developer · Virar, Maharashtra</span>
         </p>
-        <p class="text-slate">
-          Many small businesses run on phone calls, WhatsApp chats and a website nobody can update. I build the pieces
-          that tie these together: a fast website, WhatsApp messages that send themselves, and an editor the owner can
-          use from their phone.
+
+        <h1 class="home-h2 mt-3 text-[2.55rem] sm:text-[3.85rem]">
+          The person behind your digital products.
+        </h1>
+
+        <p class="mt-5 text-lg leading-relaxed text-slate sm:text-xl">
+          Hi, I’m <b class="font-bold text-ink">Chirag Mali</b> — a developer from Virar building websites, custom
+          software, and WhatsApp automations for local businesses. My strongest side is the{' '}
+          <b class="font-semibold text-ink">backend</b>: keeping your data safe, payments clear, and systems steady.
         </p>
-        <p class="text-slate">
-          I come from the backend side, so I care about the parts you don't see: data that's safe and backed up, payments
-          that reconcile, and systems that keep working when the business grows.
-        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-extrabold">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-ink">
+            <span class="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+            Virar, Maharashtra
+          </span>
+          <span class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-slate">
+            Udyam micro enterprise (IT)
+          </span>
+          <span class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-slate">
+            ~3 years experience
+          </span>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/contact" class="btn btn-primary">Let’s talk about your project →</a>
+          <a href="#built-h" class="btn btn-quiet">See selected work ↓</a>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4 text-sm text-slate">
+          <span>
+            Email: <a href={`mailto:${site.email}`} class="link font-bold">{site.email}</a>
+          </span>
+          <span>
+            Code:{' '}
+            <a href={site.github} class="link font-bold" target="_blank" rel="noopener noreferrer">
+              GitHub (@SHLSolutions) ↗
+            </a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Portrait Placeholder Frame (ready to swap with real founder photo) -->
+      <div class="mx-auto w-full max-w-[30rem] lg:ml-auto">
+        <figure class="relative aspect-[4/4.35] overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-slate-900 via-slate-800 to-ink shadow-[0_28px_70px_-34px_rgba(15,23,42,0.34)]">
+          <!-- Architectural soft lighting glow -->
+          <div
+            class="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-brand/30 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            class="pointer-events-none absolute -bottom-12 -left-10 h-48 w-48 rounded-full bg-cyan-400/20 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <!-- Clean Silhouette Placeholder (replace entire inner div with <img src="..." /> when ready) -->
+          <div class="relative flex h-full w-full flex-col items-center justify-between p-6 text-center">
+            <div class="flex w-full items-center justify-between">
+              <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-wider text-sky-200">
+                Founder photo placeholder
+              </span>
+              <span class="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[0.68rem] font-bold text-slate-300">
+                4:5 Portrait
+              </span>
+            </div>
+
+            <div class="my-auto flex flex-col items-center">
+              <div class="relative grid h-32 w-32 place-items-center rounded-full border border-white/20 bg-white/10 shadow-inner sm:h-36 sm:w-36">
+                <svg class="h-16 w-16 text-white/75" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="23" r="10.5" stroke="currentColor" stroke-width="2.6" />
+                  <path
+                    d="M14 51c2.5-9.2 10-14 18-14s15.5 4.8 18 14"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <p class="mt-4 text-sm font-bold text-white/90">Chirag Mali — Portrait slot</p>
+              <p class="mt-1 max-w-[16rem] text-xs text-slate-300">
+                Photo coming soon — structured cleanly so a real portrait drops straight into this frame.
+              </p>
+            </div>
+
+            <figcaption class="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-left backdrop-blur-md">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-extrabold text-white">Chirag Mali</p>
+                  <p class="text-xs text-slate-300">Backend &amp; Full-Stack · Virar → Andheri</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[0.68rem] font-extrabold text-emerald-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  Direct replies
+                </span>
+              </div>
+            </figcaption>
+          </div>
+        </figure>
       </div>
     </div>
-
-    <aside class="self-start rounded-[var(--radius-panel)] border border-line bg-surface p-7 lg:mt-24">
-      <!-- TODO: add a photo here (square, at least 600×600, saved in src/assets). -->
-      <h2 class="text-lg">Quick facts</h2>
-      <dl class="mt-5 space-y-4">
-        <div>
-          <dt class="text-sm font-semibold text-slate">Based in</dt>
-          <dd class="font-semibold">{site.city}</dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold text-slate">Works with</dt>
-          <dd class="font-semibold">Clients anywhere in India</dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold text-slate">Registered as</dt>
-          <dd class="font-semibold">Udyam micro enterprise (IT services)</dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold text-slate">Email</dt>
-          <dd><a href={`mailto:${site.email}`} class="link inline-block break-all py-2">{site.email}</a></dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold text-slate">Code</dt>
-          <dd><a href={site.github} class="link inline-block py-1" rel="noopener">GitHub (@SHLSolutions)</a></dd>
-        </div>
-      </dl>
-    </aside>
   </section>
 
-  <section class="wrap mt-20" aria-labelledby="built-h">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 id="built-h" class="text-3xl sm:text-4xl">What I have built</h2>
-      <a href="/demos" class="link py-2">See all demos →</a>
+  <!-- 2. Visual Timeline: Commerce -> Technology -> SHL Solutions -->
+  <section class="home-canvas mt-20 md:mt-28" aria-labelledby="journey-h">
+    <div class="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end" data-reveal>
+      <div>
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>How I Got Here</span>
+        </p>
+        <h2 id="journey-h" class="home-h2 mt-2 text-[2rem] sm:text-[2.75rem]">
+          From understanding business to building the systems behind it.
+        </h2>
+      </div>
+      <p class="max-w-sm text-sm text-slate sm:text-right">
+        Commerce training + ~3 years of full-stack engineering, focused on backend reliability.
+      </p>
     </div>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      <a href="/demos#shlbook-h" class="group rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-brand">
-        <p class="text-xs font-bold uppercase tracking-wider text-brand">{shlBook.kind}</p>
-        <h3 class="mt-2 text-xl group-hover:text-brand">{shlBook.name}</h3>
-        <p class="mt-2 text-sm text-slate">{shlBook.headline}</p>
-      </a>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
       {
-        projects.map((p) => (
-          <a href={p.demoHref ?? `/demos#${p.slug}`} class="group rounded-[var(--radius-panel)] border border-line bg-surface p-6 transition-colors hover:border-ink">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate">{p.sample ? 'Sample demo' : 'Project'}</p>
-            <h3 class="mt-2 text-xl group-hover:text-brand">{p.client}</h3>
-            <p class="mt-2 text-sm text-slate">{p.kind}</p>
-          </a>
+        journeySteps.map((s, i) => (
+          <article
+            class="flex flex-col rounded-[1.75rem] border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/45 sm:p-7"
+            data-reveal
+            style={`--i:${i}`}
+          >
+            <!-- Clean mini visual per stage -->
+            <div class="flex h-36 items-center justify-between gap-4 overflow-hidden rounded-2xl border border-line bg-paper p-5">
+              <div>
+                <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-brand">{s.phase}</p>
+                <p class="home-h2 mt-1 text-[2rem] text-ink/20">{s.step}</p>
+              </div>
+
+              {s.visual === 'commerce' && (
+                <div class="w-36 rounded-xl border border-line bg-surface p-3 shadow-xs" aria-hidden="true">
+                  <div class="flex items-center justify-between text-[0.62rem] font-extrabold text-slate">
+                    <span>MARGINS</span>
+                    <span class="text-emerald-700">BALANCED</span>
+                  </div>
+                  <div class="mt-2 flex items-end gap-1.5">
+                    <span class="h-4 w-3 rounded-xs bg-brand-soft" />
+                    <span class="h-6 w-3 rounded-xs bg-brand/50" />
+                    <span class="h-8 w-3 rounded-xs bg-brand/80" />
+                    <span class="h-10 w-3 rounded-xs bg-brand" />
+                  </div>
+                </div>
+              )}
+
+              {s.visual === 'backend' && (
+                <div class="w-40 rounded-xl border border-line bg-ink p-3 text-white shadow-xs" aria-hidden="true">
+                  <div class="flex items-center gap-1.5 text-[0.62rem] font-mono text-sky-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span>API + DB SAFE</span>
+                  </div>
+                  <div class="mt-2 space-y-1.5 font-mono text-[0.62rem] text-slate-300">
+                    <p class="truncate">backups: verified ✓</p>
+                    <p class="truncate">payments: synced ✓</p>
+                  </div>
+                </div>
+              )}
+
+              {s.visual === 'shl' && (
+                <div class="w-40 overflow-hidden rounded-xl border border-line bg-surface shadow-xs" aria-hidden="true">
+                  <img
+                    src="/images/home/shl-books.jpg"
+                    alt=""
+                    width="320"
+                    height="200"
+                    loading="lazy"
+                    class="h-24 w-full object-cover object-top"
+                  />
+                </div>
+              )}
+            </div>
+
+            <h3 class="home-h2 mt-5 text-2xl">{s.title}</h3>
+            <p class="mt-2.5 text-[0.98rem] leading-relaxed text-slate">{s.summary}</p>
+          </article>
         ))
       }
     </div>
   </section>
 
-  <CallBand />
+  <!-- 3. Editorial Band: Why I started SHL Solutions -->
+  <section class="mt-20 border-y border-line bg-surface py-16 md:mt-28 md:py-24" aria-labelledby="why-h">
+    <div class="home-canvas">
+      <div class="relative grid gap-10 border-l-4 border-brand pl-6 sm:pl-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14" data-reveal>
+        <div>
+          <p class="home-eyebrow">
+            <span class="home-eyebrow-dot" aria-hidden="true" />
+            <span>Why SHL Exists</span>
+          </p>
+          <h2 id="why-h" class="home-h2 mt-3 max-w-3xl text-[2.2rem] sm:text-[3.35rem]">
+            I didn’t start SHL to build just another website.
+          </h2>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate sm:text-xl">
+            I started it to work directly with business owners, understand how your work actually runs before writing code,
+            and build digital tools you’re genuinely proud to use. My commerce background means I care about your business
+            results — not just clever code.
+          </p>
+        </div>
+
+        <ul class="grid gap-3.5">
+          <li class="flex items-start gap-3 rounded-2xl border border-line bg-paper/75 px-4 py-3.5">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            <span class="font-bold text-ink">You talk directly to the developer — from first call to launch.</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl border border-line bg-paper/75 px-4 py-3.5">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            <span class="font-bold text-ink">You own your domain, code, content, and customer data.</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl border border-line bg-paper/75 px-4 py-3.5">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            <span class="font-bold text-ink">Built cleanly from scratch so your system scales without rebuilding.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Visual Section: Why Should I Trust You? -->
+  <section class="home-canvas mt-20 md:mt-28" aria-labelledby="trust-h">
+    <div class="max-w-2xl" data-reveal>
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true" />
+        <span>How Working With Me Feels</span>
+      </p>
+      <h2 id="trust-h" class="home-h2 mt-3 text-[2rem] sm:text-[2.75rem]">
+        One developer. Your project. No handoffs.
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        trustCards.map((card, i) => (
+          <article
+            class="flex flex-col overflow-hidden rounded-[1.85rem] border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/45 sm:p-7"
+            data-reveal
+            style={`--i:${i}`}
+          >
+            <div class="h-52 overflow-hidden rounded-2xl border border-line bg-paper">
+              {card.kind === 'chat' && (
+                <div class="flex h-full flex-col justify-center gap-3 p-5" aria-hidden="true">
+                  <div class="ml-auto max-w-[82%] rounded-2xl rounded-br-sm bg-brand px-4 py-2.5 text-xs font-semibold text-white shadow-xs">
+                    “Can we update festival pricing on our site by Friday?”
+                  </div>
+                  <div class="mr-auto max-w-[85%] rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-xs">
+                    <span class="block text-[0.65rem] font-extrabold text-brand">Chirag · Developer</span>
+                    “Done — pushed the live preview link. Check it on your phone!”
+                  </div>
+                </div>
+              )}
+
+              {card.kind === 'backup' && (
+                <div class="flex h-full flex-col justify-between p-5" aria-hidden="true">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-extrabold text-brand-deep">
+                      <span class="h-2 w-2 rounded-full bg-brand" />
+                      Your data is protected
+                    </span>
+                    <span class="font-mono text-[0.7rem] font-bold text-emerald-700">STATUS · HEALTHY</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div class="rounded-xl border border-line bg-surface p-3">
+                      <p class="text-[0.66rem] font-bold uppercase text-slate">Backups</p>
+                      <p class="mt-1 text-sm font-extrabold text-ink">Automated</p>
+                    </div>
+                    <div class="rounded-xl border border-line bg-surface p-3">
+                      <p class="text-[0.66rem] font-bold uppercase text-slate">Payments</p>
+                      <p class="mt-1 text-sm font-extrabold text-ink">Reconciled</p>
+                    </div>
+                    <div class="rounded-xl border border-line bg-surface p-3">
+                      <p class="text-[0.66rem] font-bold uppercase text-slate">Codebase</p>
+                      <p class="mt-1 text-sm font-extrabold text-ink">Clean Git</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {card.img && (
+                <img
+                  src={card.img}
+                  alt={card.alt}
+                  width="900"
+                  height="520"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              )}
+            </div>
+
+            <h3 class="home-h2 mt-5 text-[1.45rem]">{card.title}</h3>
+            <p class="mt-2 text-[0.97rem] leading-relaxed text-slate">{card.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 5. Light Geographic Visual: Local when you need us. Remote when you don't. -->
+  <section class="home-canvas mt-20 md:mt-28" aria-labelledby="loc-h" data-visit-card>
+    <div class="grid items-center gap-8 overflow-hidden rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+      <div data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="home-eyebrow">
+            <span class="home-eyebrow-dot" aria-hidden="true" />
+            <span>Service Coverage</span>
+          </p>
+
+          <div class="inline-flex rounded-full border border-line bg-paper p-1" role="group" aria-label="Working mode">
+            <button
+              type="button"
+              data-visit-btn="local"
+              aria-pressed="true"
+              class="min-h-9 cursor-pointer rounded-full bg-ink px-3.5 py-1 text-xs font-extrabold text-white transition-all"
+            >
+              Virar → Andheri
+            </button>
+            <button
+              type="button"
+              data-visit-btn="remote"
+              aria-pressed="false"
+              class="min-h-9 cursor-pointer rounded-full px-3.5 py-1 text-xs font-bold text-slate transition-all hover:text-ink"
+            >
+              Across India
+            </button>
+          </div>
+        </div>
+
+        <h2 id="loc-h" class="home-h2 mt-4 text-[2rem] sm:text-[2.7rem]">
+          Local when you need us. Remote when you don’t.
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-slate">
+          I live in <b class="font-semibold text-ink">Virar</b> and can visit businesses in person anywhere from{' '}
+          <b class="font-semibold text-ink">Virar to Andheri</b>. Outside that area, we collaborate smoothly over phone
+          calls and WhatsApp.
+        </p>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-paper/75 p-4" data-visit-panel="local">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-brand">In-person visits</p>
+            <p class="mt-1 text-base font-extrabold text-ink">Virar to Andheri</p>
+            <p class="mt-1 text-xs text-slate">Sit together at your shop or office to plan before building.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-paper/75 p-4" data-visit-panel="remote">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate">Remote across India</p>
+            <p class="mt-1 text-base font-extrabold text-ink">Calls &amp; WhatsApp</p>
+            <p class="mt-1 text-xs text-slate">Weekly preview links on your phone and replies within 1 working day.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abstract Light Vector Corridor Visual -->
+      <div
+        class="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-[#f2f7ff] via-[#f8fafd] to-[#eef4fc] p-6 sm:p-8"
+        data-reveal
+        style="--i:1"
+      >
+        <svg viewBox="0 0 540 320" class="h-auto w-full" role="img" aria-label="Abstract service corridor route from Virar to Andheri and remote connections across India">
+          <defs>
+            <pattern id="about-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#dbe5f4" stroke-width="1" />
+            </pattern>
+            <linearGradient id="route-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0060e6" />
+              <stop offset="100%" stop-color="#0891b2" />
+            </linearGradient>
+          </defs>
+
+          <rect width="540" height="320" rx="20" fill="url(#about-grid)" />
+
+          <!-- Subtle coastal curve silhouette -->
+          <path
+            d="M 88 20 C 82 95, 118 135, 148 195 C 168 236, 174 274, 185 310 L 0 310 L 0 20 Z"
+            fill="#e3eeff"
+            opacity="0.7"
+          />
+
+          <!-- Remote outreach dashed curves across India -->
+          <path
+            d="M 185 78 C 290 65, 355 95, 445 86"
+            fill="none"
+            stroke="#94a3b8"
+            stroke-width="2"
+            stroke-dasharray="6 6"
+          />
+          <path
+            d="M 235 210 C 330 220, 395 190, 465 195"
+            fill="none"
+            stroke="#94a3b8"
+            stroke-width="2"
+            stroke-dasharray="6 6"
+          />
+
+          <!-- Highlighted Virar -> Andheri Corridor Path -->
+          <path
+            d="M 162 66 C 175 118, 202 152, 224 226"
+            fill="none"
+            stroke="url(#route-grad)"
+            stroke-width="5.5"
+            stroke-linecap="round"
+          />
+
+          <!-- Mid corridor waypoint -->
+          <circle cx="192" cy="145" r="5" fill="#ffffff" stroke="#0060e6" stroke-width="3" />
+
+          <!-- Virar Home Pin -->
+          <circle cx="162" cy="66" r="18" fill="#0060e6" opacity="0.16" class="loc-pulse" />
+          <circle cx="162" cy="66" r="9" fill="#0060e6" stroke="#ffffff" stroke-width="3" />
+          <g transform="translate(182 48)">
+            <rect width="128" height="36" rx="10" fill="#ffffff" stroke="#d8dee9" />
+            <text x="12" y="16" font-family="sans-serif" font-size="11" font-weight="800" fill="#0f172a">Virar (Base)</text>
+            <text x="12" y="29" font-family="sans-serif" font-size="9" font-weight="600" fill="#0060e6">Studio home</text>
+          </g>
+
+          <!-- Andheri Pin -->
+          <circle cx="224" cy="226" r="9" fill="#0891b2" stroke="#ffffff" stroke-width="3" />
+          <g transform="translate(244 208)">
+            <rect width="152" height="36" rx="10" fill="#ffffff" stroke="#d8dee9" />
+            <text x="12" y="16" font-family="sans-serif" font-size="11" font-weight="800" fill="#0f172a">Andheri belt</text>
+            <text x="12" y="29" font-family="sans-serif" font-size="9" font-weight="600" fill="#3d485f">In-person visits</text>
+          </g>
+
+          <!-- Across India Remote Node -->
+          <circle cx="445" cy="86" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2.5" />
+          <g transform="translate(342 104)">
+            <rect width="166" height="36" rx="10" fill="#0f172a" />
+            <text x="14" y="16" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">Across India</text>
+            <text x="14" y="29" font-family="sans-serif" font-size="9" font-weight="600" fill="#cbd5e1">Calls &amp; WhatsApp remote</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Real Work & Product Screenshots -->
+  <section class="home-canvas mt-20 md:mt-28" aria-labelledby="built-h">
+    <div class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-5" data-reveal>
+      <div>
+        <p class="home-eyebrow">
+          <span class="home-eyebrow-dot" aria-hidden="true" />
+          <span>Selected Work</span>
+        </p>
+        <h2 id="built-h" class="home-h2 mt-2 text-[2rem] sm:text-[2.75rem]">What I have built</h2>
+      </div>
+      <a href="/demos" class="btn btn-quiet shrink-0">See all demos →</a>
+    </div>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        builtItems.map((item, i) => (
+          <article
+            class="group flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_22px_48px_-30px_rgba(15,23,42,0.18)]"
+            data-reveal
+            style={`--i:${i}`}
+          >
+            <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
+              <img
+                src={item.img}
+                alt={item.alt}
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+              <span
+                class:list={[
+                  'absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[0.68rem] font-extrabold shadow-xs',
+                  item.badgeTone === 'brand' && 'bg-brand text-white',
+                  item.badgeTone === 'ink' && 'bg-ink/90 text-white',
+                  item.badgeTone === 'slate' && 'bg-surface/95 text-ink border border-line',
+                ]}
+              >
+                {item.tag}
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="home-h2 text-xl group-hover:text-brand">{item.title}</h3>
+              <p class="mt-1 text-xs font-bold text-slate">{item.kind}</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate">{item.summary}</p>
+
+              <div class="mt-auto pt-4">
+                {item.external ? (
+                  <button
+                    type="button"
+                    data-about-external
+                    data-ext-title={item.title}
+                    data-ext-href={item.href}
+                    class="inline-flex cursor-pointer items-center gap-1 text-sm font-extrabold text-brand hover:underline"
+                  >
+                    {item.cta}
+                  </button>
+                ) : (
+                  <a href={item.href} class="inline-flex items-center gap-1 text-sm font-extrabold text-brand hover:underline">
+                    {item.cta}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- External Link Confirmation Dialog -->
+  <div
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="about-ext-heading"
+    data-about-ext-modal
+  >
+    <div class="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-2xl sm:p-7">
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true" />
+        <span>External Website</span>
+      </p>
+      <h3 id="about-ext-heading" class="home-h2 mt-2 text-2xl">Leaving SHL Solutions</h3>
+      <p class="mt-2.5 text-sm leading-relaxed text-slate">
+        You are about to open <b class="text-ink" data-about-ext-name>this project</b> (<span class="font-mono text-xs text-ink" data-about-ext-url></span>) in a new tab.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-end gap-2.5">
+        <button type="button" class="btn btn-quiet !min-h-10" data-about-ext-cancel>Stay here</button>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary !min-h-10"
+          data-about-ext-confirm
+        >
+          Continue to site ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <CallBand
+    wide
+    heading="Let’s talk about your project"
+    text="Start with a free 30-minute call — in person from Virar to Andheri, or over phone and WhatsApp anywhere in India."
+  />
 </Base>
+
+<style>
+  @keyframes about-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.18;
+    }
+    50% {
+      transform: scale(1.38);
+      opacity: 0.04;
+    }
+  }
+  .loc-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: about-pulse 2.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loc-pulse {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // 1. Working Together highlight switcher (Virar -> Andheri vs Across India)
+  const visitCard = document.querySelector<HTMLElement>('[data-visit-card]');
+  if (visitCard) {
+    const btns = visitCard.querySelectorAll<HTMLButtonElement>('[data-visit-btn]');
+    const localPanel = visitCard.querySelector<HTMLElement>('[data-visit-panel="local"]');
+    const remotePanel = visitCard.querySelector<HTMLElement>('[data-visit-panel="remote"]');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.visitBtn === 'remote' ? 'remote' : 'local';
+        btns.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          other.className = active
+            ? 'min-h-9 cursor-pointer rounded-full bg-ink px-3.5 py-1 text-xs font-extrabold text-white transition-all'
+            : 'min-h-9 cursor-pointer rounded-full px-3.5 py-1 text-xs font-bold text-slate transition-all hover:text-ink';
+        });
+        if (localPanel && remotePanel) {
+          localPanel.classList.toggle('border-brand', mode === 'local');
+          localPanel.classList.toggle('bg-brand-soft/40', mode === 'local');
+          remotePanel.classList.toggle('border-brand', mode === 'remote');
+          remotePanel.classList.toggle('bg-brand-soft/40', mode === 'remote');
+        }
+      });
+    });
+  }
+
+  // 2. External link notice modal
+  const extModal = document.querySelector<HTMLElement>('[data-about-ext-modal]');
+  if (extModal) {
+    const nameEl = extModal.querySelector<HTMLElement>('[data-about-ext-name]');
+    const urlEl = extModal.querySelector<HTMLElement>('[data-about-ext-url]');
+    const confirmEl = extModal.querySelector<HTMLAnchorElement>('[data-about-ext-confirm]');
+    const cancelBtn = extModal.querySelector<HTMLButtonElement>('[data-about-ext-cancel]');
+    let lastTrigger: HTMLElement | null = null;
+
+    const closeExt = () => {
+      extModal.classList.add('hidden');
+      extModal.classList.remove('flex');
+      lastTrigger?.focus();
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-about-external]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lastTrigger = btn;
+        const href = btn.dataset.extHref || '#';
+        const title = btn.dataset.extTitle || 'external site';
+        if (nameEl) nameEl.textContent = title;
+        if (urlEl) urlEl.textContent = href.replace(/^https?:\/\//, '');
+        if (confirmEl) confirmEl.href = href;
+        extModal.classList.remove('hidden');
+        extModal.classList.add('flex');
+        confirmEl?.focus();
+      });
+    });
+
+    cancelBtn?.addEventListener('click', closeExt);
+    confirmEl?.addEventListener('click', closeExt);
+    extModal.addEventListener('click', (e) => {
+      if (e.target === extModal) closeExt();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !extModal.classList.contains('hidden')) closeExt();
+    });
+  }
+</script>

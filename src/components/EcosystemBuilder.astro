@@ -1,0 +1,910 @@
+---
+// Interactive Laptop Ecosystem Mockup:
+// - Starts with a clean blank laptop display.
+// - On scroll entry, orbiting cards & spheres appear first, then the realistic laptop pops up (~0.85s beat).
+// - Spheres and orbiting cards gently float up and down independently.
+// - Clicking any card (or bottom pill) loads that service's UI inside the laptop screen.
+
+const servicesList = [
+  {
+    id: 'website',
+    title: 'Website Development',
+    short: 'Website',
+    sub: 'Build your presence',
+    posClass: 'pos-tl',
+    accent: '#0060e6',
+    tint: 'rgba(239, 246, 255, 0.92)',
+  },
+  {
+    id: 'whatsapp',
+    title: 'WhatsApp Automation',
+    short: 'WhatsApp',
+    sub: 'Turn chats into customers',
+    posClass: 'pos-tr',
+    accent: '#16a34a',
+    tint: 'rgba(236, 253, 245, 0.92)',
+  },
+  {
+    id: 'cms',
+    title: 'Content Management',
+    short: 'CMS',
+    sub: 'Update with ease',
+    posClass: 'pos-ml',
+    accent: '#ea580c',
+    tint: 'rgba(255, 247, 237, 0.92)',
+  },
+  {
+    id: 'marketing',
+    title: 'AI Marketing',
+    short: 'AI',
+    sub: 'Work smarter',
+    posClass: 'pos-mr',
+    accent: '#7c3aed',
+    tint: 'rgba(245, 243, 255, 0.92)',
+  },
+  {
+    id: 'books',
+    title: 'SHL Books',
+    short: 'SHL Books',
+    sub: 'Bill & manage',
+    posClass: 'pos-bl',
+    accent: '#0d9488',
+    tint: 'rgba(240, 253, 250, 0.92)',
+  },
+  {
+    id: 'software',
+    title: 'Business Software',
+    short: 'Software',
+    sub: 'Automate operations',
+    posClass: 'pos-br',
+    accent: '#4f46e5',
+    tint: 'rgba(238, 242, 255, 0.92)',
+  },
+];
+---
+
+<div class="eb-wrap" data-eco-builder>
+  <div class="eb-stage">
+    <svg class="eb-orbits" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <ellipse cx="450" cy="270" rx="345" ry="185" transform="rotate(-6 450 270)" />
+      <ellipse cx="450" cy="270" rx="245" ry="225" />
+    </svg>
+
+    <!-- Gentle up-and-down floating spheres (non-interactive) -->
+    <span class="eb-orb eb-orb-1" data-eb-bob="0" aria-hidden="true" />
+    <span class="eb-orb eb-orb-2" data-eb-bob="1" aria-hidden="true" />
+    <span class="eb-orb eb-orb-3" data-eb-bob="2" aria-hidden="true" />
+    <span class="eb-orb eb-orb-4" data-eb-bob="3" aria-hidden="true" />
+    <span class="eb-orb eb-orb-5" data-eb-bob="4" aria-hidden="true" />
+
+    <!-- Realistic angled MacBook-style Laptop (pops up ~0.85s after scroll reveal, initially blank) -->
+    <div class="eb-laptop-shell" data-eb-laptop>
+      <div class="eb-lid">
+        <span class="eb-cam" aria-hidden="true" />
+        <div class="eb-display">
+          <!-- Screen 0: Blank / Clean Idle State -->
+          <div class="eb-pane eb-blank" data-eb-pane="blank">
+            <div class="eb-blank-inner">
+              <img src="/logo.svg" width="88" height="24" alt="" class="opacity-30" />
+              <p class="mt-2.5 text-sm font-extrabold text-ink">Ready for your setup</p>
+              <p class="mt-1 max-w-[15rem] text-xs font-medium text-slate">
+                Click any service card around the laptop to load its UI here.
+              </p>
+            </div>
+          </div>
+
+          <!-- Screen 1: Website Development -->
+          <div class="eb-pane" data-eb-pane="website" hidden>
+            <div class="eb-win-bar">
+              <span class="eb-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span class="eb-url">smilecorner.in</span>
+              <span class="eb-tag-ok">Live Site</span>
+            </div>
+            <div class="p-3 sm:p-3.5">
+              <div class="flex items-center justify-between border-b border-line pb-1.5 text-[0.7rem]">
+                <strong class="text-ink">Smile Corner Dental</strong>
+                <span class="text-slate">Treatments · Timings · Contact</span>
+              </div>
+              <div class="mt-2.5 rounded-xl bg-blue-50/85 p-3">
+                <p class="text-[0.62rem] font-extrabold uppercase tracking-wider text-brand">Custom Business Website</p>
+                <p class="mt-0.5 text-sm font-extrabold text-ink">Gentle dental care in Virar West.</p>
+                <p class="mt-0.5 text-[0.72rem] text-slate">Clear fees, Saturday slots, and instant enquiry routing.</p>
+                <button type="button" class="mt-2 rounded-full bg-brand px-3 py-1 text-[0.68rem] font-bold text-white" data-eb-web-btn>
+                  Send Enquiry →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 2: WhatsApp Automation -->
+          <div class="eb-pane" data-eb-pane="whatsapp" hidden>
+            <div class="eb-win-bar is-wa">
+              <span class="font-extrabold text-white">WhatsApp Business</span>
+              <span class="rounded-full bg-white/20 px-2 py-0.5 text-[0.62rem] font-bold text-white">Auto-Reply Active</span>
+            </div>
+            <div class="grid gap-2 p-2.5 sm:grid-cols-[0.82fr_1.18fr] sm:p-3">
+              <div class="space-y-1.5 border-b border-line pb-2 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-2">
+                <div class="rounded-lg bg-emerald-50 p-1.5 text-[0.68rem]">
+                  <p class="font-extrabold text-ink">Priya Shah</p>
+                  <p class="truncate text-slate">Sat 12:00 PM booked ✓</p>
+                </div>
+                <div class="rounded-lg bg-paper p-1.5 text-[0.68rem]">
+                  <p class="font-extrabold text-ink">Rahul K.</p>
+                  <p class="truncate text-slate">Auto-replied in 1s</p>
+                </div>
+              </div>
+              <div class="space-y-1.5 rounded-xl bg-[#efeae2] p-2 text-[0.68rem]">
+                <p class="w-fit rounded-lg bg-white px-2 py-1 font-semibold text-ink">Hi! Are Saturday slots open?</p>
+                <p class="ml-auto w-fit rounded-lg bg-[#d9fdd3] px-2 py-1 font-semibold text-ink">Yes! Pick 10:30, 12:00, or 4:00.</p>
+                <p class="w-fit rounded-lg bg-white px-2 py-1 font-extrabold text-emerald-700">Confirmed: Sat 12:00 PM ✓</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 3: Content Management -->
+          <div class="eb-pane" data-eb-pane="cms" hidden>
+            <div class="eb-win-bar">
+              <span class="eb-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span class="eb-url">shl-cms / editor</span>
+              <span class="rounded-full bg-orange-100 px-2 py-0.5 text-[0.62rem] font-extrabold text-orange-800">Published ✓</span>
+            </div>
+            <div class="grid gap-2 p-3 sm:grid-cols-[0.75fr_1.25fr]">
+              <ul class="space-y-1 text-[0.68rem] font-bold">
+                <li class="rounded-lg bg-orange-50 px-2 py-1 text-orange-900">Festive Rate Card</li>
+                <li class="rounded-lg bg-paper px-2 py-1 text-slate">Store Timings</li>
+                <li class="rounded-lg bg-paper px-2 py-1 text-slate">Hero Banner</li>
+              </ul>
+              <div class="rounded-xl border border-line bg-paper p-2.5 text-[0.7rem]">
+                <p class="font-extrabold text-slate">Live Page Preview</p>
+                <p class="mt-0.5 text-sm font-extrabold text-ink">Festive Mithai Box</p>
+                <p class="font-extrabold text-orange-600">₹420 / 500g</p>
+                <p class="mt-0.5 text-slate">Updated from your phone with zero developer wait.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 4: SHL Books -->
+          <div class="eb-pane" data-eb-pane="books" hidden>
+            <div class="eb-win-bar">
+              <span class="font-extrabold text-ink">SHL Books</span>
+              <span class="eb-url">Bill Book &amp; Invoices</span>
+              <span class="eb-tag-ok">In testing</span>
+            </div>
+            <div class="p-3">
+              <div class="flex items-center justify-between rounded-xl border border-line bg-paper px-3 py-2 text-xs">
+                <div>
+                  <p class="text-[0.64rem] font-bold text-slate">INV #1052 · Sharma Sweets</p>
+                  <p class="font-extrabold text-ink">Festive Box (2 × ₹420) + Laddu</p>
+                </div>
+                <strong class="text-sm font-extrabold text-brand">₹1,450</strong>
+              </div>
+              <div class="mt-2 grid grid-cols-2 gap-2 text-[0.68rem]">
+                <div class="rounded-xl border border-line bg-white p-2">
+                  <span class="block text-slate">Payment Status</span>
+                  <strong class="text-emerald-700">Paid via UPI ✓</strong>
+                </div>
+                <div class="rounded-xl border border-line bg-white p-2">
+                  <span class="block text-slate">Receipt</span>
+                  <strong class="text-ink">Shared on WhatsApp</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 5: Business Software -->
+          <div class="eb-pane" data-eb-pane="software" hidden>
+            <div class="eb-win-bar">
+              <span class="font-extrabold text-ink">Operations Portal</span>
+              <span class="eb-tag-ok">Custom App</span>
+            </div>
+            <div class="space-y-1.5 p-3 text-[0.72rem]">
+              <div class="flex items-center justify-between rounded-xl border border-line bg-paper px-3 py-1.5">
+                <span class="font-bold text-ink">Saturday Bookings Queue</span>
+                <span class="font-extrabold text-brand">4 slots open</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-line bg-paper px-3 py-1.5">
+                <span class="font-bold text-ink">Customer &amp; Staff Logins</span>
+                <span class="font-extrabold text-emerald-700">Role-guarded</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-line bg-paper px-3 py-1.5">
+                <span class="font-bold text-ink">Razorpay &amp; Order Sync</span>
+                <span class="font-extrabold text-ink">Automated</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 6: AI Marketing -->
+          <div class="eb-pane" data-eb-pane="marketing" hidden>
+            <div class="eb-win-bar">
+              <span class="font-extrabold text-ink">AI Marketing</span>
+              <span class="rounded-full bg-violet-100 px-2 py-0.5 text-[0.62rem] font-extrabold text-violet-800">Coming soon</span>
+            </div>
+            <div class="p-3">
+              <div class="rounded-xl border border-violet-200 bg-violet-50/70 p-2.5 text-xs">
+                <p class="text-[0.64rem] font-extrabold uppercase tracking-wider text-violet-700">Campaign Draft</p>
+                <p class="mt-1 font-semibold text-ink">
+                  "Diwali gift hampers are open for pre-order. Reply 1 for the rate card."
+                </p>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[0.68rem] font-bold text-slate">
+                <span>Channels: WhatsApp + Social</span>
+                <span class="text-violet-700">Early list open</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Realistic angled aluminum keyboard & trackpad base -->
+      <div class="eb-chassis" aria-hidden="true">
+        <div class="eb-hinge" />
+        <div class="eb-deck-3d">
+          <div class="eb-kb">
+            <span /><span /><span /><span /><span /><span /><span /><span /><span /><span />
+            <span /><span /><span /><span /><span /><span /><span /><span /><span /><span />
+          </div>
+          <div class="eb-trackpad" />
+        </div>
+        <div class="eb-front-lip">
+          <span class="eb-notch" />
+        </div>
+      </div>
+      <div class="eb-floor-shadow" aria-hidden="true" />
+    </div>
+
+    <!-- 6 Orbiting Service Cards around the Laptop (bob gently up and down) -->
+    {
+      servicesList.map((s, idx) => (
+        <div class:list={['eb-card-anchor', s.posClass]} data-eb-bob-card={idx}>
+          <button
+            type="button"
+            class="eb-float-card"
+            data-eb-card={s.id}
+            aria-pressed="false"
+            style={`--fc-accent:${s.accent};--fc-tint:${s.tint}`}
+          >
+            <span class="eb-fc-dot" aria-hidden="true" />
+            <span class="min-w-0">
+              <strong class="block truncate text-[0.78rem] font-extrabold text-ink">{s.title}</strong>
+              <small class="block truncate text-[0.66rem] font-semibold text-slate">{s.sub}</small>
+            </span>
+            <span class="eb-fc-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Bottom Selector Strip -->
+  <div class="eb-dock">
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <p class="text-xs font-bold text-slate" data-eb-caption>
+        Select a service to preview inside the laptop
+      </p>
+      <button type="button" class="text-xs font-extrabold text-brand hover:underline" data-eb-clear hidden>
+        Clear screen
+      </button>
+    </div>
+
+    <div class="mt-2 flex flex-wrap justify-center gap-2" role="group" aria-label="Select service preview">
+      {
+        servicesList.map((s) => (
+          <button
+            type="button"
+            class="eb-pill-btn"
+            data-eb-pill={s.id}
+            aria-pressed="false"
+            style={`--fc-accent:${s.accent}`}
+          >
+            <span class="eb-pill-dot" aria-hidden="true" />
+            <span>{s.short}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .eb-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .eb-stage {
+    position: relative;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  @media (min-width: 768px) {
+    .eb-stage {
+      min-height: 31rem;
+      display: grid;
+      place-items: center;
+      padding: 3.5rem 1.25rem 2.5rem;
+    }
+  }
+
+  .eb-orbits {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .eb-orbits {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .eb-orbits ellipse {
+      fill: none;
+      stroke: rgba(15, 23, 42, 0.06);
+      stroke-width: 1.2;
+    }
+  }
+
+  /* Glossy mini spheres (purely ambient, up-and-down motion) */
+  .eb-orb {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .eb-orb {
+      display: block;
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+      box-shadow: inset -3px -4px 8px rgba(15, 23, 42, 0.16), inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+    }
+    .eb-orb-1 {
+      width: 20px;
+      height: 20px;
+      left: 20%;
+      top: 22%;
+      background: radial-gradient(circle at 30% 30%, #fef3c7, #f59e0b);
+    }
+    .eb-orb-2 {
+      width: 30px;
+      height: 30px;
+      right: 26%;
+      top: 8%;
+      background: radial-gradient(circle at 30% 30%, #dbeafe, #2563eb);
+    }
+    .eb-orb-3 {
+      width: 16px;
+      height: 16px;
+      left: 25%;
+      top: 52%;
+      background: radial-gradient(circle at 30% 30%, #ede9fe, #7c3aed);
+    }
+    .eb-orb-4 {
+      width: 22px;
+      height: 22px;
+      left: 22%;
+      bottom: 16%;
+      background: radial-gradient(circle at 30% 30%, #d1fae5, #10b981);
+    }
+    .eb-orb-5 {
+      width: 24px;
+      height: 24px;
+      right: 19%;
+      bottom: 20%;
+      background: radial-gradient(circle at 30% 30%, #fed7aa, #ea580c);
+    }
+  }
+
+  /* Realistic MacBook hardware framing */
+  .eb-laptop-shell {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 26.5rem;
+    margin-inline: auto;
+    will-change: transform, opacity;
+  }
+
+  .eb-lid {
+    border-radius: 0.95rem 0.95rem 0.25rem 0.25rem;
+    border: 1.5px solid #cbd5e1;
+    border-bottom: 0;
+    background: linear-gradient(165deg, #1e293b 0%, #0b1120 100%);
+    padding: 0.55rem 0.55rem 0.5rem;
+    box-shadow:
+      0 22px 42px -24px rgba(15, 23, 42, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .eb-cam {
+    display: block;
+    width: 0.34rem;
+    height: 0.34rem;
+    margin: 0 auto 0.35rem;
+    border-radius: 999px;
+    background: #334155;
+  }
+
+  .eb-display {
+    position: relative;
+    overflow: hidden;
+    height: 13.6rem;
+    border-radius: 0.55rem;
+    border: 1px solid #334155;
+    background: #ffffff;
+  }
+
+  .eb-pane {
+    height: 100%;
+    overflow-y: auto;
+  }
+  .eb-pane[hidden] {
+    display: none;
+  }
+
+  .eb-blank {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(65% 65% at 50% 45%, rgba(219, 234, 254, 0.3), rgba(255, 255, 255, 0) 75%),
+      #f8fafc;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .eb-blank-inner {
+    display: grid;
+    justify-items: center;
+  }
+
+  .eb-win-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.38rem 0.68rem;
+    font-size: 0.7rem;
+  }
+
+  .eb-win-bar.is-wa {
+    border-bottom-color: transparent;
+    background: #075e54;
+  }
+
+  .eb-dots {
+    display: flex;
+    gap: 0.22rem;
+  }
+  .eb-dots i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: #cbd5e1;
+  }
+
+  .eb-url {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.08rem 0.55rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  .eb-tag-ok {
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.1rem 0.48rem;
+    font-size: 0.62rem;
+    font-weight: 800;
+  }
+
+  /* 3D metallic deck + keyboard + trackpad */
+  .eb-chassis {
+    position: relative;
+    perspective: 640px;
+    margin-top: -1px;
+  }
+
+  .eb-hinge {
+    height: 4px;
+    margin-inline: 2%;
+    background: linear-gradient(180deg, #0f172a 0%, #334155 100%);
+    border-radius: 2px;
+  }
+
+  .eb-deck-3d {
+    margin-inline: -3.5%;
+    padding: 0.48rem 11% 0.42rem;
+    background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 55%, #cbd5e1 100%);
+    border: 1px solid #cbd5e1;
+    border-top: 0;
+    border-radius: 0.15rem 0.15rem 0.45rem 0.45rem;
+    transform: rotateX(48deg);
+    transform-origin: top center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .eb-kb {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .eb-kb span {
+    height: 6px;
+    border-radius: 1.5px;
+    background: #334155;
+    opacity: 0.82;
+  }
+
+  .eb-trackpad {
+    width: 34%;
+    height: 15px;
+    margin: 5px auto 0;
+    border-radius: 3px;
+    border: 1px solid #94a3b8;
+    background: rgba(241, 245, 249, 0.7);
+  }
+
+  .eb-front-lip {
+    position: relative;
+    margin-top: -16px;
+    margin-inline: -7.5%;
+    height: 8px;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  }
+
+  .eb-notch {
+    width: 3.4rem;
+    height: 0.22rem;
+    border-radius: 0 0 999px 999px;
+    background: #64748b;
+  }
+
+  .eb-floor-shadow {
+    height: 14px;
+    width: 94%;
+    margin: 4px auto 0;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 72%);
+  }
+
+  /* Orbiting service cards */
+  .eb-card-anchor {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .eb-card-anchor {
+      display: block;
+      position: absolute;
+      z-index: 4;
+      will-change: transform;
+    }
+
+    .eb-float-card {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 11.2rem;
+      max-width: 13rem;
+      border-radius: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: var(--fc-tint);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.52rem 0.68rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow:
+        0 18px 34px -18px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 200ms ease, border-color 180ms ease, box-shadow 200ms ease;
+    }
+
+    .eb-float-card:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: var(--fc-accent);
+      box-shadow: 0 22px 42px -18px color-mix(in srgb, var(--fc-accent) 42%, transparent);
+    }
+
+    .eb-float-card.is-active {
+      border-color: var(--fc-accent);
+      box-shadow:
+        0 20px 44px -16px color-mix(in srgb, var(--fc-accent) 45%, transparent),
+        0 0 0 2px color-mix(in srgb, var(--fc-accent) 32%, transparent);
+      transform: scale(1.04);
+    }
+
+    .pos-tl {
+      left: 2%;
+      top: 1%;
+    }
+    .pos-tr {
+      right: 1%;
+      top: 2%;
+    }
+    .pos-ml {
+      left: 0%;
+      top: 40%;
+    }
+    .pos-mr {
+      right: 0%;
+      top: 39%;
+    }
+    .pos-bl {
+      left: 3%;
+      bottom: 2%;
+    }
+    .pos-br {
+      right: 2%;
+      bottom: 2%;
+    }
+  }
+
+  .eb-fc-dot {
+    width: 0.62rem;
+    height: 0.62rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--fc-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--fc-accent) 18%, transparent);
+  }
+
+  .eb-fc-arrow {
+    margin-left: auto;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--color-slate);
+  }
+
+  .eb-float-card.is-active .eb-fc-arrow,
+  .eb-float-card:hover .eb-fc-arrow {
+    color: var(--fc-accent);
+  }
+
+  .eb-dock {
+    margin-top: 0.85rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .eb-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 2.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.32rem 0.82rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .eb-pill-btn:hover {
+    border-color: var(--fc-accent);
+  }
+
+  .eb-pill-btn.is-active {
+    border-color: var(--fc-accent);
+    background: color-mix(in srgb, var(--fc-accent) 12%, white);
+    color: var(--color-ink);
+  }
+
+  .eb-pill-dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 999px;
+    background: var(--fc-accent);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const builder = document.querySelector<HTMLElement>('[data-eco-builder]');
+  if (builder) {
+    const laptop = builder.querySelector<HTMLElement>('[data-eb-laptop]');
+    const orbs = [...builder.querySelectorAll<HTMLElement>('[data-eb-bob]')];
+    const cardAnchors = [...builder.querySelectorAll<HTMLElement>('[data-eb-bob-card]')];
+    const floatCards = [...builder.querySelectorAll<HTMLButtonElement>('[data-eb-card]')];
+    const pillBtns = [...builder.querySelectorAll<HTMLButtonElement>('[data-eb-pill]')];
+    const panes = [...builder.querySelectorAll<HTMLElement>('[data-eb-pane]')];
+    const captionEl = builder.querySelector<HTMLElement>('[data-eb-caption]');
+    const clearBtn = builder.querySelector<HTMLButtonElement>('[data-eb-clear]');
+    const webBtn = builder.querySelector<HTMLButtonElement>('[data-eb-web-btn]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current: string = 'blank';
+
+    const CAPTIONS: Record<string, string> = {
+      blank: 'Select a service to preview inside the laptop',
+      website: 'Showing Website Development inside the laptop',
+      whatsapp: 'Showing WhatsApp Automation inside the laptop',
+      cms: 'Showing Content Management inside the laptop',
+      books: 'Showing SHL Books billing inside the laptop',
+      software: 'Showing Business Software dashboard inside the laptop',
+      marketing: 'Showing AI Marketing studio inside the laptop',
+    };
+
+    function showScreen(id: string) {
+      current = current === id ? 'blank' : id;
+
+      floatCards.forEach((c) => {
+        const on = c.dataset.ebCard === current;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+
+      pillBtns.forEach((p) => {
+        const on = p.dataset.ebPill === current;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-pressed', String(on));
+      });
+
+      if (captionEl) captionEl.textContent = CAPTIONS[current] ?? CAPTIONS.blank;
+      if (clearBtn) clearBtn.hidden = current === 'blank';
+
+      panes.forEach((pane) => {
+        const isTarget = pane.dataset.ebPane === current;
+        pane.hidden = !isTarget;
+        if (isTarget && !reducedMotion) {
+          gsap.fromTo(
+            pane,
+            { opacity: 0, y: 8, scale: 0.98 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'power3.out', clearProps: 'transform,opacity' }
+          );
+        }
+      });
+    }
+
+    floatCards.forEach((c) => {
+      c.addEventListener('click', () => showScreen(c.dataset.ebCard || 'blank'));
+    });
+
+    pillBtns.forEach((p) => {
+      p.addEventListener('click', () => showScreen(p.dataset.ebPill || 'blank'));
+    });
+
+    clearBtn?.addEventListener('click', () => showScreen('blank'));
+
+    webBtn?.addEventListener('click', () => {
+      webBtn.textContent = 'Enquiry routed to WhatsApp ✓';
+    });
+
+    // Directional scroll choreography for the laptop + continuous gentle bobbing for balls & cards
+    if (!reducedMotion) {
+      if (laptop) {
+        gsap.set(laptop, { scale: 0.78, y: 110, opacity: 0 });
+      }
+      gsap.set([...orbs, ...cardAnchors], { opacity: 0, y: 18 });
+
+      const bobTweens: gsap.core.Tween[] = [];
+      let bobStarted = false;
+
+      function startBobbing() {
+        if (bobStarted) {
+          bobTweens.forEach((t) => t.resume());
+          return;
+        }
+        bobStarted = true;
+        orbs.forEach((orb, i) => {
+          bobTweens.push(
+            gsap.to(orb, {
+              y: i % 2 === 0 ? -22 : 22,
+              x: i % 3 === 0 ? 10 : -10,
+              duration: 2.0 + (i % 3) * 0.4,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+              delay: i * 0.16,
+            })
+          );
+        });
+        cardAnchors.forEach((anchor, i) => {
+          bobTweens.push(
+            gsap.to(anchor, {
+              y: i % 2 === 0 ? -16 : 16,
+              x: i % 3 === 0 ? 7 : -7,
+              rotation: i % 2 === 0 ? 1.5 : -1.5,
+              duration: 2.3 + (i % 4) * 0.32,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+              delay: i * 0.2,
+            })
+          );
+        });
+      }
+
+      // Orbiting cards & spheres reveal once and start floating generously
+      gsap.to([...orbs, ...cardAnchors], {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.05,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: builder,
+          start: 'top 84%',
+          once: true,
+        },
+        onComplete: startBobbing,
+      });
+
+      // Laptop directional scroll choreography:
+      // - Scroll down in: jumps up from below
+      // - Scroll down past navbar line (top 6%): flies up & disappears BEFORE clipping
+      // - Scroll back up below navbar: drops down from above
+      // - Scroll back up toward hero: drops down & disappears
+      if (laptop) {
+        let firstArrival = true;
+
+        ScrollTrigger.create({
+          trigger: builder,
+          start: 'top 78%',
+          end: 'top 6%',
+          onEnter: () => {
+            const delay = firstArrival ? 0.5 : 0;
+            firstArrival = false;
+            gsap.killTweensOf(laptop);
+            gsap.fromTo(
+              laptop,
+              { y: 120, scale: 0.78, opacity: 0 },
+              { y: 0, scale: 1, opacity: 1, duration: 0.62, delay, ease: 'back.out(1.45)' }
+            );
+          },
+          onLeave: () => {
+            gsap.killTweensOf(laptop);
+            gsap.to(laptop, { y: -120, scale: 0.84, opacity: 0, duration: 0.34, ease: 'power2.in' });
+          },
+          onEnterBack: () => {
+            gsap.killTweensOf(laptop);
+            gsap.fromTo(
+              laptop,
+              { y: -120, scale: 0.84, opacity: 0 },
+              { y: 0, scale: 1, opacity: 1, duration: 0.58, ease: 'back.out(1.4)' }
+            );
+          },
+          onLeaveBack: () => {
+            gsap.killTweensOf(laptop);
+            gsap.to(laptop, { y: 120, scale: 0.78, opacity: 0, duration: 0.32, ease: 'power2.in' });
+          },
+        });
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries[0]?.isIntersecting ?? true;
+          if (bobStarted) {
+            bobTweens.forEach((t) => (visible ? t.resume() : t.pause()));
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(builder);
+    }
+  }
+</script>

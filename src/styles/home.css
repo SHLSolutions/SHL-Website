@@ -1,0 +1,48 @@
+/* Scoped homepage layout utilities (Sections 2–6 only).
+   Does not alter global.css .wrap or any locked HeroStage styles. */
+
+body:has(.hero-stage) {
+  background: #ffffff;
+}
+
+.home-canvas {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .home-canvas {
+    width: min(92vw, 96rem);
+    padding-inline: 0;
+  }
+}
+
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Plus Jakarta Sans Variable", var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+
+.home-eyebrow-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.home-h2 {
+  font-family: "Bricolage Grotesque Variable", var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.04;
+  color: var(--color-ink);
+}

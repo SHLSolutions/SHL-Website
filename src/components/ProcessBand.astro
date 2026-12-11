@@ -1,0 +1,659 @@
+---
+import { steps, site } from '../data/site';
+
+const trustBadges = [
+  `Based in ${site.city}`,
+  'Direct with the developer',
+  '100% domain & code ownership',
+  'Fixed written quote first',
+];
+---
+
+<section class="mt-20 bg-surface py-16 md:mt-28 md:py-24" data-process-band aria-labelledby="process-h">
+  <div class="home-canvas">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
+      <!-- Left: Heading + 5 interactive steps + trust strip -->
+      <div>
+        <div data-reveal>
+          <p class="home-eyebrow">
+            <span class="home-eyebrow-dot" aria-hidden="true"></span>
+            <span>How a project runs</span>
+          </p>
+          <h2 id="process-h" class="home-h2 mt-3 text-[2.1rem] sm:text-[2.9rem]">
+            Watch a shop website go from call to live.
+          </h2>
+          <p class="mt-3 max-w-xl text-lg text-slate">
+            Tap any step to watch how a Virar sweet shop's site is planned, designed, launched, and kept fresh.
+          </p>
+        </div>
+
+        <ol class="mt-8 space-y-2.5" role="tablist" aria-label="Five project steps" data-reveal style="--i:1">
+          {
+            steps.map((step, i) => (
+              <li>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  class:list={['proc-step-btn', i === 0 && 'is-active']}
+                  data-proc-step={i}
+                >
+                  <span class="proc-num">0{i + 1}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-base font-extrabold text-ink sm:text-lg">{step.title}</span>
+                    <span class="proc-desc">{step.text}</span>
+                  </span>
+                  <span class="proc-arrow" aria-hidden="true">→</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+
+        <ul class="mt-7 grid gap-2.5 sm:grid-cols-2" data-reveal style="--i:2">
+          {
+            trustBadges.map((badge) => (
+              <li class="flex items-center gap-2 rounded-2xl border border-line bg-paper px-3.5 py-2.5 text-xs font-bold text-ink sm:text-sm">
+                <svg class="shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                <span>{badge}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Right: Big interactive phone changing with each step -->
+      <div class="proc-phone-stage" data-reveal style="--i:1">
+        <div class="proc-phone">
+          <div class="proc-notch-row" aria-hidden="true">
+            <span class="proc-time">9:41</span>
+            <span class="proc-island" />
+            <span class="proc-sig">5G</span>
+          </div>
+
+          <div class="proc-screen">
+            <!-- Step 1: Call (WhatsApp chat) -->
+            <div class="proc-pane proc-wa" data-proc-pane="0">
+              <div class="pwa-head">
+                <span class="pwa-ava" aria-hidden="true">SS</span>
+                <div>
+                  <p class="text-xs font-extrabold text-white">SHL Solutions</p>
+                  <p class="text-[0.65rem] text-emerald-100">WhatsApp · Step 1</p>
+                </div>
+              </div>
+              <div class="pwa-chat">
+                <p class="pwa-msg out" data-anim-item>
+                  Hi! I have a sweet shop in Virar. Looking for a website with our daily menu.
+                </p>
+                <p class="pwa-msg in" data-anim-item>
+                  Sure! Let's do a quick 30-min call today at 5 pm — I'll listen first and tell you honestly what fits.
+                </p>
+                <p class="pwa-msg out" data-anim-item>
+                  5 pm works 👍
+                </p>
+                <div class="pwa-pill" data-anim-item>
+                  Free 30-min call booked ✓
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Quote (One-page written quote slides in) -->
+            <div class="proc-pane proc-quote" data-proc-pane="1" hidden>
+              <div class="pq-sheet" data-anim-item>
+                <div class="flex items-start justify-between gap-2 border-b border-line pb-3">
+                  <div>
+                    <p class="text-[0.65rem] font-extrabold uppercase tracking-wider text-brand">Written Quote</p>
+                    <h3 class="text-base font-extrabold text-ink">Sharma Sweets, Virar</h3>
+                  </div>
+                  <span class="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-extrabold text-brand-deep">
+                    Fixed
+                  </span>
+                </div>
+
+                <div class="mt-3 flex items-baseline justify-between rounded-xl bg-paper px-3.5 py-2.5">
+                  <span class="text-xs font-bold text-slate">Total project price</span>
+                  <strong class="text-2xl font-extrabold text-ink">₹15,000</strong>
+                </div>
+
+                <p class="mt-3 text-[0.7rem] font-extrabold uppercase tracking-wider text-slate">What is included</p>
+                <ul class="mt-1.5 space-y-1.5 text-xs font-bold text-ink">
+                  <li class="flex items-center gap-2" data-anim-item>
+                    <span class="text-brand">✓</span> Menu site, photos &amp; rate card
+                  </li>
+                  <li class="flex items-center gap-2" data-anim-item>
+                    <span class="text-brand">✓</span> WhatsApp order button &amp; form
+                  </li>
+                  <li class="flex items-center gap-2" data-anim-item>
+                    <span class="text-brand">✓</span> Domain + free hosting + Google setup
+                  </li>
+                </ul>
+
+                <div class="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs">
+                  <span class="font-semibold text-slate">Target launch: <strong>18 Dec</strong></span>
+                  <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-extrabold text-emerald-800" data-anim-item>
+                    Agreed ✓
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Design and build (Rough wireframe fills with colour, photo & prices) -->
+            <div class="proc-pane proc-build" data-proc-pane="2" hidden>
+              <div class="pb-top">
+                <span class="text-[0.68rem] font-extrabold text-slate">Private preview link</span>
+                <span class="rounded-full bg-brand-soft px-2 py-0.5 text-[0.65rem] font-extrabold text-brand-deep" data-anim-item>
+                  Colours &amp; photos loaded
+                </span>
+              </div>
+
+              <div class="pb-hero" data-anim-item>
+                <img
+                  src="/images/home/work-sweets.jpg"
+                  alt="Sharma Sweets preview photo"
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                  class="pb-photo"
+                />
+                <div class="pb-hero-overlay">
+                  <p class="text-[0.65rem] font-extrabold uppercase tracking-wider text-amber-200">Virar West</p>
+                  <p class="text-base font-extrabold text-white">Sharma Sweets</p>
+                </div>
+              </div>
+
+              <div class="mt-3 space-y-2">
+                <div class="pb-row" data-anim-item>
+                  <span>Kaju Katli</span>
+                  <strong>₹900/kg</strong>
+                </div>
+                <div class="pb-row" data-anim-item>
+                  <span>Motichoor Laddu</span>
+                  <strong>₹480/kg</strong>
+                </div>
+                <div class="pb-row" data-anim-item>
+                  <span>Soan Papdi</span>
+                  <strong>₹360/kg</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Launch (Domain + Live tick + Google listing preview) -->
+            <div class="proc-pane proc-launch" data-proc-pane="3" hidden>
+              <div class="pl-urlbar" data-anim-item>
+                <span class="pl-lock" aria-hidden="true">🔒</span>
+                <span class="truncate text-xs font-extrabold text-ink">sharmasweets.in</span>
+                <span class="pl-live" data-anim-item>Live ✓</span>
+              </div>
+
+              <div class="pl-site-mini mt-2.5" data-anim-item>
+                <p class="text-xs font-extrabold text-ink">Sharma Sweets</p>
+                <p class="text-[0.7rem] text-slate">Fresh mithai &amp; festival boxes in Virar.</p>
+              </div>
+
+              <div class="pl-google mt-3" data-anim-item>
+                <div class="flex items-center justify-between">
+                  <p class="text-[0.65rem] font-extrabold uppercase tracking-wider text-slate">Google Listing Preview</p>
+                  <span class="text-[0.68rem] font-extrabold text-emerald-700">Verified</span>
+                </div>
+                <p class="mt-1.5 text-sm font-extrabold text-ink">Sharma Sweets · Virar West</p>
+                <p class="text-[0.72rem] font-semibold text-emerald-700">Open · Closes 9:00 pm</p>
+                <div class="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[0.68rem] font-bold text-brand">
+                  <span class="rounded-lg bg-brand-soft py-1.5">Website</span>
+                  <span class="rounded-lg bg-brand-soft py-1.5">Directions</span>
+                  <span class="rounded-lg bg-brand-soft py-1.5">Call</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5: Care (Price updates ₹360 -> ₹320 + Updated badge) -->
+            <div class="proc-pane proc-care" data-proc-pane="4" hidden>
+              <div class="flex items-center justify-between border-b border-line pb-2.5">
+                <div>
+                  <p class="text-[0.65rem] font-extrabold uppercase tracking-wider text-slate">sharmasweets.in</p>
+                  <p class="text-sm font-extrabold text-ink">Festival Rate Card</p>
+                </div>
+                <span class="pc-updated" data-anim-item>Updated ✓</span>
+              </div>
+
+              <div class="mt-3 space-y-2.5">
+                <div class="pb-row">
+                  <span>Kaju Katli</span>
+                  <strong>₹900/kg</strong>
+                </div>
+                <div class="pb-row">
+                  <span>Motichoor Laddu</span>
+                  <strong>₹480/kg</strong>
+                </div>
+                <div class="pc-edited-row" data-anim-item>
+                  <div>
+                    <span class="block text-xs font-extrabold text-ink">Soan Papdi</span>
+                    <small class="text-[0.66rem] font-bold text-brand-deep">Festive price edit</small>
+                  </div>
+                  <div class="text-right">
+                    <s class="text-xs font-bold text-slate">₹360</s>
+                    <strong class="ml-1.5 text-base font-extrabold text-emerald-700" data-anim-item>₹320/kg</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-xl border border-line bg-paper p-3 text-xs" data-anim-item>
+                <p class="font-extrabold text-ink">Monthly care plan active</p>
+                <p class="mt-0.5 text-slate">Uptime checks, backups &amp; small edits handled for you.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="proc-phone-foot">
+            <span class="text-[0.72rem] font-bold text-slate" data-proc-phone-label>Step 01 of 05 · Call</span>
+            <button type="button" class="proc-next-btn" data-proc-next>Next step →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc-step-btn {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: 0.9rem;
+    border-radius: 1.15rem;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.9rem 1.05rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .proc-step-btn:hover {
+    border-color: var(--color-brand);
+    transform: translateX(3px);
+  }
+
+  .proc-step-btn.is-active {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    box-shadow: 0 14px 30px -22px rgba(0, 96, 230, 0.45);
+  }
+
+  .proc-num {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .proc-step-btn.is-active .proc-num {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  .proc-desc {
+    display: none;
+    margin-top: 0.28rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--color-slate);
+  }
+
+  .proc-step-btn.is-active .proc-desc {
+    display: block;
+  }
+
+  .proc-arrow {
+    margin-top: 0.25rem;
+    font-weight: 800;
+    color: var(--color-slate);
+    transition: transform 160ms ease, color 160ms ease;
+  }
+
+  .proc-step-btn.is-active .proc-arrow {
+    color: var(--color-brand);
+    transform: translateX(3px);
+  }
+
+  /* Big Interactive Phone */
+  .proc-phone-stage {
+    display: flex;
+    justify-content: center;
+  }
+
+  .proc-phone {
+    width: 100%;
+    max-width: 23rem;
+    border-radius: 3rem;
+    border: 10px solid #0f172a;
+    background: #ffffff;
+    box-shadow:
+      0 40px 80px -28px rgba(15, 23, 42, 0.44),
+      0 0 0 1px rgba(148, 163, 184, 0.35);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .proc-phone {
+      max-width: 25.5rem;
+    }
+  }
+
+  .proc-notch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.5rem 0.55rem;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .proc-island {
+    width: 5.5rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: #0f172a;
+  }
+
+  .proc-screen {
+    height: 29rem;
+    overflow-y: auto;
+    background: #ffffff;
+  }
+
+  @media (min-width: 1024px) {
+    .proc-screen {
+      height: 36.5rem;
+    }
+  }
+
+  .proc-pane {
+    height: 100%;
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .proc-pane[hidden] {
+    display: none;
+  }
+
+  /* 1. WhatsApp Chat */
+  .proc-wa {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: #efeae2;
+  }
+
+  .pwa-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #075e54;
+    padding: 0.9rem 1.1rem;
+  }
+
+  .pwa-ava {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .pwa-chat {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.25rem 1.05rem;
+  }
+
+  .pwa-msg {
+    max-width: 86%;
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--color-ink);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+
+  .pwa-msg.out {
+    justify-self: end;
+    background: #d9fdd3;
+  }
+
+  .pwa-msg.in {
+    justify-self: start;
+    background: #ffffff;
+  }
+
+  .pwa-pill {
+    justify-self: center;
+    margin-top: 0.25rem;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  /* 2. Quote */
+  .proc-quote {
+    background: var(--color-paper);
+  }
+
+  .pq-sheet {
+    border-radius: 1.15rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.95rem;
+    box-shadow: 0 12px 26px -18px rgba(15, 23, 42, 0.25);
+  }
+
+  /* 3. Build */
+  .pb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+  }
+
+  .pb-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.15rem;
+    height: 12.5rem;
+    background: #fff7ed;
+  }
+
+  .pb-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pb-hero-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0.75rem 0.95rem;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.78) 100%);
+  }
+
+  .pb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.78rem 0.95rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  /* 4. Launch */
+  .pl-urlbar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.42rem 0.72rem;
+  }
+
+  .pl-lock {
+    font-size: 0.72rem;
+  }
+
+  .pl-live {
+    margin-left: auto;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.14rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+
+  .pl-site-mini {
+    border-radius: 0.9rem;
+    border: 1px solid #dbeafe;
+    background: linear-gradient(135deg, #eff6ff 0%, #fff 100%);
+    padding: 0.68rem 0.8rem;
+  }
+
+  .pl-google {
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.8rem;
+    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.24);
+  }
+
+  /* 5. Care */
+  .pc-updated {
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.2rem 0.62rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .pc-edited-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 0.9rem;
+    border: 1.5px solid var(--color-brand);
+    background: var(--color-brand-soft);
+    padding: 0.65rem 0.8rem;
+  }
+
+  .proc-phone-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--color-line);
+    background: #f8fafc;
+    padding: 0.65rem 1rem;
+  }
+
+  .proc-next-btn {
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    padding: 0.36rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .proc-next-btn:hover {
+    background: var(--color-brand-deep);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const band = document.querySelector<HTMLElement>('[data-process-band]');
+  if (band) {
+    const tabs = [...band.querySelectorAll<HTMLButtonElement>('[data-proc-step]')];
+    const panes = [...band.querySelectorAll<HTMLElement>('[data-proc-pane]')];
+    const phoneLabel = band.querySelector<HTMLElement>('[data-proc-phone-label]');
+    const nextBtn = band.querySelector<HTMLButtonElement>('[data-proc-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const LABELS = ['Call', 'Quote', 'Design & Build', 'Launch', 'Care'];
+    let currentIdx = 0;
+
+    function selectStep(idx: number) {
+      currentIdx = ((idx % tabs.length) + tabs.length) % tabs.length;
+
+      tabs.forEach((t, i) => {
+        const active = i === currentIdx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      if (phoneLabel) {
+        phoneLabel.textContent = `Step 0${currentIdx + 1} of 0${tabs.length} · ${LABELS[currentIdx]}`;
+      }
+      if (nextBtn) {
+        nextBtn.textContent = currentIdx === tabs.length - 1 ? 'Replay from Call ↻' : 'Next step →';
+      }
+
+      panes.forEach((pane, i) => {
+        const active = i === currentIdx;
+        pane.hidden = !active;
+        if (active && !reducedMotion) {
+          const items = pane.querySelectorAll<HTMLElement>('[data-anim-item]');
+          gsap.killTweensOf([pane, ...items]);
+          gsap.fromTo(pane, { opacity: 0 }, { opacity: 1, duration: 0.22 });
+          if (items.length) {
+            gsap.fromTo(
+              items,
+              { y: 12, opacity: 0, scale: 0.96 },
+              { y: 0, opacity: 1, scale: 1, duration: 0.34, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' }
+            );
+          }
+        }
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectStep(i));
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      selectStep(currentIdx + 1);
+    });
+  }
+</script>

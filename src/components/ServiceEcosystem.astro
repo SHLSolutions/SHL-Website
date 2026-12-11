@@ -1,0 +1,457 @@
+---
+import { offerings, moreServices } from '../data/site';
+import EcosystemBuilder from './EcosystemBuilder.astro';
+import ServicePreviewModal from './ServicePreviewModal.astro';
+
+const quickPillars = [
+  { label: 'Launch fast', sub: 'Live in days, zero bloat' },
+  { label: 'Edit yourself', sub: 'Update prices from your phone' },
+  { label: 'WhatsApp sync', sub: 'No customer enquiry ignored' },
+];
+---
+
+<section class="home-canvas mt-20 md:mt-28" data-eco-section aria-labelledby="offers-h">
+  <!-- Part A: Independent wide ecosystem showcase (never mutated by Part B card selection) -->
+  <div class="grid items-center gap-10 lg:grid-cols-[0.76fr_1.24fr] lg:gap-10">
+    <div data-reveal>
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true"></span>
+        <span>Your business, connected</span>
+      </p>
+      <h2 id="offers-h" class="home-h2 mt-3 text-[2.2rem] sm:text-[3.1rem]">
+        One business. A <span class="text-brand">connected</span> digital system.
+      </h2>
+      <p class="mt-4 max-w-md text-lg text-slate">
+        Start with what you need. Connect more as your business grows — click any service around the laptop to preview it live.
+      </p>
+
+      <div class="mt-7 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
+        {
+          quickPillars.map((item) => (
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-deep" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[0.95rem] font-extrabold text-ink">{item.label}</p>
+                <p class="text-xs font-medium text-slate">{item.sub}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-7">
+        <a href="/services" class="btn btn-primary">Explore Our Services →</a>
+      </div>
+    </div>
+
+    <div data-reveal style="--i:1">
+      <EcosystemBuilder />
+    </div>
+  </div>
+
+  <!-- Part B: Floating interactive service cards (click opens floating preview window) -->
+  <div class="mt-14 md:mt-18">
+    <div class="flex flex-wrap items-center justify-between gap-4" data-reveal>
+      <p class="text-sm font-bold text-slate">
+        Click any service card to open an interactive preview
+      </p>
+      <a href="/services" class="text-sm font-extrabold text-brand hover:underline">
+        Compare all services →
+      </a>
+    </div>
+
+    <div class="eco-grid mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {
+        offerings.map((o, idx) => (
+          <button
+            type="button"
+            id={o.slug}
+            class="eco-card group"
+            data-service-card={o.slug}
+            aria-haspopup="dialog"
+          >
+            <div class="eco-card-surface">
+              <div class="ec-visual" aria-hidden="true">
+              {o.slug === 'quick-sites' && (
+                <div class="ec-launch">
+                  <div class="ecl-chip">Fast Static · Free Hosting</div>
+                  <div class="ecl-track">
+                    {['Call', 'Design', 'Build', 'Live'].map((st) => (
+                      <span>
+                        <i />
+                        {st}
+                      </span>
+                    ))}
+                  </div>
+                  <p class="ecl-url">your-business.in ✓</p>
+                </div>
+              )}
+
+              {o.slug === 'websites' && (
+                <div class="ec-img-wrap">
+                  <img
+                    src="/images/home/eco-website.jpg"
+                    alt=""
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                  <span class="ec-live-pill">Browser + Phone CMS</span>
+                </div>
+              )}
+
+              {o.slug === 'whatsapp' && (
+                <div class="ec-wa">
+                  <div class="ewa-top">
+                    <span>WhatsApp Inbox</span>
+                    <span class="ewa-badge">Auto-reply</span>
+                  </div>
+                  <div class="ewa-msgs">
+                    <p class="ewa-in">Is Saturday 12pm free?</p>
+                    <p class="ewa-out">Booked for Sat 12:00 ✓</p>
+                  </div>
+                  <span class="ewa-pill">Templates + Official API</span>
+                </div>
+              )}
+
+              {o.slug === 'marketing' && (
+                <div class="ec-img-wrap">
+                  <img
+                    src="/images/home/eco-ai.jpg"
+                    alt=""
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                  <span class="ec-ai-pill">Campaign Builder Preview</span>
+                </div>
+              )}
+            </div>
+
+            <div class="ec-body">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xl font-extrabold text-ink group-hover:text-brand">{o.title}</h3>
+                <span class="ec-pill">{o.price ?? o.status ?? 'Official API'}</span>
+              </div>
+              <p class="mt-2 text-[0.94rem] leading-relaxed text-slate">{o.short}</p>
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-extrabold text-brand">
+                <span>Open interactive preview</span>
+                <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </div>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Part C: Additional capabilities (also open floating interactive previews) -->
+  <div class="mt-6 grid gap-4 md:grid-cols-3">
+    {
+      moreServices.map((s) => (
+        <button
+          type="button"
+          class="eco-mini group"
+          data-service-card={s.slug}
+          aria-haspopup="dialog"
+        >
+          <div>
+            <h3 class="text-base font-extrabold text-ink group-hover:text-brand">{s.title}</h3>
+            <p class="mt-1 text-sm text-slate">{s.short}</p>
+          </div>
+          <span class="eco-mini-arrow" aria-hidden="true">→</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <ServicePreviewModal />
+</section>
+
+<style>
+  .eco-hero-frame {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: #eef4ff;
+    box-shadow: 0 30px 60px -36px rgba(15, 23, 42, 0.38);
+  }
+
+  .eco-grid {
+    perspective: 1100px;
+  }
+
+  .eco-card {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --mag-x: 0px;
+    --mag-y: 0px;
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    will-change: transform;
+    transition: opacity 220ms ease;
+  }
+
+  .eco-card-surface {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .eco-card.is-nudging .eco-card-surface {
+    border-color: color-mix(in srgb, var(--color-brand) 65%, white);
+    box-shadow: 0 26px 52px -26px rgba(0, 96, 230, 0.42);
+  }
+
+  .eco-card.is-hovered .eco-card-surface {
+    transform: translate3d(var(--mag-x), calc(var(--mag-y) - 6px), 0)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y))
+      scale(1.02);
+    border-color: var(--color-brand);
+    background: color-mix(in srgb, var(--color-brand-soft) 40%, white);
+    box-shadow: 0 28px 54px -30px rgba(0, 96, 230, 0.34);
+  }
+
+  .eco-card.is-settled {
+    opacity: 0.48;
+    transform: scale(0.975);
+  }
+
+  .eco-card.is-active-source .eco-card-surface {
+    border-color: var(--color-brand);
+  }
+
+  .ec-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+
+  .ec-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ec-live-pill,
+  .ec-ai-pill {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 0.28rem 0.72rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.35);
+  }
+
+  .ec-live-pill {
+    color: var(--color-brand-deep);
+  }
+
+  /* Fast site visual */
+  .ec-launch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 1rem;
+    background: linear-gradient(145deg, #f3f7ff 0%, #e7f0ff 100%);
+  }
+
+  .ecl-chip {
+    align-self: flex-start;
+    border-radius: 999px;
+    background: #fff;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--color-brand-deep);
+  }
+
+  .ecl-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .ecl-track span {
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+  }
+
+  .ecl-track i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 4px rgba(0, 96, 230, 0.16);
+  }
+
+  .ecl-url {
+    border-radius: 0.7rem;
+    background: #fff;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #15803d;
+  }
+
+  /* WhatsApp visual */
+  .ec-wa {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(145deg, #ecfdf5 0%, #dff7eb 100%);
+  }
+
+  .ewa-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #065f46;
+  }
+
+  .ewa-badge {
+    border-radius: 999px;
+    background: #16a34a;
+    color: #fff;
+    padding: 0.14rem 0.52rem;
+    font-size: 0.68rem;
+  }
+
+  .ewa-msgs {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .ewa-in {
+    justify-self: start;
+    border-radius: 0.65rem;
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0.32rem 0.6rem;
+  }
+
+  .ewa-out {
+    justify-self: end;
+    border-radius: 0.65rem;
+    background: #dcfce7;
+    color: #14532d;
+    padding: 0.32rem 0.6rem;
+  }
+
+  .ewa-pill {
+    align-self: flex-start;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #15803d;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .ec-body {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    flex-direction: column;
+    padding: 1.2rem 1.3rem 1.35rem;
+  }
+
+  .ec-pill {
+    border-radius: 999px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    padding: 0.16rem 0.58rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .eco-mini {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 1.15rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 1.1rem 1.25rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, transform 160ms ease, opacity 200ms ease;
+  }
+
+  .eco-mini:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
+  }
+
+  .eco-mini.is-settled {
+    opacity: 0.48;
+  }
+
+  .eco-mini-arrow {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eco-card {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { initServiceCards } from '../scripts/service-cards';
+
+  const sec = document.querySelector<HTMLElement>('[data-eco-section]');
+  if (sec) {
+    initServiceCards(sec);
+  }
+</script>

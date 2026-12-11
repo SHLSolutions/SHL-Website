@@ -1,0 +1,418 @@
+---
+import { shlBook } from '../data/site';
+---
+
+<section class="home-canvas mt-20 md:mt-28" data-product-demos aria-labelledby="products-h">
+  <div class="grid items-center gap-10 rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:p-12">
+    <!-- Left: Clickable visual (pops out full-view) + live interactive SHL Books widget -->
+    <div class="pd-visual-wrap" data-reveal>
+      <button
+        type="button"
+        class="pd-img-box group"
+        data-pd-zoom
+        aria-haspopup="dialog"
+        aria-label="Expand full SHL Books dashboard preview"
+      >
+        <img
+          src="/images/home/shl-books.jpg"
+          alt="SHL Books GST billing and business overview dashboard"
+          width="1024"
+          height="504"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+        <span class="pd-zoom-pill" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+          <span>View full screen</span>
+        </span>
+      </button>
+
+      <!-- Floating live interactive bill-book card over bottom-right corner -->
+      <div class="pd-widget" aria-label="Interactive SHL Books bill preview">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-slate">INV #1052 · Live Preview</p>
+            <p class="text-sm font-extrabold text-ink">Sharma Sweets · ₹1,450</p>
+          </div>
+          <span class="pd-status is-pending" data-pd-status>Pending</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2">
+          <button type="button" class="pd-btn" data-pd-pay>Mark paid &amp; send bill ✓</button>
+          <button type="button" class="pd-reset" data-pd-reset>Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Crisp editorial copy + 3 concise highlight badges -->
+    <div data-reveal style="--i:1">
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true"></span>
+        <span>{shlBook.kind}</span>
+      </p>
+      <h2 id="products-h" class="home-h2 mt-3 text-[2.1rem] sm:text-[2.85rem]">
+        {shlBook.name} — {shlBook.headline}.
+      </h2>
+      <p class="mt-4 max-w-xl text-lg text-slate">
+        {shlBook.summary}
+      </p>
+
+      <div class="mt-7 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
+        <div>
+          <p class="text-sm font-extrabold text-ink">In-house build</p>
+          <p class="mt-1 text-xs font-medium text-slate">Built from scratch by SHL Solutions</p>
+        </div>
+        <div>
+          <p class="text-sm font-extrabold text-ink">Bill-book simple</p>
+          <p class="mt-1 text-xs font-medium text-slate">No bloated accounting menus</p>
+        </div>
+        <div>
+          <p class="text-sm font-extrabold text-ink">Active testing</p>
+          <p class="mt-1 text-xs font-medium text-slate">Early pilot previews open</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <a href="/demos#shlbook-h" class="btn btn-primary">Explore SHL Books →</a>
+        <a href="/contact?need=Web%20apps%20and%20dashboards" class="link py-2">Ask about early access</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Lightbox Dialog for SHL Books screenshot -->
+  <div
+    class="pd-lightbox"
+    data-pd-lightbox
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pd-lb-title"
+  >
+    <div class="pd-lb-shell" data-pd-lb-shell>
+      <header class="pd-lb-head">
+        <div>
+          <p class="text-[0.7rem] font-extrabold uppercase tracking-wider text-brand">SHL Books · Full Dashboard Preview</p>
+          <h3 id="pd-lb-title" class="text-base font-extrabold text-ink sm:text-lg">
+            Business Overview &amp; GST Ledger
+          </h3>
+        </div>
+        <button type="button" class="pd-lb-close" data-pd-lb-close aria-label="Close full preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+      <div class="pd-lb-img-wrap">
+        <img
+          src="/images/home/shl-books.jpg"
+          alt="Full view of SHL Books GST billing and business overview dashboard"
+          width="1024"
+          height="504"
+          class="pd-lb-img"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pd-visual-wrap {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .pd-img-box {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.5rem;
+    background: #eef4fb;
+    border: 1.5px solid var(--color-line);
+    box-shadow: 0 22px 44px -28px rgba(15, 23, 42, 0.25);
+    cursor: zoom-in;
+    padding: 0;
+    transition: border-color 180ms ease, box-shadow 200ms ease;
+  }
+
+  .pd-img-box:hover {
+    border-color: var(--color-brand);
+    box-shadow: 0 26px 52px -28px rgba(0, 96, 230, 0.35);
+  }
+
+  .pd-zoom-pill {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 0.32rem 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .pd-img-box:hover .pd-zoom-pill {
+    background: var(--color-brand);
+    transform: translateY(-1px);
+  }
+
+  .pd-widget {
+    position: relative;
+    z-index: 2;
+    margin: -2.25rem 0.75rem 0;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 0.85rem 1rem;
+    box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.38);
+  }
+
+  @media (min-width: 640px) {
+    .pd-widget {
+      position: absolute;
+      right: 1rem;
+      bottom: 0;
+      margin: 0;
+      min-width: 19rem;
+    }
+  }
+
+  .pd-status {
+    border-radius: 999px;
+    padding: 0.18rem 0.62rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .pd-status.is-pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .pd-status.is-paid {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .pd-btn {
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    padding: 0.42rem 0.88rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .pd-btn:hover {
+    background: var(--color-brand-deep);
+  }
+
+  .pd-reset {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-slate);
+    padding: 0.42rem 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Lightbox */
+  .pd-lightbox[hidden] {
+    display: none;
+  }
+
+  .pd-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .pd-lb-shell {
+    width: min(94vw, 72rem);
+    max-height: 92dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: #ffffff;
+    box-shadow: 0 36px 90px -24px rgba(15, 23, 42, 0.55);
+    padding: 0.9rem 1rem 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .pd-lb-shell {
+      padding: 1.1rem 1.3rem 1.3rem;
+    }
+  }
+
+  .pd-lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .pd-lb-close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .pd-lb-close:hover {
+    border-color: var(--color-ink);
+  }
+
+  .pd-lb-img-wrap {
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: #f8fafc;
+  }
+
+  .pd-lb-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(92dvh - 7.5rem);
+    object-fit: contain;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const pd = document.querySelector<HTMLElement>('[data-product-demos]');
+  if (pd) {
+    const statusEl = pd.querySelector<HTMLElement>('[data-pd-status]');
+    const payBtn = pd.querySelector<HTMLButtonElement>('[data-pd-pay]');
+    const resetBtn = pd.querySelector<HTMLButtonElement>('[data-pd-reset]');
+
+    payBtn?.addEventListener('click', () => {
+      if (statusEl) {
+        statusEl.textContent = 'Paid ✓';
+        statusEl.classList.remove('is-pending');
+        statusEl.classList.add('is-paid');
+      }
+      payBtn.textContent = 'Bill sent on WhatsApp ✓';
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (statusEl) {
+        statusEl.textContent = 'Pending';
+        statusEl.classList.remove('is-paid');
+        statusEl.classList.add('is-pending');
+      }
+      if (payBtn) payBtn.textContent = 'Mark paid & send bill ✓';
+    });
+
+    // Full-screen lightbox pop-out for SHL Books dashboard image
+    const zoomBtn = pd.querySelector<HTMLButtonElement>('[data-pd-zoom]');
+    const lightbox = pd.querySelector<HTMLElement>('[data-pd-lightbox]');
+    const lbShell = pd.querySelector<HTMLElement>('[data-pd-lb-shell]');
+    const lbClose = pd.querySelector<HTMLButtonElement>('[data-pd-lb-close]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isClosing = false;
+
+    function openLightbox() {
+      if (!lightbox || !lbShell) return;
+      isClosing = false;
+      lightbox.hidden = false;
+
+      if (!reducedMotion && zoomBtn) {
+        const origin = zoomBtn.getBoundingClientRect();
+        const target = lbShell.getBoundingClientRect();
+        const dx = origin.left + origin.width / 2 - (target.left + target.width / 2);
+        const dy = origin.top + origin.height / 2 - (target.top + target.height / 2);
+        const sx = Math.max(0.35, origin.width / Math.max(target.width, 1));
+        const sy = Math.max(0.35, origin.height / Math.max(target.height, 1));
+
+        gsap.killTweensOf([lightbox, lbShell]);
+        gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.22 });
+        gsap.fromTo(
+          lbShell,
+          { x: dx, y: dy, scaleX: sx, scaleY: sy, opacity: 0.5 },
+          { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+
+      lbClose?.focus();
+    }
+
+    function finishClose() {
+      if (!lightbox || !lbShell) return;
+      lightbox.hidden = true;
+      gsap.set([lightbox, lbShell], { clearProps: 'all' });
+      isClosing = false;
+      zoomBtn?.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox || !lbShell || lightbox.hidden || isClosing) return;
+      isClosing = true;
+
+      if (reducedMotion || !zoomBtn) {
+        finishClose();
+        return;
+      }
+
+      const origin = zoomBtn.getBoundingClientRect();
+      const target = lbShell.getBoundingClientRect();
+      const dx = origin.left + origin.width / 2 - (target.left + target.width / 2);
+      const dy = origin.top + origin.height / 2 - (target.top + target.height / 2);
+      const sx = Math.max(0.35, origin.width / Math.max(target.width, 1));
+      const sy = Math.max(0.35, origin.height / Math.max(target.height, 1));
+
+      gsap.killTweensOf([lightbox, lbShell]);
+      gsap.to(lightbox, { opacity: 0, duration: 0.2 });
+      gsap.to(lbShell, {
+        x: dx,
+        y: dy,
+        scaleX: sx,
+        scaleY: sy,
+        opacity: 0,
+        duration: 0.22,
+        ease: 'power2.in',
+        onComplete: finishClose,
+      });
+    }
+
+    zoomBtn?.addEventListener('click', openLightbox);
+    lbClose?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+    });
+  }
+</script>

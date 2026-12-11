@@ -13,9 +13,13 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
     "@fontsource-variable/noto-sans-gujarati": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.4",
     "gsap": "^3.15.0",

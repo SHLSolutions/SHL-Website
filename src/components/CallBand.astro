@@ -4,14 +4,16 @@ import { site } from '../data/site';
 interface Props {
   heading?: string;
   text?: string;
+  wide?: boolean;
 }
 const {
   heading = 'Tell me what your business needs',
   text = `A free 30-minute call, with no obligation. ${site.replyPromise}`,
+  wide = false,
 } = Astro.props;
 ---
 
-<section class="wrap mt-16 md:mt-24">
+<section class:list={[wide ? 'site-edge' : 'wrap', 'mt-16 md:mt-24']}>
   <div class="relative overflow-hidden rounded-[var(--radius-panel)] bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
     <svg
       class="pointer-events-none absolute bottom-4 right-4 w-40 opacity-12 sm:bottom-auto sm:right-10 sm:top-1/2 sm:w-72 sm:-translate-y-1/2 sm:opacity-20 lg:right-14 lg:w-[24rem]"

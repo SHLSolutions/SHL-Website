@@ -1,0 +1,526 @@
+---
+import { projects } from '../data/site';
+
+const salon = projects.find((p) => p.slug === 'salon');
+
+interface WorkItem {
+  title: string;
+  domain: string;
+  kind: string;
+  summary: string;
+  tag: string;
+  href: string;
+  external: boolean;
+  cta: string;
+  badgeText: string;
+  img: string;
+  alt: string;
+  tint: string;
+}
+
+const showcaseItems: WorkItem[] = [
+  {
+    title: 'Vaima Jewels',
+    domain: 'vaimajewels.com',
+    kind: 'Custom online store · vaimajewels.com',
+    summary:
+      'Fine-jewellery online store with product categories, bespoke enquiries, order tracking, and WhatsApp updates. Prior work built during my time at Shankh Labs.',
+    tag: 'Prior live project',
+    href: 'https://vaimajewels.com',
+    external: true,
+    cta: 'Visit live site ↗',
+    badgeText: 'Open live site ↗',
+    img: '/images/home/work-vaima.jpg',
+    alt: 'Screenshot of Vaima Jewels live fine-jewellery online store',
+    tint: '#241812',
+  },
+  {
+    title: 'House of Ceramic',
+    domain: 'houseofceramic.co.in',
+    kind: 'Showroom & catalogue site · houseofceramic.co.in',
+    summary:
+      'Tiles & sanitaryware showroom website with brand catalogue, guides, and enquiry flow. Prior work built during my time at Shankh Labs.',
+    tag: 'Prior live project',
+    href: 'https://houseofceramic.co.in/',
+    external: true,
+    cta: 'Visit live site ↗',
+    badgeText: 'Open live site ↗',
+    img: '/images/home/work-ceramic.jpg',
+    alt: 'Screenshot of House of Ceramic tiles and sanitaryware showroom website',
+    tint: '#18181b',
+  },
+  {
+    title: salon?.client ?? 'Ananya Hair & Beauty',
+    domain: '',
+    kind: salon?.kind ?? 'Quick site + appointments',
+    summary:
+      salon?.result ?? 'Customers check prices before messaging and book without back-and-forth calls.',
+    tag: 'Sample project',
+    href: salon?.demoHref ?? '/demos/salon',
+    external: false,
+    cta: 'Try live demo →',
+    badgeText: 'Try demo →',
+    img: '/images/home/work-salon.jpg',
+    alt: 'Modern salon skincare bottles and smartphone service booking preview',
+    tint: '#f3f5fa',
+  },
+];
+---
+
+<section class="home-canvas mt-16 md:mt-24" data-work-section aria-labelledby="work-h">
+  <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+    <div class="max-w-2xl">
+      <p class="home-eyebrow">
+        <span class="home-eyebrow-dot" aria-hidden="true"></span>
+        <span>Selected work &amp; interactive samples</span>
+      </p>
+      <h2 id="work-h" class="home-h2 mt-3 text-[2.1rem] sm:text-[2.85rem]">
+        See how real business sites look and work.
+      </h2>
+      <p class="mt-3 text-lg text-slate">
+        Live client websites and interactive sample demos built to feel fast and clear on any phone.
+      </p>
+    </div>
+    <a href="/demos" class="btn btn-quiet shrink-0">See all demos →</a>
+  </div>
+
+  <!-- Large visual portfolio cards (Option 2: Scroll-Unfurl Fan + 3D tilt hover) -->
+  <div class="work-grid mt-8 grid gap-6 md:grid-cols-3 lg:gap-7" data-work-grid>
+    {
+      showcaseItems.map((item, i) => (
+        <a
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+          class="work-card group"
+          data-work-card={i}
+          data-work-external={item.external ? '1' : undefined}
+          data-work-title={item.title}
+          data-work-domain={item.domain}
+          style={`--work-tint:${item.tint}`}
+        >
+          <div class="wc-surface" data-work-surface>
+            <div class="wc-media">
+              <img
+                src={item.img}
+                alt={item.alt}
+                width="1024"
+                height="504"
+                loading="lazy"
+                decoding="async"
+                class="wc-img"
+              />
+              <span class="wc-hover-pill" aria-hidden="true">{item.badgeText}</span>
+            </div>
+
+            <div class="wc-body">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xl font-extrabold text-ink group-hover:text-brand sm:text-2xl">{item.title}</h3>
+                <span class="wc-tag">{item.tag}</span>
+              </div>
+              <p class="wc-kind">{item.kind}</p>
+              <p class="mt-2.5 text-[0.95rem] leading-relaxed text-slate">{item.summary}</p>
+              <p class="mt-auto pt-5 text-sm font-extrabold text-brand group-hover:underline">
+                {item.cta}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+
+  <!-- External Site Confirmation Dialog -->
+  <div
+    class="ext-backdrop"
+    data-ext-backdrop
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ext-title"
+  >
+    <div class="ext-shell" data-ext-shell>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="ext-badge">External site · Prior live project</span>
+          <h3 id="ext-title" class="home-h2 mt-2 text-2xl" data-ext-title>Leaving SHL Solutions</h3>
+        </div>
+        <button type="button" class="ext-close" data-ext-close aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="mt-3 text-[0.96rem] leading-relaxed text-slate" data-ext-desc>
+        This will open an external website in a new tab.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <button type="button" class="btn btn-quiet" data-ext-cancel>Stay here</button>
+        <a
+          href="https://vaimajewels.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          data-ext-confirm
+        >
+          Continue to site ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-grid {
+    perspective: 1150px;
+  }
+
+  .work-card {
+    --wc-rx: 0deg;
+    --wc-ry: 0deg;
+    display: flex;
+    will-change: transform, opacity;
+  }
+
+  .wc-surface {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 220ms ease,
+      box-shadow 260ms ease,
+      opacity 240ms ease;
+  }
+
+  .work-grid:has(.work-card:hover) .work-card:not(:hover) .wc-surface {
+    opacity: 0.7;
+    transform: scale(0.988);
+  }
+
+  .work-card:hover .wc-surface {
+    transform: translateY(-7px) rotateX(var(--wc-rx)) rotateY(var(--wc-ry)) scale(1.015);
+    border-color: var(--color-brand);
+    box-shadow: 0 30px 60px -30px rgba(0, 96, 230, 0.34);
+  }
+
+  .wc-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--work-tint, #f3f5fa);
+  }
+
+  .wc-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 25%,
+      rgba(255, 255, 255, 0.34) 48%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .work-card:hover .wc-media::after {
+    transform: translateX(120%);
+  }
+
+  .wc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .work-card:hover .wc-img {
+    transform: scale(1.035) translateY(-3px);
+  }
+
+  .wc-hover-pill {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 2;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .work-card:hover .wc-hover-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .wc-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.35rem 1.45rem 1.5rem;
+  }
+
+  .wc-tag {
+    border-radius: 999px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+    padding: 0.22rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .wc-kind {
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+
+  /* External confirmation modal */
+  .ext-backdrop[hidden] {
+    display: none;
+  }
+
+  .ext-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.38);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .ext-shell {
+    width: 100%;
+    max-width: 28rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.98);
+    padding: 1.4rem;
+    box-shadow: 0 30px 70px -22px rgba(15, 23, 42, 0.42);
+  }
+
+  .ext-badge {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ext-close {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .ext-close:hover {
+    border-color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wc-surface,
+    .wc-img,
+    .wc-media::after,
+    .wc-hover-pill {
+      transition: none;
+    }
+    .work-grid:has(.work-card:hover) .work-card:not(:hover) .wc-surface,
+    .work-card:hover .wc-surface {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-work-section]');
+  if (section) {
+    const grid = section.querySelector<HTMLElement>('[data-work-grid]');
+    const cards = [...section.querySelectorAll<HTMLAnchorElement>('[data-work-card]')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    // Option 2: Scroll-Unfurl Fan on desktop (>= 768px)
+    if (!reducedMotion && grid && cards.length === 3) {
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 768px)', () => {
+        // Middle card sits in front while left/right start slightly angled & tucked
+        gsap.set(cards[0], { zIndex: 1 });
+        gsap.set(cards[1], { zIndex: 2 });
+        gsap.set(cards[2], { zIndex: 1 });
+
+        gsap.fromTo(
+          cards[0],
+          { x: 74, y: 24, rotation: -5.5, scale: 0.94 },
+          {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: grid, start: 'top 92%', end: 'top 42%', scrub: 0.55 },
+          }
+        );
+
+        gsap.fromTo(
+          cards[1],
+          { y: -8, scale: 0.97 },
+          {
+            y: 0,
+            scale: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: grid, start: 'top 92%', end: 'top 42%', scrub: 0.55 },
+          }
+        );
+
+        gsap.fromTo(
+          cards[2],
+          { x: -74, y: 24, rotation: 5.5, scale: 0.94 },
+          {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: grid, start: 'top 92%', end: 'top 42%', scrub: 0.55 },
+          }
+        );
+      });
+
+      mm.add('(max-width: 767px)', () => {
+        gsap.from(cards, {
+          y: 22,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: grid, start: 'top 86%', once: true },
+        });
+      });
+    }
+
+    // Subtle 3D cursor tilt on hover (desktop fine pointer)
+    if (finePointer && !reducedMotion) {
+      cards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+          const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+          card.style.setProperty('--wc-ry', `${(nx * 5).toFixed(2)}deg`);
+          card.style.setProperty('--wc-rx', `${(-ny * 4.5).toFixed(2)}deg`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--wc-ry', '0deg');
+          card.style.setProperty('--wc-rx', '0deg');
+        });
+      });
+    }
+
+    // External link confirmation dialog
+    const backdrop = section.querySelector<HTMLElement>('[data-ext-backdrop]');
+    const shell = section.querySelector<HTMLElement>('[data-ext-shell]');
+    const titleEl = section.querySelector<HTMLElement>('[data-ext-title]');
+    const descEl = section.querySelector<HTMLElement>('[data-ext-desc]');
+    const confirmLink = section.querySelector<HTMLAnchorElement>('[data-ext-confirm]');
+    const cancelBtn = section.querySelector<HTMLButtonElement>('[data-ext-cancel]');
+    const closeBtn = section.querySelector<HTMLButtonElement>('[data-ext-close]');
+    let lastTrigger: HTMLElement | null = null;
+
+    function openDialog(card: HTMLAnchorElement) {
+      if (!backdrop) return;
+      const siteName = card.dataset.workTitle || 'this website';
+      const domain = card.dataset.workDomain || '';
+      const href = card.getAttribute('href') || '#';
+      lastTrigger = card;
+
+      if (titleEl) titleEl.textContent = `Visiting ${siteName}`;
+      if (descEl) {
+        descEl.textContent = domain
+          ? `You are about to leave SHL Solutions and open ${domain} in a new tab. This live site was built during my time at Shankh Labs.`
+          : `You are about to open ${siteName} in a new tab.`;
+      }
+      if (confirmLink) confirmLink.href = href;
+
+      backdrop.hidden = false;
+      if (!reducedMotion && shell) {
+        gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.18 });
+        gsap.fromTo(shell, { y: 12, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.24, ease: 'power3.out' });
+      }
+      confirmLink?.focus();
+    }
+
+    function closeDialog() {
+      if (!backdrop || backdrop.hidden) return;
+      backdrop.hidden = true;
+      gsap.set([backdrop, shell], { clearProps: 'all' });
+      lastTrigger?.focus();
+      lastTrigger = null;
+    }
+
+    cards.forEach((card) => {
+      if (card.dataset.workExternal !== '1') return;
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDialog(card);
+      });
+    });
+
+    cancelBtn?.addEventListener('click', closeDialog);
+    closeBtn?.addEventListener('click', closeDialog);
+    confirmLink?.addEventListener('click', () => {
+      // Allow new tab navigation, then close the confirmation dialog cleanly
+      window.setTimeout(closeDialog, 80);
+    });
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeDialog();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeDialog();
+    });
+  }
+</script>
