@@ -4,7 +4,9 @@ import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import { site, services, whatsappNumber, whatsappLink } from '../data/site';
 
-const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const env = import.meta.env as Record<string, string | undefined>;
+const nodeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+const accessKey = env.PUBLIC_WEB3FORMS_KEY ?? env.SHL ?? nodeEnv?.PUBLIC_WEB3FORMS_KEY ?? nodeEnv?.SHL ?? '';
 const whatsappHref = whatsappLink('Hi, I found SHL Solutions online and would like to talk about a project.');
 const showWaButton = Boolean(whatsappNumber);
 
