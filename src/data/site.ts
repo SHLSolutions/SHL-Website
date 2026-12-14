@@ -52,7 +52,7 @@ export type Service = {
   status?: string;
   /** Button label that leads to the contact form with this option ticked. */
   cta: string;
-  /** Short public price shown with the offering, e.g. "From ₹15,000". */
+  /** Short public price shown with the offering, e.g. "From ₹20,000". */
   price?: string;
   accent: string;
 };
@@ -68,7 +68,7 @@ export const offerings: Service[] = [
       'Need to be online this week? A clean, fast static site with your services, photos and contact details, launched in days. It costs almost nothing to host, and you can grow it into a custom website later.',
     includes: ['Live in days', 'Very low running cost', 'Contact form and WhatsApp button', 'Upgrade to a custom site later'],
     cta: 'Get online fast',
-    price: '₹15,000',
+    price: 'From ₹20,000',
     accent: '#0060e6',
   },
   {
@@ -289,7 +289,7 @@ export const faqs = [
   },
   {
     q: 'How much does a website cost?',
-    a: 'Static websites cost ₹15,000 and dynamic websites start at ₹50,000. Online stores start at ₹30,000 on Shopify. Every project gets a fixed written quote after the free call, and the full price list is on the pricing page.',
+    a: 'Static websites start at ₹20,000, dynamic websites start at ₹50,000, Shopify stores start at ₹30,000, and custom online stores start at ₹1,00,000+ depending on features. Every project gets a fixed written quote after the free call, and the full price list is on the pricing page.',
   },
 ];
 
@@ -308,8 +308,6 @@ export type Plan = {
   price: string;
   priceNote: string;
   includes: string[];
-  /** Other sizes of the same plan, e.g. more pages or more languages. */
-  variants?: { label: string; price: string }[];
   /** What the client pays to keep it running, at actual cost. */
   running: string;
 };
@@ -320,20 +318,17 @@ export const plans: Plan[] = [
     name: 'Websites in days (Static)',
     need: 'Websites in days',
     bestFor: 'Shops, clinics, restaurants, coaching classes and new businesses that need to be online fast.',
-    price: '₹15,000',
-    priceNote: 'one-time',
+    pricePrefix: 'From',
+    price: '₹20,000',
+    priceNote: 'one-time · depends on scope',
     includes: [
-      'Up to 20 pages',
+      'Multi-page layout scoped to your business',
       'Designed for Android phones first',
       'Contact form and WhatsApp button',
       'Google search basics',
       'Domain and hosting set up in your name',
       '2 rounds of changes while building',
       '15 days of free bug fixes after launch',
-    ],
-    variants: [
-      { label: 'More than 20 pages', price: '₹18,000' },
-      { label: 'In English, Hindi and Marathi', price: '₹20,000' },
     ],
     running: 'About ₹1,000 a year for the domain. Hosting is free.',
   },
@@ -381,8 +376,8 @@ export const customStore = {
   name: 'Custom online store',
   need: 'Online store',
   bestFor: 'When Shopify is not a good fit: your own rules, your own data, no monthly platform fee.',
-  price: '₹1,00,000',
-  priceNote: 'one-time, for the first version',
+  price: '₹1,00,000+',
+  priceNote: 'one-time · depends on features',
   includes: [
     'Product catalogue with categories',
     'Sizes, colours and other variants',
@@ -423,9 +418,9 @@ export const storeCompare = {
     feePct: 2, // Shopify's extra fee on prepaid orders when using an outside gateway (Razorpay etc.) in India
   },
   custom: {
-    build: 100000, // customStore.price
+    build: 100000, // customStore.price starting figure
     server: 2500, // per month, at actual cost; customStore.running says ₹1,500–₹3,000
-    care: 3000, // optional Store care plan from carePlans
+    care: 5000, // optional Store care plan from carePlans
   },
   sales: { min: 0, max: 500000, step: 10000, start: 40000 }, // prepaid online sales per month
 };
@@ -442,21 +437,21 @@ export const carePlans = [
   {
     name: 'Static care',
     pricePrefix: '',
-    price: '₹500',
+    price: '₹2,000',
     for: 'For static websites',
     includes: ['Uptime checks', 'Domain renewals handled', 'Security checks and backups', '1 small edit every month'],
   },
   {
     name: 'Dynamic care',
     pricePrefix: 'From',
-    price: '₹1,500',
+    price: '₹3,000',
     for: 'For dynamic websites',
     includes: ['Everything in Static care', 'Database backups', 'Server and security updates', 'Fixes when something breaks'],
   },
   {
     name: 'Store care',
     pricePrefix: 'From',
-    price: '₹3,000',
+    price: '₹5,000',
     for: 'For custom online stores',
     includes: ['Everything in Dynamic care', 'Payment and order monitoring', 'Priority fixes', 'Help during sales and festival rush'],
   },

@@ -17,53 +17,57 @@ const jump = [
   { href: '#payment', label: 'How payment works' },
 ];
 
-const estimatorTiers = [
-  {
-    id: 'static',
-    label: 'Websites in days',
-    total: 15000,
-    priceText: '₹15,000',
-    note: 'One-time · Up to 20 pages',
-    running: '~₹1,000/yr domain · Hosting is free',
-    need: 'Websites in days',
-  },
-  {
-    id: 'shopify',
-    label: 'Shopify store',
-    total: 30000,
-    priceText: 'From ₹30,000',
-    note: 'One-time setup · Plus Shopify plan',
-    running: 'Shopify from ₹1,499/mo (yearly) + ~2% fee',
-    need: 'Online store',
-  },
-  {
-    id: 'dynamic',
-    label: 'Custom website',
-    total: 50000,
-    priceText: 'From ₹50,000',
-    note: 'One-time · Built from scratch + CMS',
-    running: '~₹1,000–₹2,500/mo server & database',
-    need: 'Custom websites',
-  },
-  {
-    id: 'custom-store',
-    label: 'Custom store',
-    total: 100000,
-    priceText: '₹1,00,000',
-    note: 'One-time v1 · Full ownership',
-    running: '~₹1,500–₹3,000/mo server, DB & email',
-    need: 'Online store',
-  },
-];
-
-const defaultTier = estimatorTiers[0];
-
 const parseInr = (formatted: string) => {
   const digits = formatted.replace(/[^\d]/g, '');
   return digits ? Number.parseInt(digits, 10) : 0;
 };
 
 const formatInr = (n: number) => '₹' + n.toLocaleString('en-IN');
+
+const formatPlanPrice = (price: string, prefix?: string) => (prefix ? `${prefix} ${price}` : price);
+
+const planBySlug = Object.fromEntries(plans.map((p) => [p.slug, p]));
+
+const estimatorTiers = [
+  {
+    id: 'static',
+    label: 'Websites in days',
+    total: parseInr(planBySlug.static.price),
+    priceText: formatPlanPrice(planBySlug.static.price, planBySlug.static.pricePrefix),
+    note: 'One-time · Multi-page scope',
+    running: '~₹1,000/yr domain · Hosting is free',
+    need: planBySlug.static.need,
+  },
+  {
+    id: 'shopify',
+    label: 'Shopify store',
+    total: parseInr(planBySlug.shopify.price),
+    priceText: formatPlanPrice(planBySlug.shopify.price, planBySlug.shopify.pricePrefix),
+    note: 'One-time setup · Plus Shopify plan',
+    running: 'Shopify from ₹1,499/mo (yearly) + ~2% fee',
+    need: planBySlug.shopify.need,
+  },
+  {
+    id: 'dynamic',
+    label: 'Custom website',
+    total: parseInr(planBySlug.dynamic.price),
+    priceText: formatPlanPrice(planBySlug.dynamic.price, planBySlug.dynamic.pricePrefix),
+    note: 'One-time · Built from scratch + CMS',
+    running: '~₹1,000–₹2,500/mo server & database',
+    need: planBySlug.dynamic.need,
+  },
+  {
+    id: 'custom-store',
+    label: 'Custom store',
+    total: parseInr(customStore.price),
+    priceText: customStore.price,
+    note: 'One-time · Depends on features',
+    running: '~₹1,500–₹3,000/mo server, DB & email',
+    need: customStore.need,
+  },
+];
+
+const defaultTier = estimatorTiers[0];
 
 const planBadges: Record<string, { tag: string; highlight?: boolean }> = {
   static: { tag: 'Fastest launch' },
@@ -101,7 +105,7 @@ const paymentSteps = [
 
 <Base
   title="Pricing"
-  description="Clear prices for static websites (₹15,000), dynamic websites (from ₹50,000), Shopify stores and custom online stores, plus changes and monthly care plans."
+  description="Starting prices for static websites (from ₹20,000), dynamic websites (from ₹50,000), Shopify stores (from ₹30,000) and custom online stores (₹1,00,000+), plus changes and monthly care plans."
 >
   <!-- Wide Pricing Hero + Interactive Milestone Breakdown -->
   <section class="home-canvas pt-12 md:pt-18">
@@ -275,36 +279,6 @@ const paymentSteps = [
                 <span class="home-h2 text-[2.45rem] leading-none" data-plan-price>{p.price}</span>
               </div>
 
-              {p.variants && (
-                <div class="mt-4" data-variant-picker>
-                  <p class="text-[0.72rem] font-extrabold uppercase tracking-wider text-slate">Choose size / languages</p>
-                  <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Static website size options">
-                    <button
-                      type="button"
-                      data-variant-btn
-                      data-variant-price={p.price}
-                      data-variant-need={p.need}
-                      aria-pressed="true"
-                      class="min-h-9 cursor-pointer rounded-full border border-brand bg-brand-soft/75 px-3 py-1 text-xs font-bold text-brand-deep transition-colors"
-                    >
-                      Up to 20 pages · {p.price}
-                    </button>
-                    {p.variants.map((v) => (
-                      <button
-                        type="button"
-                        data-variant-btn
-                        data-variant-price={v.price}
-                        data-variant-need={`${p.need} (${v.label})`}
-                        aria-pressed="false"
-                        class="min-h-9 cursor-pointer rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-slate transition-colors hover:border-ink/40 hover:text-ink"
-                      >
-                        {v.label} · {v.price}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               <ul class="mt-5 grid gap-2.5 text-[0.93rem]">
                 {p.includes.map((item) => (
                   <li class="flex items-start gap-2.5 text-ink/90">
@@ -385,7 +359,7 @@ const paymentSteps = [
       <div class="mt-8 grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:grid-cols-2 sm:p-7 lg:mt-0">
         <div>
           <div class="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
-            <h3 class="text-base font-extrabold text-white">Included in {customStore.price}</h3>
+            <h3 class="text-base font-extrabold text-white">Typical v1 scope</h3>
             <span class="rounded-full bg-cyan-400/15 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
               {customStore.includes.length} modules
             </span>
@@ -604,7 +578,7 @@ const paymentSteps = [
       >
         <p>
           <b class="text-ink">Real example:</b> a static website runs about <b class="text-ink">₹1,000/year</b> for
-          your domain + <b class="text-ink">₹500/month</b> if you opt into Static care. Hosting is free.
+          your domain + <b class="text-ink">{carePlans[0].price}/month</b> if you opt into Static care. Hosting is free.
         </p>
         <a href="/contact?need=Care%20plan" class="shrink-0 font-extrabold text-brand hover:underline">
           Ask about care plans →
@@ -698,32 +672,7 @@ const paymentSteps = [
     });
   }
 
-  // 2. Static Website Variant Switcher (inside first plan card)
-  document.querySelectorAll<HTMLElement>('[data-plan-card]').forEach((card) => {
-    const picker = card.querySelector<HTMLElement>('[data-variant-picker]');
-    if (!picker) return;
-    const buttons = picker.querySelectorAll<HTMLButtonElement>('[data-variant-btn]');
-    const priceEl = card.querySelector<HTMLElement>('[data-plan-price]');
-    const ctaEl = card.querySelector<HTMLAnchorElement>('[data-plan-cta]');
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextPrice = btn.dataset.variantPrice || '';
-        const nextNeed = btn.dataset.variantNeed || '';
-        buttons.forEach((other) => {
-          const active = other === btn;
-          other.setAttribute('aria-pressed', active ? 'true' : 'false');
-          other.className = active
-            ? 'min-h-9 cursor-pointer rounded-full border border-brand bg-brand-soft/75 px-3 py-1 text-xs font-bold text-brand-deep transition-colors'
-            : 'min-h-9 cursor-pointer rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-slate transition-colors hover:border-ink/40 hover:text-ink';
-        });
-        if (priceEl && nextPrice) priceEl.textContent = nextPrice;
-        if (ctaEl && nextNeed) ctaEl.href = `/contact?need=${encodeURIComponent(nextNeed)}`;
-      });
-    });
-  });
-
-  // 3. Monthly / Yearly Care Plans Toggle (12 months for the price of 10)
+  // 2. Monthly / Yearly Care Plans Toggle (12 months for the price of 10)
   const careSection = document.querySelector<HTMLElement>('[data-care-section]');
   if (careSection) {
     const cycleBtns = careSection.querySelectorAll<HTMLButtonElement>('[data-care-cycle]');

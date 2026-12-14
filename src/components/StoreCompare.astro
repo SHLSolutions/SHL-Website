@@ -72,7 +72,7 @@ const evenText = (even: number) =>
       <article class="rounded-[var(--radius-panel)] border border-line bg-surface p-6" data-reveal style="--i:1">
         <h3 class="flex items-center gap-2.5 text-xl"><span class="key key-custom" aria-hidden="true"></span>Custom store</h3>
         <ul class="mt-4 grid gap-2.5 text-[0.98rem]">
-          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Higher one-time cost: {inr(c.custom.build)}</li>
+          <li class="flex gap-2.5"><span class="dot bad" aria-hidden="true"></span>Higher starting one-time cost: {inr(c.custom.build)}+ (depends on features)</li>
           <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>Pay for the build once; the code is yours after the final payment</li>
           <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>No platform rent and no fee on your orders</li>
           <li class="flex gap-2.5"><span class="dot good" aria-hidden="true"></span>Features built in, not rented as apps</li>
@@ -140,9 +140,9 @@ const evenText = (even: number) =>
   </div>
 
   <p class="mt-6 max-w-3xl text-[0.95rem] text-slate" data-reveal>
-    How this is worked out: Shopify Basic plan on yearly billing plus 18% GST, my ₹30,000 Shopify build, about
+    How this is worked out: Shopify Basic plan on yearly billing plus 18% GST, a starting {inr(c.shopify.setup)} Shopify build, about
     {inr(c.shopify.apps)} a month for apps, and Shopify's {c.shopify.feePct}% fee on prepaid orders (cash on delivery has
-    no fee). Custom: the ₹1,00,000 build and {inr(c.custom.server)} a month for the server (plus optional {inr(c.custom.care)}/month Store care if ticked above). Payment-gateway fees (about 2%)
+    no fee). Custom: a starting {inr(c.custom.build)}+ build and {inr(c.custom.server)} a month for the server (plus optional {inr(c.custom.care)}/month Store care if ticked above). Payment-gateway fees (about 2%)
     are the same on both, so they're left out. Shopify prices checked {c.checked}. This is a guide, not a quote. Shopify
     is the right choice for many shops, and I build those too.
   </p>
