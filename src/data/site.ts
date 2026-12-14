@@ -367,7 +367,7 @@ export const plans: Plan[] = [
       'Your domain connected',
       'Training so you can run the store yourself',
     ],
-    running: 'Shopify plan from ₹1,499 a month (billed yearly), plus about 2% per online payment.',
+    running: 'Shopify plan from ₹1,800 a month (billed yearly), plus 0.6%–2% per online payment.',
   },
 ];
 
@@ -404,18 +404,22 @@ export const customStore = {
 
 /**
  * Numbers behind the "Shopify or a custom store?" cost chart on the pricing page.
- * Shopify figures checked November 2026 (shopify.com/in/pricing and theme store);
+ * Shopify figures checked December 2026 (shopify.com/in/pricing and theme store);
  * re-check them every few months, they change.
  */
 export const storeCompare = {
-  checked: 'November 2026',
+  checked: 'December 2026',
   years: 3,
   shopify: {
-    setup: 30000, // my Shopify store build (plans above)
+    setup: 30000, // starting Shopify store build (plans above)
     premiumTheme: 30000, // one-time; premium themes are about $140–$425 (₹12,000–₹36,000)
-    plan: 1769, // Basic plan ₹1,499/month on yearly billing + 18% GST
     apps: 2000, // assumed 2–4 paid apps (reviews, WhatsApp alerts, filters), per month
-    feePct: 2, // Shopify's extra fee on prepaid orders when using an outside gateway (Razorpay etc.) in India
+    defaultPlan: 'grow' as const,
+    plans: [
+      { id: 'basic', label: 'Basic', base: 1800, plan: 2124, feePct: 2 }, // ₹1,800/mo yearly + 18% GST
+      { id: 'grow', label: 'Grow', base: 6700, plan: 7906, feePct: 1 }, // ₹6,700/mo yearly + 18% GST
+      { id: 'advanced', label: 'Advanced', base: 27100, plan: 31978, feePct: 0.6 }, // ₹27,100/mo yearly + 18% GST
+    ],
   },
   custom: {
     build: 100000, // customStore.price starting figure

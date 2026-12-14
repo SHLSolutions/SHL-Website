@@ -36,7 +36,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
         title: 'Template creation and management',
         summary:
           'Keep booking confirmations, payment receipts, and appointment reminders structured cleanly with dynamic customer details.',
-        bullets: ['Approved Meta message templates', 'Dynamic {{1}} name & slot fields', 'Consistent brand tone across replies'],
+        bullets: ['Approved Meta message templates', 'Auto-filled customer name, amount & slot fields', 'Consistent brand tone across replies'],
         visual: 'wa-templates',
       },
       {

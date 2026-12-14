@@ -649,7 +649,8 @@ const { visual } = Astro.props;
 
   :global(.srv-compact) .smk-phone-chassis,
   :global(.spv-shell) .smk-phone-chassis {
-    min-height: 19rem;
+    max-width: 14.5rem;
+    min-height: 25.5rem;
   }
 
   .smk-stage-inner {
@@ -703,17 +704,17 @@ const { visual } = Astro.props;
     background: #64748b;
   }
 
-  /* Tall Portrait Mobile Phone Frame (~19rem wide x 27.5rem tall) */
+  /* Tall Portrait Android Phone Frame (~15.75rem wide x 29.5rem tall) */
   .smk-phone-chassis {
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 19.25rem;
-    min-height: 27.5rem;
+    max-width: 15.75rem;
+    min-height: 29.5rem;
     margin-inline: auto;
     overflow: hidden;
-    border-radius: 2rem;
-    border: 7px solid #0f172a;
+    border-radius: 1.9rem;
+    border: 6px solid #0f172a;
     background: #ffffff;
     box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.4);
   }
@@ -722,14 +723,14 @@ const { visual } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.45rem 0.9rem 0.3rem;
+    padding: 0.42rem 0.85rem 0.3rem;
     background: #ffffff;
     color: var(--color-ink);
   }
 
   .smk-notch {
-    width: 4.1rem;
-    height: 0.9rem;
+    width: 0.68rem;
+    height: 0.68rem;
     border-radius: 999px;
     background: #0f172a;
   }
@@ -806,10 +807,10 @@ const { visual } = Astro.props;
     }
   }
   .smk-morph-device[data-mode='phone'] {
-    max-width: 19rem;
-    height: 27.5rem;
-    border-width: 7px;
-    border-radius: 2rem;
+    max-width: 15.75rem;
+    height: 29.5rem;
+    border-width: 6px;
+    border-radius: 1.9rem;
     background: #ffffff;
   }
 
@@ -826,8 +827,8 @@ const { visual } = Astro.props;
   }
   .smk-island {
     display: none;
-    width: 4.1rem;
-    height: 0.9rem;
+    width: 0.68rem;
+    height: 0.68rem;
     border-radius: 999px;
     background: #0f172a;
   }
@@ -836,7 +837,15 @@ const { visual } = Astro.props;
   }
   .smk-morph-device[data-mode='phone'] .smk-island {
     display: block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
+  }
+  .smk-morph-device[data-mode='phone'] .smk-dots {
+    display: none;
+  }
+  .smk-morph-device[data-mode='phone'] .smk-site-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
   }
   .smk-morph-device[data-mode='desktop'] .smk-home-bar {
     display: none;

@@ -286,7 +286,8 @@ const servicesList = [
       </button>
     </div>
 
-    <div class="mt-2 flex flex-wrap justify-center gap-2" role="group" aria-label="Select service preview">
+    <!-- Pills stay visible only below md where the orbiting cards are hidden -->
+    <div class="mt-2 flex flex-wrap justify-center gap-2 md:hidden" role="group" aria-label="Select service preview">
       {
         servicesList.map((s) => (
           <button

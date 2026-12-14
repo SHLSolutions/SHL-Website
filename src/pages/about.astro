@@ -125,7 +125,7 @@ const builtItems: BuiltCard[] = [
 
 <Base
   title="About"
-  description="Meet Chirag Mali — founder and backend-focused developer behind SHL Solutions in Virar, Maharashtra. Working directly with businesses from Virar to Andheri and across India."
+  description="Meet Chirag Mali — founder and backend-focused developer behind SHL Solutions in Virar, Maharashtra. Working directly with businesses in Virar, Mumbai, and across India."
 >
   <!-- 1. Personal Founder Hero + Portrait Placeholder -->
   <section class="home-canvas pt-12 md:pt-18">
@@ -177,10 +177,9 @@ const builtItems: BuiltCard[] = [
         </div>
       </div>
 
-      <!-- Portrait Placeholder Frame (ready to swap with real founder photo) -->
-      <div class="mx-auto w-full max-w-[30rem] lg:ml-auto">
-        <figure class="relative aspect-[4/4.35] overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-slate-900 via-slate-800 to-ink shadow-[0_28px_70px_-34px_rgba(15,23,42,0.34)]">
-          <!-- Architectural soft lighting glow -->
+      <!-- Founder photo frame (drop frontend/public/images/founder.jpg and replace inner fallback with <img>) -->
+      <div class="mx-auto w-full max-w-[27rem] lg:ml-auto">
+        <figure class="relative aspect-[4/4.5] overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-slate-900 via-slate-800 to-ink shadow-[0_28px_70px_-34px_rgba(15,23,42,0.34)]">
           <div
             class="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-brand/30 blur-3xl"
             aria-hidden="true"
@@ -190,46 +189,13 @@ const builtItems: BuiltCard[] = [
             aria-hidden="true"
           />
 
-          <!-- Clean Silhouette Placeholder (replace entire inner div with <img src="..." /> when ready) -->
-          <div class="relative flex h-full w-full flex-col items-center justify-between p-6 text-center">
-            <div class="flex w-full items-center justify-between">
-              <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-wider text-sky-200">
-                Founder photo placeholder
-              </span>
-              <span class="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[0.68rem] font-bold text-slate-300">
-                4:5 Portrait
-              </span>
+          <div class="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
+            <div class="grid h-28 w-28 place-items-center rounded-full border border-white/15 bg-white/10">
+              <span class="font-display text-3xl font-extrabold tracking-tight text-white/90">CM</span>
             </div>
-
-            <div class="my-auto flex flex-col items-center">
-              <div class="relative grid h-32 w-32 place-items-center rounded-full border border-white/20 bg-white/10 shadow-inner sm:h-36 sm:w-36">
-                <svg class="h-16 w-16 text-white/75" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <circle cx="32" cy="23" r="10.5" stroke="currentColor" stroke-width="2.6" />
-                  <path
-                    d="M14 51c2.5-9.2 10-14 18-14s15.5 4.8 18 14"
-                    stroke="currentColor"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-              <p class="mt-4 text-sm font-bold text-white/90">Chirag Mali — Portrait slot</p>
-              <p class="mt-1 max-w-[16rem] text-xs text-slate-300">
-                Photo coming soon — structured cleanly so a real portrait drops straight into this frame.
-              </p>
-            </div>
-
-            <figcaption class="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-left backdrop-blur-md">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <p class="text-sm font-extrabold text-white">Chirag Mali</p>
-                  <p class="text-xs text-slate-300">Backend &amp; Full-Stack · Virar → Andheri</p>
-                </div>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[0.68rem] font-extrabold text-emerald-300">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  Direct replies
-                </span>
-              </div>
+            <figcaption class="mt-5">
+              <p class="text-base font-extrabold text-white">Chirag Mali</p>
+              <p class="mt-0.5 text-xs font-medium text-slate-300">Virar, Maharashtra</p>
             </figcaption>
           </div>
         </figure>
@@ -453,7 +419,7 @@ const builtItems: BuiltCard[] = [
               aria-pressed="true"
               class="min-h-9 cursor-pointer rounded-full bg-ink px-3.5 py-1 text-xs font-extrabold text-white transition-all"
             >
-              Virar → Andheri
+              Virar &amp; Mumbai
             </button>
             <button
               type="button"
@@ -470,15 +436,15 @@ const builtItems: BuiltCard[] = [
           Local when you need us. Remote when you don’t.
         </h2>
         <p class="mt-4 text-lg leading-relaxed text-slate">
-          I live in <b class="font-semibold text-ink">Virar</b> and can visit businesses in person anywhere from{' '}
-          <b class="font-semibold text-ink">Virar to Andheri</b>. Outside that area, we collaborate smoothly over phone
-          calls and WhatsApp.
+          Based in <b class="font-semibold text-ink">Virar, Maharashtra</b> — happy to meet in person around{' '}
+          <b class="font-semibold text-ink">Virar &amp; Mumbai</b>, or collaborate smoothly over phone calls and WhatsApp
+          anywhere in India.
         </p>
 
         <div class="mt-6 grid gap-3 sm:grid-cols-2">
           <div class="rounded-2xl border border-line bg-paper/75 p-4" data-visit-panel="local">
             <p class="text-xs font-extrabold uppercase tracking-wider text-brand">In-person visits</p>
-            <p class="mt-1 text-base font-extrabold text-ink">Virar to Andheri</p>
+            <p class="mt-1 text-base font-extrabold text-ink">Virar &amp; Mumbai</p>
             <p class="mt-1 text-xs text-slate">Sit together at your shop or office to plan before building.</p>
           </div>
           <div class="rounded-2xl border border-line bg-paper/75 p-4" data-visit-panel="remote">
@@ -489,85 +455,35 @@ const builtItems: BuiltCard[] = [
         </div>
       </div>
 
-      <!-- Abstract Light Vector Corridor Visual -->
+      <!-- Real Google Map + Virar Address -->
       <div
-        class="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-[#f2f7ff] via-[#f8fafd] to-[#eef4fc] p-6 sm:p-8"
+        class="overflow-hidden rounded-3xl border border-line bg-paper"
         data-reveal
         style="--i:1"
       >
-        <svg viewBox="0 0 540 320" class="h-auto w-full" role="img" aria-label="Abstract service corridor route from Virar to Andheri and remote connections across India">
-          <defs>
-            <pattern id="about-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#dbe5f4" stroke-width="1" />
-            </pattern>
-            <linearGradient id="route-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0060e6" />
-              <stop offset="100%" stop-color="#0891b2" />
-            </linearGradient>
-          </defs>
-
-          <rect width="540" height="320" rx="20" fill="url(#about-grid)" />
-
-          <!-- Subtle coastal curve silhouette -->
-          <path
-            d="M 88 20 C 82 95, 118 135, 148 195 C 168 236, 174 274, 185 310 L 0 310 L 0 20 Z"
-            fill="#e3eeff"
-            opacity="0.7"
+        <div class="aspect-[16/10] w-full bg-slate-100">
+          <iframe
+            title="SHL Solutions location in Virar, Maharashtra"
+            src="https://maps.google.com/maps?q=Virar,%20Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            class="h-full w-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
           />
-
-          <!-- Remote outreach dashed curves across India -->
-          <path
-            d="M 185 78 C 290 65, 355 95, 445 86"
-            fill="none"
-            stroke="#94a3b8"
-            stroke-width="2"
-            stroke-dasharray="6 6"
-          />
-          <path
-            d="M 235 210 C 330 220, 395 190, 465 195"
-            fill="none"
-            stroke="#94a3b8"
-            stroke-width="2"
-            stroke-dasharray="6 6"
-          />
-
-          <!-- Highlighted Virar -> Andheri Corridor Path -->
-          <path
-            d="M 162 66 C 175 118, 202 152, 224 226"
-            fill="none"
-            stroke="url(#route-grad)"
-            stroke-width="5.5"
-            stroke-linecap="round"
-          />
-
-          <!-- Mid corridor waypoint -->
-          <circle cx="192" cy="145" r="5" fill="#ffffff" stroke="#0060e6" stroke-width="3" />
-
-          <!-- Virar Home Pin -->
-          <circle cx="162" cy="66" r="18" fill="#0060e6" opacity="0.16" class="loc-pulse" />
-          <circle cx="162" cy="66" r="9" fill="#0060e6" stroke="#ffffff" stroke-width="3" />
-          <g transform="translate(182 48)">
-            <rect width="128" height="36" rx="10" fill="#ffffff" stroke="#d8dee9" />
-            <text x="12" y="16" font-family="sans-serif" font-size="11" font-weight="800" fill="#0f172a">Virar (Base)</text>
-            <text x="12" y="29" font-family="sans-serif" font-size="9" font-weight="600" fill="#0060e6">Studio home</text>
-          </g>
-
-          <!-- Andheri Pin -->
-          <circle cx="224" cy="226" r="9" fill="#0891b2" stroke="#ffffff" stroke-width="3" />
-          <g transform="translate(244 208)">
-            <rect width="152" height="36" rx="10" fill="#ffffff" stroke="#d8dee9" />
-            <text x="12" y="16" font-family="sans-serif" font-size="11" font-weight="800" fill="#0f172a">Andheri belt</text>
-            <text x="12" y="29" font-family="sans-serif" font-size="9" font-weight="600" fill="#3d485f">In-person visits</text>
-          </g>
-
-          <!-- Across India Remote Node -->
-          <circle cx="445" cy="86" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2.5" />
-          <g transform="translate(342 104)">
-            <rect width="166" height="36" rx="10" fill="#0f172a" />
-            <text x="14" y="16" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">Across India</text>
-            <text x="14" y="29" font-family="sans-serif" font-size="9" font-weight="600" fill="#cbd5e1">Calls &amp; WhatsApp remote</text>
-          </g>
-        </svg>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface px-5 py-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-brand">Address</p>
+            <p class="mt-0.5 text-sm font-extrabold text-ink">{site.name} · {site.city}, India</p>
+          </div>
+          <a
+            href="https://maps.google.com/?q=Virar,Maharashtra"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-extrabold text-brand hover:underline"
+          >
+            Open in Google Maps ↗
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -679,35 +595,12 @@ const builtItems: BuiltCard[] = [
   <CallBand
     wide
     heading="Let’s talk about your project"
-    text="Start with a free 30-minute call — in person from Virar to Andheri, or over phone and WhatsApp anywhere in India."
+    text="Start with a free 30-minute call — in person around Virar and Mumbai, or over phone and WhatsApp anywhere in India."
   />
 </Base>
 
-<style>
-  @keyframes about-pulse {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 0.18;
-    }
-    50% {
-      transform: scale(1.38);
-      opacity: 0.04;
-    }
-  }
-  .loc-pulse {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: about-pulse 2.6s ease-in-out infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .loc-pulse {
-      animation: none;
-    }
-  }
-</style>
-
 <script>
-  // 1. Working Together highlight switcher (Virar -> Andheri vs Across India)
+  // 1. Working Together highlight switcher (Virar & Mumbai vs Across India)
   const visitCard = document.querySelector<HTMLElement>('[data-visit-card]');
   if (visitCard) {
     const btns = visitCard.querySelectorAll<HTMLButtonElement>('[data-visit-btn]');
