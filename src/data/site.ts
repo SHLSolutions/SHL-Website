@@ -6,9 +6,8 @@ export const site = {
   url: 'https://shlsolutions.co.in',
   email: 'contact@shlsolutions.co.in',
   city: 'Virar, Maharashtra',
-  // TODO: add a business WhatsApp number (digits with country code, e.g. 919876543210)
-  // to show a "Chat on WhatsApp" button. Leave empty to hide it.
-  whatsapp: '',
+  // Temporary personal WhatsApp number (digits with country code) until company number is ready.
+  whatsapp: '917219477655',
   github: 'https://github.com/SHLSolutions',
   replyPromise: 'I reply within one working day.',
   description:
