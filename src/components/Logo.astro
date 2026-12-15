@@ -14,10 +14,31 @@ const { height = 40, onDark = false, alt = 'SHL Solutions' } = Astro.props;
 const ratio = 1384 / 372; // logo viewBox width / height
 ---
 
-<img
-  src={onDark ? '/logo-on-dark.svg' : '/logo.svg'}
-  width={Math.round(height * ratio)}
-  height={height}
-  alt={alt}
-  class="block h-auto max-w-full"
-/>
+{
+  onDark ? (
+    <img
+      src="/logo-on-dark.svg"
+      width={Math.round(height * ratio)}
+      height={height}
+      alt={alt}
+      class="block h-auto max-w-full"
+    />
+  ) : (
+    <>
+      <img
+        src="/logo.svg"
+        width={Math.round(height * ratio)}
+        height={height}
+        alt={alt}
+        class="block h-auto max-w-full dark:hidden"
+      />
+      <img
+        src="/logo-on-dark.svg"
+        width={Math.round(height * ratio)}
+        height={height}
+        alt={alt}
+        class="hidden h-auto max-w-full dark:block"
+      />
+    </>
+  )
+}

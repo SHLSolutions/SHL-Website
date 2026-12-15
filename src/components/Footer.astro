@@ -11,44 +11,272 @@ const year = new Date().getFullYear();
 const links = [...nav, { href: '/contact', label: 'Contact' }];
 ---
 
-<footer class="mt-16 border-t border-line bg-surface md:mt-24">
-  <div class="site-edge grid grid-cols-[0.72fr_1.28fr] gap-x-5 gap-y-8 py-10 md:grid-cols-[1.2fr_0.7fr_1.3fr] md:gap-10 md:py-14">
-    <div class="col-span-2 max-w-sm md:col-span-1">
-      <Logo height={36} />
-      <p class="mt-4 text-slate">
-        Custom websites, WhatsApp messaging and AI marketing for small businesses and startups.
-      </p>
+<footer class="mt-14 pb-20 md:mt-20 md:pb-8" aria-label="Footer">
+  <div class="site-edge">
+    <div class="footer-card">
+      <div class="footer-grid">
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="/" class="inline-flex rounded-lg focus-visible:outline-offset-4" aria-label={`${site.name} home`}>
+            <Logo height={34} />
+          </a>
+          <p class="mt-3.5 max-w-sm text-[0.95rem] leading-relaxed text-slate">
+            Custom websites, WhatsApp messaging and AI marketing for small businesses and startups.
+          </p>
+          <p class="footer-badge mt-4">
+            <span class="footer-badge-dot" aria-hidden="true"></span>
+            <span>{site.city} · Working across India</span>
+          </p>
+        </div>
+
+        <!-- Pages column -->
+        <div>
+          <h2 class="footer-heading">Pages</h2>
+          <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-1">
+            {
+              links.map((item) => (
+                <li>
+                  <a href={item.href} class="footer-link">
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Direct contact column -->
+        <div>
+          <h2 class="footer-heading">Get in touch</h2>
+          <ul class="mt-3 space-y-2.5 text-[0.94rem]">
+            <li>
+              <a href={`mailto:${site.email}`} class="footer-contact-pill [overflow-wrap:anywhere]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>{site.email}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-pill"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                <span>GitHub</span>
+                <span class="text-xs opacity-70" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <p>© {year} {site.name}. Udyam-registered micro enterprise.</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="/privacy" class="footer-legal-link">Privacy policy</a>
+          <a href="/terms" class="footer-legal-link">Terms of service</a>
+          {
+            showReplay && (
+              <button id="replay-intro" type="button" class="footer-replay-btn">
+                Replay intro
+              </button>
+            )
+          }
+        </div>
+      </div>
     </div>
-    <div>
-      <h2 class="text-sm font-bold text-ink">Pages</h2>
-      <ul class="mt-3 space-y-2">
-        {links.map((item) => <li><a href={item.href} class="inline-block py-0.5 text-slate hover:text-ink">{item.label}</a></li>)}
-      </ul>
-    </div>
-    <div>
-      <h2 class="text-sm font-bold text-ink">Get in touch</h2>
-      <ul class="mt-3 space-y-2 text-[0.95rem] text-slate sm:text-base">
-        <li><a href={`mailto:${site.email}`} class="inline-block py-0.5 hover:text-ink [overflow-wrap:anywhere]">{site.email}</a></li>
-        <li class="py-0.5">{site.city}</li>
-        <li><a href={site.github} class="inline-block py-0.5 hover:text-ink" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="site-edge flex flex-col gap-3 border-t border-line py-6 pb-20 text-sm text-slate md:flex-row md:items-center md:justify-between md:pb-6">
-    <p>© {year} {site.name}. Udyam-registered micro enterprise.</p>
-    <p class="flex flex-wrap items-center gap-x-5 gap-y-1">
-      <a href="/privacy" class="inline-block py-1 hover:text-ink">Privacy policy</a>
-      <a href="/terms" class="inline-block py-1 hover:text-ink">Terms of service</a>
-      {
-        showReplay && (
-          <button id="replay-intro" type="button" class="inline-block cursor-pointer py-1 font-semibold text-brand hover:underline">
-            Replay intro
-          </button>
-        )
-      }
-    </p>
   </div>
 </footer>
+
+<style>
+  .footer-card {
+    border-radius: 1.75rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 1.75rem 1.35rem 1.25rem;
+    box-shadow: 0 20px 44px -32px rgba(15, 23, 42, 0.22);
+  }
+
+  @media (min-width: 768px) {
+    .footer-card {
+      border-radius: 2rem;
+      padding: 2.5rem 2.5rem 1.5rem;
+    }
+  }
+
+  :global(html.dark) .footer-card {
+    box-shadow:
+      0 24px 48px -28px rgba(2, 6, 23, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-brand {
+      grid-column: span 2 / span 2;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 0.75fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .footer-brand {
+      grid-column: span 1 / span 1;
+    }
+  }
+
+  .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-slate);
+  }
+
+  .footer-badge-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    flex-shrink: 0;
+  }
+
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-slate);
+    transition: color 150ms ease, transform 150ms ease;
+  }
+
+  .footer-link:hover {
+    color: var(--color-brand);
+    transform: translateX(2px);
+  }
+
+  :global(html.dark) .footer-link:hover {
+    color: #93c5fd;
+  }
+
+  .footer-contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.48rem 0.8rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  }
+
+  .footer-contact-pill:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  :global(html.dark) .footer-contact-pill:hover {
+    color: #93c5fd;
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--color-slate);
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-legal-link {
+    display: inline-block;
+    padding: 0.2rem 0;
+    transition: color 150ms ease;
+  }
+
+  .footer-legal-link:hover {
+    color: var(--color-ink);
+  }
+
+  .footer-replay-btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-brand);
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .footer-replay-btn:hover {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+  }
+
+  :global(html.dark) .footer-replay-btn {
+    color: #93c5fd;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-link,
+    .footer-contact-pill,
+    .footer-legal-link,
+    .footer-replay-btn {
+      transition: none;
+    }
+  }
+</style>
 
 <script>
   document.getElementById('replay-intro')?.addEventListener('click', () => {

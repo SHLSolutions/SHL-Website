@@ -1,14 +1,15 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/bricolage-grotesque";
 
 /* Design tokens. Change colours here, not in components. */
 @theme {
-  --color-paper: #f6f7fb;
+  --color-paper: #e8ebf0;
   --color-surface: #ffffff;
   --color-ink: #0f172a;
-  --color-slate: #3d485f; /* body-secondary text: 8.5:1 on paper */
-  --color-line: #d8dee9;
+  --color-slate: #3d485f; /* body-secondary text: 7.7:1 on pewter paper */
+  --color-line: #cdd5e2;
   --color-brand: #0060e6; /* pure blue matching logo.svg */
   --color-brand-deep: #003bc4;
   --color-brand-soft: #e6f0ff;
@@ -20,6 +21,227 @@
   --font-display: "Bricolage Grotesque Variable", "Noto Sans Devanagari Variable", "Noto Sans Gujarati Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-panel: 1.25rem;
+}
+
+/* Dark mode semantic palette & surface adjustments */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #0b1120;
+  --color-surface: #131c31;
+  --color-ink: #f1f5f9;
+  --color-slate: #94a3b8;
+  --color-line: #24324d;
+  --color-brand: #3b82f6;
+  --color-brand-deep: #2563eb;
+  --color-brand-soft: #172554;
+  --color-cyan: #22d3ee;
+  --color-rose: #fb7185;
+  --color-chat: #064e3b;
+}
+
+html.dark .bg-ink {
+  background-color: #0f172a;
+  border: 1px solid var(--color-line);
+}
+
+html.dark .bg-ink .bg-white {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.dark .bg-white:not(.bg-ink .bg-white) {
+  background-color: var(--color-surface);
+}
+
+html.dark .bg-white\/92 {
+  background-color: rgba(19, 28, 49, 0.92);
+}
+
+html.dark #nav-logo-slot path[fill="#0b1120"] {
+  fill: #f8fafc;
+}
+
+html.dark .hero-stage {
+  background:
+    radial-gradient(62% 55% at 72% 40%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 92% 18%, rgba(244, 63, 94, 0.12), transparent 72%),
+    radial-gradient(45% 45% at 10% 90%, rgba(56, 189, 248, 0.12), transparent 70%),
+    linear-gradient(180deg, #0b1120 0%, #0b1120 86%, var(--color-paper) 100%);
+}
+
+html.dark .hero-h1 {
+  color: #f8fafc;
+}
+
+html.dark .hero-orbits ellipse,
+html.dark .hero-orbits path {
+  stroke: rgba(148, 163, 184, 0.14);
+}
+
+html.dark .hero-eyebrow {
+  background: rgba(19, 28, 49, 0.88);
+  border-color: var(--color-line);
+}
+
+html.dark .hero-play-ring {
+  background: var(--color-surface);
+}
+
+html.dark .hero-card {
+  background: rgba(19, 28, 49, 0.86);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 18px 38px -18px rgba(2, 6, 23, 0.65),
+    0 2px 6px rgba(2, 6, 23, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.dark .hc-arrow {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: var(--color-line);
+}
+
+html.dark .synergy-toast {
+  background: rgba(19, 28, 49, 0.96);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+html.dark .combo-chip {
+  background: rgba(19, 28, 49, 0.88);
+}
+
+html.dark .wc-tag,
+html.dark .syn-pair,
+html.dark .spv-badge,
+html.dark .ext-badge,
+html.dark .ec-live-pill,
+html.dark .text-brand-deep,
+html.dark .combo-chip:hover,
+html.dark .combo-chip.is-active {
+  color: #93c5fd;
+}
+
+html.dark .ext-shell,
+html.dark .spv-shell,
+html.dark .pd-lb-shell {
+  background: rgba(19, 28, 49, 0.98);
+  border-color: var(--color-line);
+}
+
+html.dark .ext-close,
+html.dark .spv-close,
+html.dark .pd-lb-close,
+html.dark .proc-num {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html.dark .pd-widget,
+html.dark .ec-live-pill,
+html.dark .ec-ai-pill {
+  background: rgba(19, 28, 49, 0.92);
+  border-color: var(--color-line);
+}
+
+html.dark .pd-lb-img-wrap {
+  background: #0f172a;
+}
+
+html.dark .eco-card.is-hovered .eco-card-surface {
+  background: color-mix(in srgb, var(--color-brand-soft) 55%, var(--color-surface));
+}
+
+html.dark .ec-launch {
+  background: linear-gradient(145deg, #13203b 0%, #172554 100%);
+}
+
+html.dark .ecl-chip,
+html.dark .ecl-url {
+  background: rgba(15, 23, 42, 0.85);
+  color: #93c5fd;
+}
+
+html.dark .ecl-url {
+  color: #4ade80;
+}
+
+html.dark .ec-wa {
+  background: linear-gradient(145deg, #0b2920 0%, #064e3b 100%);
+}
+
+html.dark .ewa-top {
+  color: #a7f3d0;
+}
+
+html.dark .ewa-in {
+  background: rgba(15, 23, 42, 0.78);
+  color: #f1f5f9;
+}
+
+html.dark .ewa-out {
+  background: #047857;
+  color: #ecfdf5;
+}
+
+html.dark .ewa-pill {
+  background: rgba(15, 23, 42, 0.78);
+  color: #86efac;
+}
+
+/* EcosystemBuilder floating cards & pills adapt to dark theme */
+html.dark .eb-float-card {
+  background: rgba(19, 28, 49, 0.92);
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow:
+    0 18px 34px -18px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.dark .eb-pill-btn {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+html.dark .eb-pill-btn.is-active {
+  background: color-mix(in srgb, var(--fc-accent) 24%, var(--color-surface));
+  color: #ffffff;
+}
+
+html.dark .proc-step-btn:not(.is-active) {
+  background: var(--color-surface);
+}
+
+/* Realistic light device/app mockups keep light-surface ink tokens for readable text */
+html.dark .mini-demo-shell,
+html.dark .eb-screen,
+html.dark .proc-phone,
+html.dark .smk-stage-card,
+html.dark .demo {
+  --color-paper: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-slate: #3d485f;
+  --color-line: #d8dee9;
+  --color-brand: #0060e6;
+  --color-brand-deep: #003bc4;
+  --color-brand-soft: #e6f0ff;
+  --color-chat: #e7f6ee;
+  color: #0f172a;
+}
+
+html.dark .mini-demo-shell .bg-white,
+html.dark .eb-screen .bg-white,
+html.dark .proc-phone .bg-white,
+html.dark .smk-stage-card .bg-white,
+html.dark .demo .bg-white {
+  background-color: #ffffff;
+}
+
+html.dark .mini-demo-shell .text-brand-deep,
+html.dark .eb-screen .text-brand-deep,
+html.dark .proc-phone .text-brand-deep,
+html.dark .smk-stage-card .text-brand-deep {
+  color: #003bc4;
 }
 
 @view-transition {
