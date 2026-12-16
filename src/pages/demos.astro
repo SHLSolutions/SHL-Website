@@ -33,6 +33,10 @@ const liveSites = [
 ];
 
 const demoImages: Record<string, { src: string; alt: string }> = {
+  'pizza-shop': {
+    src: '/images/demos/pizza/hero-poster.webp',
+    alt: 'Neapolitan wood-fired pizza shop demo preview',
+  },
   'dental-clinic': {
     src: '/images/home/work-dental.jpg',
     alt: 'Clinic booking demo preview',
@@ -211,7 +215,7 @@ const demoImages: Record<string, { src: string; alt: string }> = {
       </p>
     </div>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
       {
         projects.map((p, idx) => {
           const thumb = demoImages[p.slug];

@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import '@fontsource/instrument-serif';
+import '@fontsource-variable/plus-jakarta-sans';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  brandName: string;
+  needParam?: string;
+  themeColor?: string;
+}
+
+const {
+  title,
+  description,
+  brandName,
+  needParam = 'Custom websites',
+  themeColor = '#111113',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), site.url).href;
+
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "media-src 'self'",
+  "connect-src 'self' https://api.web3forms.com",
+  "frame-src https://maps.google.com https://www.google.com",
+  "form-action 'self' https://api.web3forms.com",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — {site.name} Live Demo</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content={themeColor} />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+  </head>
+  <body class="min-h-dvh bg-[#111113] text-[#f5f2eb] antialiased selection:bg-[#d94e34] selection:text-white">
+    <div class="border-b border-white/10 bg-[#0b0b0d]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs sm:px-6 sm:text-sm">
+        <p class="flex items-center gap-2 font-semibold text-neutral-300">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          <span>Live pitch demo: <strong class="text-white">{brandName}</strong> · Built by {site.name}</span>
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="/demos" class="font-semibold text-neutral-300 transition-colors hover:text-white">
+            ← All demos
+          </a>
+          <a
+            href={`/contact?need=${encodeURIComponent(needParam)}`}
+            class="inline-flex min-h-8 items-center rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#111113] transition-transform hover:-translate-y-0.5"
+          >
+            Want this for your shop? →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#0b0b0d] py-8 text-center text-xs text-neutral-400">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
+        <p>
+          Fictional sample storefront (<strong class="text-neutral-200">{brandName}</strong>) created by{' '}
+          <a href="/" class="underline decoration-neutral-600 underline-offset-4 hover:text-white">{site.name}</a>.
+        </p>
+        <a href="/contact" class="font-bold text-white hover:underline">
+          Launch a site like this in days →
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

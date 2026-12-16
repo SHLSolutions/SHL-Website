@@ -216,6 +216,18 @@ export type Project = {
 // Live clickable sample demos + space for real client projects as they launch.
 export const projects: Project[] = [
   {
+    slug: 'pizza-shop',
+    client: 'Forno 00 Pizzeria',
+    kind: 'Visual storefront + custom pizza builder',
+    summary:
+      'Full-bleed wood-fired hero showcase, frosted best-seller quick-add cards, categorized pizzas/sides/beverages, interactive custom topping builder, and WhatsApp kitchen checkout.',
+    built: ['Hero video slot', 'Custom topping builder', 'Menu & beverage grid', 'WhatsApp order bag'],
+    result: 'Shop owners see their full storefront live on mobile before you ever talk pricing.',
+    accent: '#d94e34',
+    sample: true,
+    demoHref: '/demos/pizza-shop',
+  },
+  {
     slug: 'dental-clinic',
     client: 'Smile Corner Dental',
     kind: 'Website + WhatsApp bookings',
