@@ -217,7 +217,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'pizza-shop',
-    client: 'Forno 00 Pizzeria',
+    client: 'Napoli Crusto Pizzeria',
     kind: 'Visual storefront + custom pizza builder',
     summary:
       'Full-bleed wood-fired hero showcase, frosted best-seller quick-add cards, categorized pizzas/sides/beverages, interactive custom topping builder, and WhatsApp kitchen checkout.',

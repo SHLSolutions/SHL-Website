@@ -13,8 +13,10 @@ export type MenuItem = {
 export type PizzaSize = {
   id: '10' | '12' | '14';
   label: string;
+  serves: string;
   slices: string;
   basePrice: number;
+  visualScale: number;
 };
 
 export type PizzaSauce = {
@@ -37,7 +39,9 @@ export type PizzaTopping = {
   price: number;
   veg: boolean;
   swatch: string;
-  shape: 'mozzarella' | 'basil' | 'mushroom' | 'olive' | 'tomato' | 'onion' | 'jalapeno' | 'corn' | 'pepperoni' | 'honey';
+  sprite: string;
+  sizePct: number;
+  isOverlay?: boolean;
   pieces: ToppingPiece[];
 };
 
@@ -235,9 +239,9 @@ export const menuItems: MenuItem[] = [
 ];
 
 export const pizzaSizes: PizzaSize[] = [
-  { id: '10', label: '10" Personal', slices: '4 slices', basePrice: 295 },
-  { id: '12', label: '12" Classic', slices: '6 slices', basePrice: 375 },
-  { id: '14', label: '14" Share', slices: '8 slices', basePrice: 465 },
+  { id: '10', label: 'Personal (10")', serves: 'Good for 1', slices: '4 slices', basePrice: 295, visualScale: 0.72 },
+  { id: '12', label: 'Medium (12")', serves: '1–2 people', slices: '6 slices', basePrice: 375, visualScale: 0.86 },
+  { id: '14', label: 'Large (14")', serves: '2–3 people', slices: '8 slices', basePrice: 465, visualScale: 1.02 },
 ];
 
 export const pizzaSauces: PizzaSauce[] = [
@@ -253,14 +257,15 @@ export const customToppings: PizzaTopping[] = [
     price: 65,
     veg: true,
     swatch: '#f6eedc',
-    shape: 'mozzarella',
+    sprite: '/images/demos/pizza/toppings/mozzarella.webp',
+    sizePct: 16,
     pieces: [
-      { x: 34, y: 31, rot: -12, scale: 1.05 },
-      { x: 63, y: 29, rot: 18, scale: 0.95 },
-      { x: 50, y: 48, rot: 6, scale: 1.1 },
-      { x: 30, y: 58, rot: 25, scale: 0.95 },
-      { x: 67, y: 57, rot: -20, scale: 1.0 },
-      { x: 48, y: 71, rot: 12, scale: 0.9 },
+      { x: 35, y: 32, rot: -12, scale: 1.05 },
+      { x: 62, y: 30, rot: 18, scale: 0.95 },
+      { x: 50, y: 48, rot: 6, scale: 1.12 },
+      { x: 31, y: 58, rot: 25, scale: 0.95 },
+      { x: 66, y: 56, rot: -20, scale: 1.0 },
+      { x: 48, y: 70, rot: 12, scale: 0.92 },
     ],
   },
   {
@@ -269,7 +274,8 @@ export const customToppings: PizzaTopping[] = [
     price: 35,
     veg: true,
     swatch: '#3a7d34',
-    shape: 'basil',
+    sprite: '/images/demos/pizza/toppings/basil.webp',
+    sizePct: 11,
     pieces: [
       { x: 42, y: 34, rot: -28, scale: 1 },
       { x: 61, y: 40, rot: 35, scale: 0.95 },
@@ -284,14 +290,15 @@ export const customToppings: PizzaTopping[] = [
     price: 55,
     veg: true,
     swatch: '#9c7b5c',
-    shape: 'mushroom',
+    sprite: '/images/demos/pizza/toppings/mushroom.webp',
+    sizePct: 11,
     pieces: [
-      { x: 38, y: 27, rot: 15, scale: 1 },
-      { x: 56, y: 32, rot: -35, scale: 0.95 },
-      { x: 28, y: 45, rot: 40, scale: 1 },
-      { x: 70, y: 44, rot: -22, scale: 1.05 },
+      { x: 38, y: 28, rot: 15, scale: 1 },
+      { x: 56, y: 33, rot: -35, scale: 0.95 },
+      { x: 29, y: 45, rot: 40, scale: 1 },
+      { x: 69, y: 44, rot: -22, scale: 1.05 },
       { x: 41, y: 63, rot: 28, scale: 0.95 },
-      { x: 58, y: 68, rot: -15, scale: 1 },
+      { x: 58, y: 67, rot: -15, scale: 1 },
     ],
   },
   {
@@ -300,7 +307,8 @@ export const customToppings: PizzaTopping[] = [
     price: 45,
     veg: true,
     swatch: '#262328',
-    shape: 'olive',
+    sprite: '/images/demos/pizza/toppings/olive.webp',
+    sizePct: 6.2,
     pieces: [
       { x: 47, y: 27, rot: 0, scale: 1 },
       { x: 32, y: 39, rot: 12, scale: 0.95 },
@@ -308,7 +316,7 @@ export const customToppings: PizzaTopping[] = [
       { x: 54, y: 51, rot: -15, scale: 1 },
       { x: 36, y: 55, rot: 8, scale: 0.95 },
       { x: 64, y: 61, rot: 19, scale: 1 },
-      { x: 49, y: 73, rot: -5, scale: 0.95 },
+      { x: 49, y: 72, rot: -5, scale: 0.95 },
     ],
   },
   {
@@ -317,7 +325,8 @@ export const customToppings: PizzaTopping[] = [
     price: 50,
     veg: true,
     swatch: '#d94528',
-    shape: 'tomato',
+    sprite: '/images/demos/pizza/toppings/tomato.webp',
+    sizePct: 8.2,
     pieces: [
       { x: 40, y: 30, rot: -20, scale: 1 },
       { x: 60, y: 31, rot: 24, scale: 0.95 },
@@ -332,7 +341,8 @@ export const customToppings: PizzaTopping[] = [
     price: 45,
     veg: true,
     swatch: '#9b5a7a',
-    shape: 'onion',
+    sprite: '/images/demos/pizza/toppings/onion.webp',
+    sizePct: 11.5,
     pieces: [
       { x: 44, y: 36, rot: 22, scale: 1 },
       { x: 58, y: 42, rot: -48, scale: 0.95 },
@@ -347,7 +357,8 @@ export const customToppings: PizzaTopping[] = [
     price: 40,
     veg: true,
     swatch: '#4a8c38',
-    shape: 'jalapeno',
+    sprite: '/images/demos/pizza/toppings/jalapeno.webp',
+    sizePct: 6.8,
     pieces: [
       { x: 51, y: 32, rot: 12, scale: 1 },
       { x: 36, y: 42, rot: -24, scale: 0.95 },
@@ -362,7 +373,8 @@ export const customToppings: PizzaTopping[] = [
     price: 40,
     veg: true,
     swatch: '#f0b832',
-    shape: 'corn',
+    sprite: '/images/demos/pizza/toppings/corn.webp',
+    sizePct: 4.5,
     pieces: [
       { x: 45, y: 29, rot: 18, scale: 1 },
       { x: 33, y: 44, rot: -25, scale: 1 },
@@ -378,7 +390,8 @@ export const customToppings: PizzaTopping[] = [
     price: 95,
     veg: false,
     swatch: '#b83227',
-    shape: 'pepperoni',
+    sprite: '/images/demos/pizza/toppings/pepperoni.webp',
+    sizePct: 10.2,
     pieces: [
       { x: 38, y: 33, rot: 12, scale: 1 },
       { x: 58, y: 31, rot: -15, scale: 0.95 },
@@ -395,7 +408,9 @@ export const customToppings: PizzaTopping[] = [
     price: 45,
     veg: true,
     swatch: '#e08e26',
-    shape: 'honey',
+    sprite: '/images/demos/pizza/toppings/honey-drizzle.webp',
+    sizePct: 100,
+    isOverlay: true,
     pieces: [{ x: 50, y: 50, rot: 0, scale: 1 }],
   },
 ];
