@@ -1,0 +1,363 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+---
+
+<DemoLayout
+  title="Napoli Crusto — Counter Admin POS & 80mm Billing"
+  description="Interactive pizzeria Counter POS, Table QR security manager, Kitchen KOT chime queue, and 80mm thermal receipt printer demo."
+  brandName="Napoli Crusto Pizzeria"
+  needParam="Restaurant POS & QR Ordering"
+  themeColor="#111113"
+>
+  <style is:global>
+    @media print {
+      @page {
+        size: 80mm auto;
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      #receipt-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #receipt-modal-card {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      #thermal-paper-sheet {
+        width: 72mm !important;
+        margin: 0 auto !important;
+        padding: 4mm 3mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+
+  <!-- 1. ADMIN CREDENTIALS LOCK GATE -->
+  <section
+    id="admin-auth-gate"
+    class="flex min-h-[88svh] items-center justify-center px-4 py-12 print:hidden"
+  >
+    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-[#17171c] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-full border border-[#f3e6b3]/40 bg-[#d94e34] font-serif text-lg font-bold text-white">
+          NC
+        </span>
+        <div>
+          <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-amber-300">Staff Only Access</p>
+          <h1 class="font-['Instrument_Serif',Georgia,serif] text-3xl text-white">Counter Admin POS</h1>
+        </div>
+      </div>
+
+      <p class="mt-4 text-xs leading-relaxed text-neutral-300">
+        Only logged-in staff can accept incoming QR/Pickup tickets, fire Kitchen KOTs, move tables, or settle 80mm bills.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        <div>
+          <label for="admin-email-input" class="block text-[0.68rem] font-bold uppercase tracking-wider text-neutral-400">
+            Staff Account
+          </label>
+          <input
+            id="admin-email-input"
+            type="text"
+            value="counter@napolicrusto.in"
+            readonly
+            class="mt-1 w-full rounded-xl border border-white/15 bg-[#111114] px-3.5 py-2.5 text-xs font-semibold text-neutral-200 outline-none"
+          />
+        </div>
+        <div>
+          <label for="admin-pin-input" class="block text-[0.68rem] font-bold uppercase tracking-wider text-neutral-400">
+            Counter PIN (Demo PIN: 1234)
+          </label>
+          <input
+            id="admin-pin-input"
+            type="password"
+            value="1234"
+            placeholder="Enter 4-digit PIN"
+            class="mt-1 w-full rounded-xl border border-white/15 bg-[#111114] px-3.5 py-2.5 text-sm font-bold tracking-widest text-white outline-none focus:border-amber-300"
+          />
+        </div>
+        <p id="admin-auth-error" class="hidden text-xs font-semibold text-red-300"></p>
+        <button
+          type="button"
+          id="admin-unlock-btn"
+          class="flex min-h-11 w-full items-center justify-center rounded-full bg-[#d94e34] px-5 py-2.5 text-sm font-extrabold text-white shadow-lg transition-colors hover:bg-[#c33f27]"
+        >
+          Unlock Counter POS →
+        </button>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-neutral-400">
+        <a href="/demos/pizza-shop/menu" class="hover:text-white">← Back to Customer Menu</a>
+        <span>PBKDF2 + Session Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MAIN COUNTER POS & KITCHEN DASHBOARD -->
+  <div id="admin-dashboard-shell" class="hidden pb-20 print:hidden">
+    <!-- Top POS Bar -->
+    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#111113]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+        <div class="flex items-center gap-3">
+          <a href="/demos/pizza-shop" class="grid h-9 w-9 place-items-center rounded-full border border-[#f3e6b3]/40 bg-[#d94e34] font-serif text-sm font-bold text-white">
+            NC
+          </a>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base font-extrabold tracking-tight text-white">Napoli Crusto · Counter POS</h1>
+              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.65rem] font-extrabold text-emerald-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Live Sync
+              </span>
+            </div>
+            <p class="text-[0.7rem] text-neutral-400">Counter Accept · 8-Table QR Sessions · 80mm Thermal Printer</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="simulate-order-btn"
+            class="min-h-9 rounded-full bg-amber-300 px-3.5 py-1.5 text-xs font-extrabold text-black shadow-md transition-colors hover:bg-amber-200"
+          >
+            + Simulate Table 4 Custom Order
+          </button>
+          <button
+            type="button"
+            id="sound-toggle-btn"
+            class="min-h-9 rounded-full border border-white/20 bg-[#1a1a1f] px-3 py-1.5 text-xs font-bold text-neutral-200 hover:border-white/40"
+          >
+            🔔 Bell: ON
+          </button>
+          <a
+            href="/demos/pizza-shop/menu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-full border border-white/20 bg-[#1a1a1f] px-3 py-1.5 text-xs font-bold text-neutral-200 hover:border-white/45 hover:text-white"
+          >
+            Customer Menu ↗
+          </a>
+          <button
+            type="button"
+            id="reset-demo-btn"
+            class="min-h-9 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-neutral-400 hover:text-white"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            id="admin-lock-btn"
+            class="min-h-9 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-neutral-400 hover:text-white"
+          >
+            Lock
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+      <!-- Live KPI Summary + Tabs -->
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-admin-tab="orders" class="rounded-xl bg-[#d94e34] px-4 py-2 text-xs font-extrabold text-white">
+            Live Queue (<span id="pending-count-badge">0</span>)
+          </button>
+          <button type="button" data-admin-tab="tables" class="rounded-xl border border-white/15 bg-[#19191d] px-4 py-2 text-xs font-bold text-neutral-300">
+            8 Tables &amp; Bills (<span id="occupied-count-badge">0/8</span>)
+          </button>
+          <button type="button" data-admin-tab="qrs" class="rounded-xl border border-white/15 bg-[#19191d] px-4 py-2 text-xs font-bold text-neutral-300">
+            QR Standees &amp; Settings
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#17171c] px-4 py-2 text-xs">
+          <span class="text-neutral-400">Settled Sales:</span>
+          <strong id="today-sales-badge" class="text-sm font-extrabold text-emerald-300">₹0</strong>
+        </div>
+      </div>
+
+      <!-- TAB 1: INCOMING QUEUE & KITCHEN -->
+      <div data-admin-panel="orders" class="mt-6 grid gap-6 lg:grid-cols-2">
+        <section>
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">1. Waiting Counter Accept</h2>
+              <p class="text-xs text-neutral-400">Anti-prank gate: kitchen oven fires only after counter clicks Accept.</p>
+            </div>
+          </div>
+          <div id="pending-orders-list" class="space-y-3"></div>
+        </section>
+
+        <section>
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">2. Oven / Active Kitchen</h2>
+              <p class="text-xs text-neutral-400">Accepted tickets with KOT printed. Tap 80mm Bill when guest asks for check.</p>
+            </div>
+          </div>
+          <div id="active-kitchen-list" class="space-y-3"></div>
+        </section>
+      </div>
+
+      <!-- TAB 2: 8-TABLE FLOOR GRID & SETTLED BILLS -->
+      <div data-admin-panel="tables" class="mt-6 hidden space-y-8">
+        <section>
+          <div class="mb-3">
+            <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">8-Table Floor Plan</h2>
+            <p class="text-xs text-neutral-400">
+              Clicking <strong class="text-emerald-300">Done · UPI / Cash</strong> closes the running bill and expires that table&apos;s QR session URL immediately.
+            </p>
+          </div>
+          <div id="tables-floor-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </section>
+
+        <section>
+          <h3 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">Recent Settled 80mm Bills</h3>
+          <div id="settled-history-list" class="mt-3 space-y-2"></div>
+        </section>
+      </div>
+
+      <!-- TAB 3: OPAQUE TABLE QRs & STORE TOGGLES -->
+      <div data-admin-panel="qrs" class="mt-6 hidden space-y-8">
+        <section class="rounded-3xl border border-white/12 bg-[#17171c] p-5 sm:p-6">
+          <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">Ordering Modes &amp; Anti-Spam Controls</h2>
+          <p class="mt-1 text-xs text-neutral-400">
+            Changes sync immediately to the Customer Order Drawer. Toggle Home Delivery ON to test delivery fields.
+          </p>
+
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] p-3.5 text-xs">
+              <span>
+                <strong class="block text-white">Dine-In (Table QR)</strong>
+                <span class="text-neutral-400">Opaque tokens + session expiry</span>
+              </span>
+              <input id="setting-dinein" type="checkbox" class="h-4 w-4 accent-[#d94e34]" />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] p-3.5 text-xs">
+              <span>
+                <strong class="block text-white">Self-Pickup</strong>
+                <span class="text-neutral-400">Takeaway counter ordering</span>
+              </span>
+              <input id="setting-pickup" type="checkbox" class="h-4 w-4 accent-[#d94e34]" />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-amber-300/25 bg-[#111114] p-3.5 text-xs">
+              <span>
+                <strong class="block text-amber-200">Home Delivery (Optional)</strong>
+                <span class="text-neutral-400">Off by default until shop wants it</span>
+              </span>
+              <input id="setting-delivery" type="checkbox" class="h-4 w-4 accent-amber-300" />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] p-3.5 text-xs">
+              <span>
+                <strong class="block text-white">Pickup Phone OTP Check</strong>
+                <span class="text-neutral-400">Stops fake home orders</span>
+              </span>
+              <input id="setting-otp" type="checkbox" class="h-4 w-4 accent-[#d94e34]" />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] p-3.5 text-xs">
+              <span>
+                <strong class="block text-white">Strict &quot;Open Table First&quot;</strong>
+                <span class="text-neutral-400">Reject QR scan until staff opens table</span>
+              </span>
+              <input id="setting-strict-table" type="checkbox" class="h-4 w-4 accent-[#d94e34]" />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] p-3.5 text-xs">
+              <span>
+                <strong class="block text-white">Add 5% GST Extra</strong>
+                <span class="text-neutral-400">Off = tax-inclusive menu prices (₹0 extra)</span>
+              </span>
+              <input id="setting-gst-extra" type="checkbox" class="h-4 w-4 accent-[#d94e34]" />
+            </label>
+
+            <div class="rounded-2xl border border-white/10 bg-[#111114] p-3.5 text-xs">
+              <label for="setting-upi-id" class="block font-bold text-white">Dynamic Bill UPI ID</label>
+              <input
+                id="setting-upi-id"
+                type="text"
+                class="mt-1.5 w-full rounded-lg border border-white/15 bg-[#1a1a1f] px-2.5 py-1.5 text-xs text-amber-200 outline-none focus:border-amber-300"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="mb-3">
+            <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">8 Opaque Table QR Standees</h2>
+            <p class="text-xs text-neutral-400">
+              Notice every table uses a non-guessable token (<code class="text-amber-300">?t=nc-4k9n1c</code> instead of <code class="text-neutral-400">?table=4</code>). On scan, the menu strips the query param and binds a temporary table session.
+            </p>
+          </div>
+          <div id="qr-standees-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 80MM THERMAL BILL & KITCHEN KOT MODAL -->
+  <div
+    id="receipt-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-label="80mm Thermal Bill and KOT Preview"
+  >
+    <div id="receipt-modal-card" class="w-full max-w-md rounded-3xl border border-white/15 bg-[#18181d] p-5 shadow-2xl">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 print:hidden">
+        <div class="flex gap-1.5">
+          <button type="button" id="receipt-mode-bill" class="rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-black">
+            80mm Bill
+          </button>
+          <button type="button" id="receipt-mode-kot" class="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-bold text-neutral-300">
+            Kitchen KOT
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            id="receipt-print-btn"
+            class="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-extrabold text-[#071912] hover:bg-emerald-400"
+          >
+            🖨️ Print 80mm
+          </button>
+          <button
+            type="button"
+            id="receipt-close-btn"
+            class="grid h-8 w-8 place-items-center rounded-lg border border-white/20 text-sm text-neutral-300 hover:text-white"
+            aria-label="Close receipt preview"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Actual 80mm Paper Strip (72mm printable width) -->
+      <div class="flex justify-center overflow-y-auto">
+        <div
+          id="thermal-paper-sheet"
+          class="w-[302px] rounded-sm bg-[#fcfbf7] px-4 py-5 font-mono text-black shadow-2xl"
+        ></div>
+      </div>
+    </div>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initNapoliAdmin } from '../../../scripts/napoli-admin';
+
+  initNapoliAdmin();
+</script>

@@ -1,0 +1,506 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import NapoliChrome from '../../../components/demos/NapoliChrome.astro';
+import { heroBestSellers, menuItems } from '../../../data/pizza-demo';
+
+const pizzas = menuItems.filter((i) => i.category === 'pizza');
+const pastas = menuItems.filter((i) => i.category === 'pasta');
+const sides = menuItems.filter((i) => i.category === 'side');
+const beverages = menuItems.filter((i) => i.category === 'beverage');
+const desserts = menuItems.filter((i) => i.category === 'dessert');
+
+const secondarySections = [
+  {
+    id: 'menu-pasta',
+    headingId: 'pasta-h',
+    category: 'pasta',
+    eyebrow: 'Fresh Pasta & Cast-Iron Bakes',
+    title: 'Artisan Pasta',
+    items: pastas,
+  },
+  {
+    id: 'menu-sides',
+    headingId: 'sides-h',
+    category: 'side',
+    eyebrow: 'Oven-Fresh Shareables',
+    title: 'Garlic Bread & Knots',
+    items: sides,
+  },
+  {
+    id: 'menu-beverages',
+    headingId: 'beverages-h',
+    category: 'beverage',
+    eyebrow: 'Zero-Proof Spritzes & Cold Brew',
+    title: 'Craft Beverages',
+    items: beverages,
+  },
+  {
+    id: 'menu-desserts',
+    headingId: 'desserts-h',
+    category: 'dessert',
+    eyebrow: 'Dolci · Sweet Finish',
+    title: 'Italian Desserts',
+    items: desserts,
+  },
+];
+---
+
+<DemoLayout
+  title="Menu — Napoli Crusto Pizzeria"
+  description="Browse wood-fired Neapolitan pizzas, garlic knots, baked pastas, and craft spritzes at Napoli Crusto Pizzeria."
+  brandName="Napoli Crusto Pizzeria"
+  needParam="Custom websites"
+  themeColor="#111113"
+>
+  <NapoliChrome activeNav="menu" />
+
+  <!-- Page Intro & Sticky Filter Bar -->
+  <section class="border-b border-white/10 bg-[#151518] pb-7 pt-10 sm:pb-9 sm:pt-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="text-[0.7rem] font-extrabold uppercase tracking-[0.22em] text-[#f3e6b3]/80">
+            La Carta · Order Online
+          </p>
+          <h1 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-5xl font-normal leading-none text-white sm:text-6xl">
+            Wood-Fired Menu
+          </h1>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-neutral-400">
+          48-hour fermented dough, cast-iron baked pasta, and house spritzes—tap any dish to build your WhatsApp kitchen ticket.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0" id="menu-filter-bar">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-pill min-h-9 shrink-0 rounded-full border border-white bg-white px-4 py-1.5 text-xs font-extrabold text-[#111113] transition-colors"
+          >
+            Everything ({menuItems.length})
+          </button>
+          <button
+            type="button"
+            data-filter="pizza"
+            class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
+          >
+            Wood-Fired Pizzas ({pizzas.length})
+          </button>
+          <button
+            type="button"
+            data-filter="pasta"
+            class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
+          >
+            Pasta ({pastas.length})
+          </button>
+          <button
+            type="button"
+            data-filter="side"
+            class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
+          >
+            Oven Sides ({sides.length})
+          </button>
+          <button
+            type="button"
+            data-filter="beverage"
+            class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
+          >
+            Beverages ({beverages.length})
+          </button>
+          <button
+            type="button"
+            data-filter="dessert"
+            class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
+          >
+            Desserts ({desserts.length})
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div
+            class="inline-flex items-center rounded-full border border-white/15 bg-neutral-900/85 p-1"
+            role="group"
+            aria-label="Dietary preference"
+            id="diet-filter-bar"
+          >
+            <button
+              type="button"
+              data-diet="all"
+              class="diet-pill rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#111113] transition-colors"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-diet="veg"
+              class="diet-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-neutral-300 transition-colors hover:text-white"
+            >
+              <span class="grid h-3.5 w-3.5 place-items-center rounded-[3px] border border-emerald-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </span>
+              <span>Veg</span>
+            </button>
+            <button
+              type="button"
+              data-diet="non-veg"
+              class="diet-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-neutral-300 transition-colors hover:text-white"
+            >
+              <span class="grid h-3.5 w-3.5 place-items-center rounded-[3px] border border-rose-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-rose-400" />
+              </span>
+              <span>Non-Veg</span>
+            </button>
+          </div>
+
+          <a
+            href="/demos/pizza-shop/custom"
+            class="shrink-0 rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold text-amber-200 transition-colors hover:bg-amber-400/20"
+          >
+            ✨ Custom Pizza Builder →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL MENU -->
+  <div class="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 md:py-14">
+    <!-- Most Ordered Tonight -->
+    <section id="best-sellers" data-menu-section="all-only" class="scroll-mt-24" aria-labelledby="best-sellers-h">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <p id="best-sellers-h" class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3e6b3]">
+          Most Ordered Tonight · Quick Add
+        </p>
+        <span class="text-xs font-semibold text-neutral-400">Top pizzas, sides &amp; house beverages</span>
+      </div>
+
+      <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          heroBestSellers.map((item) => (
+            <article
+              data-diet-card
+              data-veg={item.veg ? 'true' : 'false'}
+              class="group flex flex-col justify-between rounded-2xl border border-white/12 bg-neutral-800/72 p-3.5 shadow-xl backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-neutral-800/88"
+            >
+              <div class="flex items-center gap-3.5">
+                <img
+                  src={item.img}
+                  alt={item.name}
+                  width="160"
+                  height="120"
+                  loading="eager"
+                  class="h-18 w-20 shrink-0 rounded-xl border border-white/10 object-cover"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class:list={[
+                        'grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[3px] border',
+                        item.veg ? 'border-emerald-400' : 'border-rose-400',
+                      ]}
+                      title={item.veg ? 'Veg' : 'Non-Veg'}
+                    >
+                      <span class:list={['h-1.5 w-1.5 rounded-full', item.veg ? 'bg-emerald-400' : 'bg-rose-400']} />
+                    </span>
+                    <span class="inline-block truncate rounded-full bg-white/10 px-2 py-0.5 text-[0.65rem] font-bold text-amber-200">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h2 class="mt-1 truncate text-base font-extrabold text-white">{item.name}</h2>
+                  <p class="truncate text-xs text-neutral-300">{item.subtitle}</p>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
+                <div>
+                  <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-neutral-400">
+                    {item.categoryLabel}
+                  </span>
+                  <p class="text-sm font-extrabold text-white">₹{item.price}</p>
+                </div>
+                <button
+                  type="button"
+                  data-add-item
+                  data-id={item.id}
+                  data-name={item.name}
+                  data-price={item.price}
+                  class="min-h-9 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#d94e34] hover:border-[#d94e34]"
+                >
+                  + Add
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Wood-Fired Pizzas -->
+    <section id="menu-pizzas" data-menu-section="pizza" class="scroll-mt-24" aria-labelledby="pizzas-h">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e86a4e]">12-Inch Neapolitan · 6 Slices</p>
+          <h2 id="pizzas-h" class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
+            Wood-Fired Pizzas
+          </h2>
+        </div>
+        <a href="/demos/pizza-shop/custom" class="text-sm font-bold text-amber-200 hover:underline">
+          Or build your own custom pie →
+        </a>
+      </div>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          pizzas.map((item) => (
+            <article
+              data-diet-card
+              data-veg={item.veg ? 'true' : 'false'}
+              class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+                {item.img && (
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                )}
+                {item.tag && (
+                  <span class="absolute left-3.5 top-3.5 rounded-full bg-[#111113]/85 px-3 py-1 text-[0.7rem] font-extrabold text-amber-200 backdrop-blur-xs">
+                    {item.tag}
+                  </span>
+                )}
+                <span
+                  class:list={[
+                    'absolute right-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border bg-[#111113]/90 px-2.5 py-1 text-[0.68rem] font-extrabold backdrop-blur-xs',
+                    item.veg ? 'border-emerald-400/55 text-emerald-300' : 'border-rose-400/55 text-rose-300',
+                  ]}
+                >
+                  <span class:list={['grid h-3.5 w-3.5 place-items-center rounded-[3px] border', item.veg ? 'border-emerald-400' : 'border-rose-400']}>
+                    <span class:list={['h-1.5 w-1.5 rounded-full', item.veg ? 'bg-emerald-400' : 'bg-rose-400']} />
+                  </span>
+                  <span>{item.veg ? 'Veg' : 'Non-Veg'}</span>
+                </span>
+              </div>
+
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-xl font-extrabold text-white">{item.name}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-300">{item.desc}</p>
+                <div class="mt-auto flex items-center justify-between gap-4 pt-5">
+                  <span class="text-lg font-extrabold text-white">₹{item.price}</span>
+                  <button
+                    type="button"
+                    data-add-item
+                    data-id={item.id}
+                    data-name={item.name}
+                    data-price={item.price}
+                    class="min-h-10 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#111113] transition-colors hover:bg-[#d94e34] hover:text-white"
+                  >
+                    + Add to Order
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+
+        <article class="flex flex-col justify-between overflow-hidden rounded-3xl border border-dashed border-amber-400/45 bg-gradient-to-br from-[#231d19] to-[#17171a] p-6">
+          <div>
+            <span class="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-extrabold text-amber-200">
+              Interactive Builder
+            </span>
+            <h3 class="mt-4 font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
+              Custom Neapolitan Pizza
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-neutral-300">
+              Pick Personal, Medium, or Large, switch base sauces, and drop toppings onto our 34° plate live.
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              href="/demos/pizza-shop/custom"
+              class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#d94e34] px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-[#c24129]"
+            >
+              Open Custom Builder →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pasta, Oven Sides, Beverages, and Desserts -->
+    {
+      secondarySections.map((sec) => (
+        <section id={sec.id} data-menu-section={sec.category} class="scroll-mt-24" aria-labelledby={sec.headingId}>
+          <div class="border-b border-white/10 pb-4">
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e86a4e]">{sec.eyebrow}</p>
+            <h2 id={sec.headingId} class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
+              {sec.title}
+            </h2>
+          </div>
+
+          <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              sec.items.map((item) => (
+                <article
+                  data-diet-card
+                  data-veg={item.veg ? 'true' : 'false'}
+                  class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+                >
+                  <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+                    {
+                      item.img ? (
+                        <img
+                          src={item.img}
+                          alt={item.alt}
+                          width="640"
+                          height="480"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#231d19] via-[#17171a] to-[#111113] p-6 text-center">
+                          <svg
+                            width="56"
+                            height="56"
+                            viewBox="0 0 64 64"
+                            fill="none"
+                            class="text-amber-300/85"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M20 18h24l-3 34a4 4 0 0 1-4 3.5H27A4 4 0 0 1 23 52l-3-34Z"
+                              stroke="currentColor"
+                              stroke-width="2.4"
+                              stroke-linejoin="round"
+                            />
+                            <path d="M21 29h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                            <path d="M38 18l5-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                            <circle cx="30" cy="40" r="3" fill="currentColor" opacity="0.45" />
+                            <circle cx="36" cy="46" r="2.2" fill="currentColor" opacity="0.6" />
+                          </svg>
+                          <span class="mt-2.5 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-neutral-400">
+                            House Bar · Made Fresh
+                          </span>
+                        </div>
+                      )
+                    }
+                    {item.tag && (
+                      <span class="absolute left-3 top-3 rounded-full bg-[#111113]/85 px-2.5 py-1 text-[0.68rem] font-extrabold text-amber-200 backdrop-blur-xs">
+                        {item.tag}
+                      </span>
+                    )}
+                    <span
+                      class:list={[
+                        'absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border bg-[#111113]/90 px-2 py-0.5 text-[0.65rem] font-extrabold backdrop-blur-xs',
+                        item.veg ? 'border-emerald-400/55 text-emerald-300' : 'border-rose-400/55 text-rose-300',
+                      ]}
+                    >
+                      <span class:list={['h-1.5 w-1.5 rounded-full', item.veg ? 'bg-emerald-400' : 'bg-rose-400']} />
+                      <span>{item.veg ? 'Veg' : 'Non-Veg'}</span>
+                    </span>
+                  </div>
+
+                  <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-lg font-extrabold text-white">{item.name}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-neutral-300">{item.desc}</p>
+                    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+                      <span class="text-base font-extrabold text-white">₹{item.price}</span>
+                      <button
+                        type="button"
+                        data-add-item
+                        data-id={item.id}
+                        data-name={item.name}
+                        data-price={item.price}
+                        class="min-h-9 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#d94e34] hover:border-[#d94e34]"
+                      >
+                        + Add
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</DemoLayout>
+
+<script>
+  import { initNapoliChrome } from '../../../scripts/napoli-cart';
+
+  initNapoliChrome();
+
+  const filterPills = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+  const dietPills = document.querySelectorAll<HTMLButtonElement>('.diet-pill');
+  const menuSections = document.querySelectorAll<HTMLElement>('[data-menu-section]');
+  let activeCategory = 'all';
+  let activeDiet = 'all';
+
+  function applyMenuFilters() {
+    menuSections.forEach((sec) => {
+      const cat = sec.getAttribute('data-menu-section');
+      const catMatches =
+        cat === 'all-only' ? activeCategory === 'all' : activeCategory === 'all' || cat === activeCategory;
+
+      if (!catMatches) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      const cards = sec.querySelectorAll<HTMLElement>('[data-diet-card]');
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const isVeg = card.dataset.veg === 'true';
+        const show =
+          activeDiet === 'all' ||
+          (activeDiet === 'veg' && isVeg) ||
+          (activeDiet === 'non-veg' && !isVeg);
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      const hasCustomShortcut = sec.id === 'menu-pizzas' && activeDiet === 'non-veg';
+      sec.classList.toggle('hidden', cards.length > 0 && visibleCount === 0 && !hasCustomShortcut);
+    });
+  }
+
+  filterPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.filter || 'all';
+      filterPills.forEach((p) => {
+        const active = p === btn;
+        p.classList.toggle('bg-white', active);
+        p.classList.toggle('text-[#111113]', active);
+        p.classList.toggle('border-white', active);
+        p.classList.toggle('bg-neutral-800/80', !active);
+        p.classList.toggle('text-neutral-200', !active);
+        p.classList.toggle('border-white/15', !active);
+      });
+      applyMenuFilters();
+    });
+  });
+
+  dietPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDiet = btn.dataset.diet || 'all';
+      dietPills.forEach((p) => {
+        const active = p === btn;
+        p.classList.toggle('bg-white', active);
+        p.classList.toggle('text-[#111113]', active);
+        p.classList.toggle('font-extrabold', active);
+        p.classList.toggle('text-neutral-300', !active);
+        p.classList.toggle('font-bold', !active);
+      });
+      applyMenuFilters();
+    });
+  });
+</script>

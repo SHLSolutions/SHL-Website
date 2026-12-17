@@ -1,0 +1,574 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import NapoliChrome from '../../../components/demos/NapoliChrome.astro';
+import { pizzaSizes, pizzaSauces, customToppings } from '../../../data/pizza-demo';
+---
+
+<DemoLayout
+  title="Build Your Custom Pizza — Napoli Crusto Pizzeria"
+  description="Interactive custom wood-fired Neapolitan pizza builder with Personal, Medium, and Large sizes, base sauces, and drop-in toppings."
+  brandName="Napoli Crusto Pizzeria"
+  needParam="Custom websites"
+  themeColor="#111113"
+>
+  <NapoliChrome activeNav="custom" />
+
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14">
+    <section
+      id="custom-pizza"
+      aria-labelledby="custom-h"
+      class="overflow-hidden rounded-[2rem] border border-white/12 bg-gradient-to-br from-[#1b1b1f] via-[#151518] to-[#1f1916] p-5 sm:p-8 lg:p-11"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
+            Interactive Kitchen · Live Preview
+          </p>
+          <h1 id="custom-h" class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
+            Build Your Custom Pizza
+          </h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="/demos/pizza-shop/menu"
+            class="text-xs font-bold text-neutral-300 underline-offset-4 hover:text-white hover:underline"
+          >
+            ← Back to Menu
+          </a>
+          <button
+            type="button"
+            id="custom-reset-btn"
+            class="min-h-9 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Clear Toppings
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+        <!-- Left: 34-degree Dining Angle White Plate + Scaling Pizza + Foreshortened Toppings -->
+        <div class="lg:sticky lg:top-24">
+          <div class="relative mx-auto aspect-[90/76] w-full max-w-[490px] overflow-hidden rounded-3xl border border-white/10 bg-[#1c1d20] shadow-2xl">
+            <img
+              src="/images/demos/pizza/plate-angled.webp"
+              alt=""
+              width="900"
+              height="760"
+              loading="eager"
+              decoding="async"
+              class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+              aria-hidden="true"
+            />
+
+            <div
+              id="custom-pizza-stage-scaler"
+              class="pizza-stage-scaler relative h-full w-full origin-center transition-transform duration-300 ease-out"
+              style="transform: scale(0.86); filter: drop-shadow(0 12px 16px rgba(18, 10, 6, 0.45));"
+            >
+              <img
+                src="/images/demos/pizza/custom-base-angled.webp"
+                alt="Angled wood-fired Neapolitan pizza dough base with tomato sauce and blistered crust"
+                width="900"
+                height="760"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full select-none object-contain"
+              />
+
+              <div
+                id="custom-sauce-overlay"
+                class="pointer-events-none absolute inset-x-[23%] top-[24%] bottom-[22%] rounded-full opacity-0 transition-opacity duration-300"
+                aria-hidden="true"
+              ></div>
+
+              <div id="custom-pizza-layers" class="pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="mx-auto mt-3 flex max-w-[490px] items-center justify-between rounded-2xl border border-white/12 bg-[#111113]/90 px-4 py-2.5 text-xs">
+            <span id="custom-stage-summary" class="font-bold text-neutral-200">
+              Medium (12") · 1–2 people · San Marzano Red
+            </span>
+            <span id="custom-topping-counter" class="shrink-0 font-extrabold text-amber-300">
+              2 toppings
+            </span>
+          </div>
+          <p class="mt-2.5 text-center text-xs text-neutral-400">
+            Switch sizes to see the pie grow on the plate, and tap toppings to drop them on.
+          </p>
+        </div>
+
+        <!-- Right: Size, Sauce & Circular Toppings -->
+        <div class="space-y-7">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-400">1. Pick Size &amp; Serves</p>
+            <div class="mt-3 grid grid-cols-3 gap-2.5" id="custom-size-group">
+              {
+                pizzaSizes.map((s) => (
+                  <button
+                    type="button"
+                    data-size-id={s.id}
+                    data-size-label={s.label}
+                    data-size-serves={s.serves}
+                    data-size-price={s.basePrice}
+                    data-size-scale={s.visualScale}
+                    class:list={[
+                      'size-pill flex flex-col items-start rounded-2xl border p-3 text-left transition-all',
+                      s.id === '12'
+                        ? 'border-[#d94e34] bg-[#d94e34]/15 text-white'
+                        : 'border-white/12 bg-white/5 text-neutral-300 hover:border-white/30',
+                    ]}
+                  >
+                    <span class="text-sm font-extrabold">{s.label}</span>
+                    <span class="mt-0.5 text-[0.72rem] font-bold text-amber-200">{s.serves}</span>
+                    <span class="mt-0.5 text-[0.68rem] text-neutral-400">{s.slices} · ₹{s.basePrice}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-400">2. Base Sauce</p>
+            <div class="mt-3 grid gap-2.5 sm:grid-cols-3" id="custom-sauce-group">
+              {
+                pizzaSauces.map((sauce) => (
+                  <button
+                    type="button"
+                    data-sauce-id={sauce.id}
+                    data-sauce-label={sauce.label}
+                    data-sauce-price={sauce.price}
+                    class:list={[
+                      'sauce-pill flex flex-col items-start rounded-2xl border p-3 text-left transition-all',
+                      sauce.id === 'red'
+                        ? 'border-amber-300/70 bg-amber-300/12 text-white'
+                        : 'border-white/12 bg-white/5 text-neutral-300 hover:border-white/30',
+                    ]}
+                  >
+                    <span class="text-sm font-extrabold">{sauce.label}</span>
+                    <span class="mt-0.5 text-[0.7rem] text-neutral-400">
+                      {sauce.note} {sauce.price > 0 ? `(+₹${sauce.price})` : '(Included)'}
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-400">
+                3. Tap Toppings to Drop on Pie
+              </p>
+              <div
+                class="inline-flex items-center rounded-full border border-white/15 bg-neutral-900/85 p-0.5"
+                role="group"
+                aria-label="Custom topping dietary mode"
+                id="custom-diet-bar"
+              >
+                <button
+                  type="button"
+                  data-custom-diet="all"
+                  class="custom-diet-pill rounded-full bg-white px-2.5 py-1 text-[0.68rem] font-extrabold text-[#111113] transition-colors"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  data-custom-diet="veg"
+                  class="custom-diet-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.68rem] font-bold text-neutral-300 transition-colors hover:text-white"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span>Veg Only</span>
+                </button>
+                <button
+                  type="button"
+                  data-custom-diet="non-veg"
+                  class="custom-diet-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.68rem] font-bold text-neutral-300 transition-colors hover:text-white"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                  <span>Non-Veg</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-4 gap-x-2.5 gap-y-4 sm:grid-cols-5" id="custom-topping-pills">
+              {
+                customToppings.map((t) => {
+                  const defaultOn = t.id === 'mozzarella' || t.id === 'basil';
+                  return (
+                    <button
+                      type="button"
+                      data-topping-id={t.id}
+                      data-topping-veg={t.veg ? 'true' : 'false'}
+                      aria-pressed={defaultOn ? 'true' : 'false'}
+                      class:list={[
+                        'topping-pill group flex flex-col items-center text-center transition-transform active:scale-95',
+                        defaultOn ? 'is-active' : '',
+                      ]}
+                    >
+                      <span
+                        data-topping-disc
+                        class:list={[
+                          'relative grid h-16 w-16 place-items-center rounded-full border p-2 transition-all duration-200 sm:h-[4.25rem] sm:w-[4.25rem]',
+                          defaultOn
+                            ? 'border-[#d94e34] bg-[#2a1c19] ring-2 ring-[#d94e34]/45 shadow-lg shadow-[#d94e34]/15'
+                            : 'border-white/15 bg-[#1b1f27] group-hover:border-white/35 group-hover:bg-[#222731]',
+                        ]}
+                      >
+                        <img
+                          src={t.sprite}
+                          alt=""
+                          width="56"
+                          height="56"
+                          loading="lazy"
+                          decoding="async"
+                          class:list={[
+                            'pointer-events-none select-none object-contain transition-transform duration-200 group-hover:scale-110',
+                            t.isOverlay ? 'h-12 w-12 scale-125' : 'h-11 w-11',
+                          ]}
+                        />
+                        <span
+                          data-topping-badge
+                          class:list={[
+                            'absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-[#d94e34] text-[0.65rem] font-extrabold text-white shadow-md transition-transform duration-150',
+                            defaultOn ? 'scale-100' : 'scale-0',
+                          ]}
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                      </span>
+                      <span class="mt-1.5 inline-flex items-center gap-1 text-[0.72rem] font-bold leading-tight text-neutral-100">
+                        <span
+                          class:list={[
+                            'inline-block h-1.5 w-1.5 shrink-0 rounded-full',
+                            t.veg ? 'bg-emerald-400' : 'bg-rose-400',
+                          ]}
+                          title={t.veg ? 'Veg' : 'Non-Veg'}
+                        />
+                        <span>{t.label}</span>
+                      </span>
+                      <span class="mt-0.5 text-[0.65rem] font-semibold text-neutral-400">+₹{t.price}</span>
+                    </button>
+                  );
+                })
+              }
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#111113]/90 p-4 sm:p-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">Custom Pie Total</p>
+              <p id="custom-total-price" class="mt-0.5 text-2xl font-extrabold text-white">₹475</p>
+            </div>
+            <button
+              type="button"
+              id="add-custom-pizza-btn"
+              class="min-h-12 flex-1 rounded-full bg-[#d94e34] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#d94e34]/20 transition-all hover:bg-[#c24129] sm:flex-initial"
+            >
+              Add Custom Pizza to Order →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</DemoLayout>
+
+<style>
+  @keyframes toppingDropIn {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) translateY(-230px) scale(1.48);
+    }
+    74% {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(5px) scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(0) scale(1);
+    }
+  }
+
+  @keyframes honeyReveal {
+    0% {
+      opacity: 0;
+      transform: translateY(-160px) scale(1.16);
+    }
+    75% {
+      opacity: 0.96;
+      transform: translateY(3px) scale(0.98);
+    }
+    100% {
+      opacity: 0.92;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .topping-piece-enter {
+      animation: toppingDropIn 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .honey-layer-enter {
+      animation: honeyReveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+</style>
+
+<script>
+  import { customToppings } from '../../../data/pizza-demo';
+  import { initNapoliChrome } from '../../../scripts/napoli-cart';
+
+  const { addItem } = initNapoliChrome();
+
+  const stageScaler = document.getElementById('custom-pizza-stage-scaler');
+  const layersRoot = document.getElementById('custom-pizza-layers');
+  const sauceOverlay = document.getElementById('custom-sauce-overlay');
+  const totalEl = document.getElementById('custom-total-price');
+  const stageSummaryEl = document.getElementById('custom-stage-summary');
+  const counterEl = document.getElementById('custom-topping-counter');
+
+  const state = {
+    sizeId: '12',
+    sizeLabel: 'Medium (12")',
+    sizeServes: '1–2 people',
+    sizePrice: 375,
+    sizeScale: 0.86,
+    sauceId: 'red',
+    sauceLabel: 'San Marzano Red',
+    saucePrice: 0,
+    toppings: new Set<string>(['mozzarella', 'basil']),
+  };
+
+  function renderToppingLayer(toppingId: string, animate: boolean) {
+    if (!layersRoot) return;
+    const t = customToppings.find((x) => x.id === toppingId);
+    if (!t) return;
+
+    const existing = layersRoot.querySelector(`[data-layer-id="${toppingId}"]`);
+    if (existing) existing.remove();
+    if (!state.toppings.has(toppingId)) return;
+
+    const layer = document.createElement('div');
+    layer.setAttribute('data-layer-id', toppingId);
+    layer.className = 'absolute inset-0 pointer-events-none';
+
+    if (t.isOverlay) {
+      const img = document.createElement('img');
+      img.src = t.sprite;
+      img.alt = '';
+      img.draggable = false;
+      img.className = `h-full w-full select-none object-contain ${animate ? 'honey-layer-enter' : ''}`;
+      img.style.transform = 'scale(0.88, 0.72) translateY(1%)';
+      layer.appendChild(img);
+    } else {
+      t.pieces.forEach((p, idx) => {
+        const v = p.y / 100;
+        const mappedX = 50 + (p.x - 50) * (0.90 + 0.14 * v);
+        const y900 = 50 + (p.y - 50) * 0.74 + 1;
+        const mappedY = ((y900 - 7.778) / 84.444) * 100;
+
+        const holder = document.createElement('div');
+        holder.className = `absolute select-none ${animate ? 'topping-piece-enter' : ''}`;
+        holder.style.left = `${mappedX}%`;
+        holder.style.top = `${mappedY}%`;
+        holder.style.width = `${t.sizePct}%`;
+        holder.style.transform = 'translate(-50%, -50%)';
+        if (animate) {
+          holder.style.animationDelay = `${idx * 36}ms`;
+        }
+        const img = document.createElement('img');
+        img.src = t.sprite;
+        img.alt = '';
+        img.draggable = false;
+        img.className = 'block h-auto w-full select-none';
+        img.style.transform = `scaleY(0.76) rotate(${p.rot}deg) scale(${p.scale || 1})`;
+        holder.appendChild(img);
+        layer.appendChild(holder);
+      });
+    }
+
+    layersRoot.appendChild(layer);
+  }
+
+  function updateCustomSummary() {
+    let price = state.sizePrice + state.saucePrice;
+    for (const id of state.toppings) {
+      const t = customToppings.find((x) => x.id === id);
+      if (t) price += t.price;
+    }
+    if (totalEl) totalEl.textContent = `₹${price}`;
+    if (stageSummaryEl) stageSummaryEl.textContent = `${state.sizeLabel} · ${state.sizeServes} · ${state.sauceLabel}`;
+    if (counterEl) {
+      const count = state.toppings.size;
+      counterEl.textContent = count === 1 ? '1 topping' : `${count} toppings`;
+    }
+    if (stageScaler) {
+      stageScaler.style.transform = `scale(${state.sizeScale})`;
+    }
+
+    if (sauceOverlay) {
+      if (state.sauceId === 'white') {
+        sauceOverlay.style.background =
+          'radial-gradient(circle, rgba(247,239,220,0.88) 45%, rgba(235,222,193,0.68) 78%, transparent 100%)';
+        sauceOverlay.style.opacity = '1';
+      } else if (state.sauceId === 'pesto') {
+        sauceOverlay.style.background =
+          'radial-gradient(circle, rgba(58,118,46,0.78) 42%, rgba(44,96,35,0.62) 76%, transparent 100%)';
+        sauceOverlay.style.opacity = '1';
+      } else {
+        sauceOverlay.style.opacity = '0';
+      }
+    }
+  }
+
+  for (const id of state.toppings) {
+    renderToppingLayer(id, false);
+  }
+  updateCustomSummary();
+
+  document.querySelectorAll<HTMLButtonElement>('.size-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.sizeId = btn.dataset.sizeId || '12';
+      state.sizeLabel = btn.dataset.sizeLabel || 'Medium (12")';
+      state.sizeServes = btn.dataset.sizeServes || '1–2 people';
+      state.sizePrice = Number(btn.dataset.sizePrice || 375);
+      state.sizeScale = Number(btn.dataset.sizeScale || 0.86);
+
+      document.querySelectorAll<HTMLButtonElement>('.size-pill').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-[#d94e34]', active);
+        b.classList.toggle('bg-[#d94e34]/15', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-white/12', !active);
+        b.classList.toggle('bg-white/5', !active);
+        b.classList.toggle('text-neutral-300', !active);
+      });
+      updateCustomSummary();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.sauce-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.sauceId = btn.dataset.sauceId || 'red';
+      state.sauceLabel = btn.dataset.sauceLabel || 'San Marzano Red';
+      state.saucePrice = Number(btn.dataset.saucePrice || 0);
+
+      document.querySelectorAll<HTMLButtonElement>('.sauce-pill').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-amber-300/70', active);
+        b.classList.toggle('bg-amber-300/12', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-white/12', !active);
+        b.classList.toggle('bg-white/5', !active);
+        b.classList.toggle('text-neutral-300', !active);
+      });
+      updateCustomSummary();
+    });
+  });
+
+  function setToppingButtonState(btn: Element, isActive: boolean) {
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.classList.toggle('is-active', isActive);
+    const disc = btn.querySelector('[data-topping-disc]');
+    const badge = btn.querySelector('[data-topping-badge]');
+    if (disc) {
+      disc.classList.toggle('border-[#d94e34]', isActive);
+      disc.classList.toggle('bg-[#2a1c19]', isActive);
+      disc.classList.toggle('ring-2', isActive);
+      disc.classList.toggle('ring-[#d94e34]/45', isActive);
+      disc.classList.toggle('shadow-lg', isActive);
+      disc.classList.toggle('shadow-[#d94e34]/15', isActive);
+      disc.classList.toggle('border-white/15', !isActive);
+      disc.classList.toggle('bg-[#1b1f27]', !isActive);
+    }
+    if (badge) {
+      badge.classList.toggle('scale-100', isActive);
+      badge.classList.toggle('scale-0', !isActive);
+    }
+  }
+
+  const customDietPills = document.querySelectorAll<HTMLButtonElement>('.custom-diet-pill');
+  customDietPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.customDiet || 'all';
+      customDietPills.forEach((p) => {
+        const active = p === btn;
+        p.classList.toggle('bg-white', active);
+        p.classList.toggle('text-[#111113]', active);
+        p.classList.toggle('font-extrabold', active);
+        p.classList.toggle('text-neutral-300', !active);
+        p.classList.toggle('font-bold', !active);
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.topping-pill').forEach((tBtn) => {
+        const id = tBtn.dataset.toppingId;
+        const isVeg = tBtn.dataset.toppingVeg === 'true';
+        const show =
+          mode === 'all' ||
+          (mode === 'veg' && isVeg) ||
+          (mode === 'non-veg' && !isVeg);
+        tBtn.classList.toggle('hidden', !show);
+
+        if (mode === 'veg' && !isVeg && id && state.toppings.has(id)) {
+          state.toppings.delete(id);
+          setToppingButtonState(tBtn, false);
+          renderToppingLayer(id, false);
+        }
+      });
+      updateCustomSummary();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.topping-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toppingId;
+      if (!id) return;
+      if (state.toppings.has(id)) {
+        state.toppings.delete(id);
+      } else {
+        state.toppings.add(id);
+      }
+      setToppingButtonState(btn, state.toppings.has(id));
+      renderToppingLayer(id, true);
+      updateCustomSummary();
+    });
+  });
+
+  document.getElementById('custom-reset-btn')?.addEventListener('click', () => {
+    state.toppings.clear();
+    if (layersRoot) layersRoot.textContent = '';
+    document.querySelectorAll('.topping-pill').forEach((btn) => {
+      setToppingButtonState(btn, false);
+    });
+    updateCustomSummary();
+  });
+
+  const addCustomBtn = document.getElementById('add-custom-pizza-btn');
+  addCustomBtn?.addEventListener('click', () => {
+    let price = state.sizePrice + state.saucePrice;
+    const names: string[] = [];
+    for (const id of state.toppings) {
+      const t = customToppings.find((x) => x.id === id);
+      if (t) {
+        price += t.price;
+        names.push(t.label);
+      }
+    }
+    const detail = `${state.sizeLabel}, ${state.sauceLabel}${names.length ? ` · ${names.join(', ')}` : ' · Plain cheese-less base'}`;
+    addItem({
+      key: `custom-${state.sizeId}-${state.sauceId}-${[...state.toppings].sort().join('-')}`,
+      name: 'Custom Neapolitan Pizza',
+      detail,
+      price,
+    });
+
+    const original = addCustomBtn.textContent;
+    addCustomBtn.textContent = 'Added to Order ✓';
+    setTimeout(() => {
+      addCustomBtn.textContent = original;
+    }, 1000);
+  });
+</script>

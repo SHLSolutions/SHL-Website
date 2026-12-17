@@ -1,0 +1,383 @@
+---
+interface Props {
+  activeNav: 'home' | 'menu' | 'custom';
+  transparentOverHero?: boolean;
+}
+
+const { activeNav, transparentOverHero = false } = Astro.props;
+---
+
+<!-- Custom desktop cursor icon (tilts with pointer movement) -->
+<div
+  id="pizza-cursor"
+  class="pointer-events-none fixed left-0 top-0 z-50 hidden -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-200"
+  aria-hidden="true"
+>
+  <svg
+    id="pizza-cursor-svg"
+    width="32"
+    height="32"
+    viewBox="0 0 32 32"
+    fill="none"
+    class="text-[#f3e6b3] drop-shadow-[0_4px_10px_rgba(0,0,0,0.55)]"
+  >
+    <path
+      d="M16 4 27 25c-6.8 2.8-15.2 2.8-22 0L16 4Z"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <path d="M6.8 21.8c5.9 2.2 12.5 2.2 18.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="15.5" cy="14" r="1.8" stroke="currentColor" stroke-width="1.4" />
+    <circle cx="12.5" cy="19" r="1.5" stroke="currentColor" stroke-width="1.4" />
+    <circle cx="19.5" cy="18.5" r="1.5" stroke="currentColor" stroke-width="1.4" />
+  </svg>
+</div>
+
+<!-- Top Pizzeria Header -->
+<header
+  id="site-header"
+  class:list={[
+    'z-40 transition-all duration-300',
+    transparentOverHero
+      ? 'fixed inset-x-0 top-0 bg-gradient-to-b from-black/50 via-black/20 to-transparent max-sm:top-[37px]'
+      : 'sticky top-0 border-b border-white/10 bg-[#111113]/90 backdrop-blur-lg',
+  ]}
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+    <a href="/demos/pizza-shop" class="flex items-center gap-2.5">
+      <span class="grid h-9 w-9 place-items-center rounded-full border border-[#f3e6b3]/40 bg-[#d94e34]/90 font-serif text-base font-bold tracking-tight text-white shadow-md">
+        NC
+      </span>
+      <div>
+        <span class="block text-xl leading-none tracking-wide text-white drop-shadow-xs">
+          <span class="font-['Anton',Impact,sans-serif] uppercase tracking-[0.06em]">NAPOLI</span>{' '}
+          <span class="font-['Instrument_Serif',Georgia,serif] italic text-[1.18em] text-[#f4c675]">Crusto</span>
+        </span>
+        <span class="block text-[0.62rem] font-bold uppercase tracking-[0.2em] text-neutral-300">
+          Wood-Fired Pizzeria
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-5 text-sm font-semibold lg:gap-6 md:flex" aria-label="Napoli Crusto navigation">
+      <a
+        href="/demos/pizza-shop"
+        class:list={[
+          'transition-colors hover:text-white',
+          activeNav === 'home' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        Home
+      </a>
+      <a
+        href="/demos/pizza-shop/menu"
+        class:list={[
+          'transition-colors hover:text-white',
+          activeNav === 'menu' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        Menu
+      </a>
+      <a
+        href="/demos/pizza-shop/menu#menu-pizzas"
+        class="text-[#f3e6b3]/85 transition-colors hover:text-white"
+      >
+        Pizzas
+      </a>
+      <a
+        href="/demos/pizza-shop/menu#menu-pasta"
+        class="text-[#f3e6b3]/85 transition-colors hover:text-white"
+      >
+        Pasta
+      </a>
+      <a
+        href="/demos/pizza-shop/menu#menu-desserts"
+        class="text-[#f3e6b3]/85 transition-colors hover:text-white"
+      >
+        Desserts
+      </a>
+      <a
+        href="/demos/pizza-shop/menu#menu-sides"
+        class="hidden text-[#f3e6b3]/85 transition-colors hover:text-white lg:inline"
+      >
+        Sides &amp; Drinks
+      </a>
+      <a
+        href="/demos/pizza-shop/custom"
+        class:list={[
+          'rounded-full border px-3.5 py-1 transition-colors',
+          activeNav === 'custom'
+            ? 'border-[#d94e34] bg-[#d94e34] text-white'
+            : 'border-[#f3e6b3]/40 bg-black/25 text-[#f3e6b3] backdrop-blur-xs hover:bg-[#f3e6b3]/20',
+        ]}
+      >
+        Custom Pizza
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={activeNav === 'menu' ? '/demos/pizza-shop/custom' : '/demos/pizza-shop/menu'}
+        class="inline-flex min-h-9 items-center rounded-full border border-[#f3e6b3]/30 bg-black/30 px-3 py-1.5 text-xs font-bold text-[#f3e6b3] md:hidden"
+      >
+        {activeNav === 'menu' ? 'Custom Pie' : 'Menu'}
+      </a>
+      <a
+        href="/demos/pizza-shop/admin"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-[0.72rem] font-bold text-emerald-300 transition-colors hover:border-emerald-300/60 hover:bg-emerald-500/20 lg:inline-flex"
+        title="Open Kitchen & Counter Admin POS in a new tab"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span>Admin POS ↗</span>
+      </a>
+      <button
+        type="button"
+        id="open-cart-top"
+        class="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-black/35 px-4 py-2 text-xs font-extrabold text-white backdrop-blur-md transition-colors hover:border-white/45 hover:bg-black/55"
+      >
+        <span>Order Bag</span>
+        <span
+          data-cart-count
+          class="grid h-5 min-w-5 place-items-center rounded-full bg-[#d94e34] px-1.5 text-[0.7rem] font-extrabold text-white"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ACTIVE TABLE SESSION / EXPIRED NOTICE PILL (only shown when relevant) -->
+<div
+  id="table-session-toast"
+  class="fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-amber-300/35 bg-[#151519]/95 px-4 py-2 text-xs font-bold text-amber-200 shadow-2xl backdrop-blur-md print:hidden sm:bottom-5"
+>
+  <span id="table-session-toast-text">Seated at Table 4</span>
+  <button
+    type="button"
+    id="table-session-clear-btn"
+    class="rounded-full border border-white/20 px-2 py-0.5 text-[0.68rem] text-neutral-200 hover:border-white hover:text-white"
+  >
+    Switch
+  </button>
+</div>
+
+<!-- FLOATING CART BAR -->
+<div class="fixed bottom-4 right-4 z-40 print:hidden sm:bottom-5 sm:right-5">
+  <button
+    type="button"
+    id="open-cart-fab"
+    class="flex min-h-12 items-center gap-3 rounded-full border border-white/20 bg-[#1a1a1e]/95 px-5 py-3 text-sm font-extrabold text-white shadow-2xl backdrop-blur-lg transition-transform hover:-translate-y-0.5"
+  >
+    <span class="grid h-6 min-w-6 place-items-center rounded-full bg-[#d94e34] px-1.5 text-xs font-extrabold text-white" data-cart-count>
+      0
+    </span>
+    <span>View Order</span>
+    <span id="fab-cart-total" class="text-amber-300">₹0</span>
+  </button>
+</div>
+
+<!-- SLIDE-OUT COUNTER & WHATSAPP ORDER DRAWER -->
+<div
+  id="cart-modal"
+  class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-xs print:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-h"
+>
+  <div class="flex h-full w-full max-w-md flex-col border-l border-white/12 bg-[#141417] p-5 text-white shadow-2xl sm:p-6">
+    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+      <div>
+        <p class="text-[0.7rem] font-extrabold uppercase tracking-widest text-amber-300">Direct Counter &amp; Kitchen Ticket</p>
+        <h2 id="cart-drawer-h" class="font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
+          Your Order
+        </h2>
+      </div>
+      <button
+        type="button"
+        id="close-cart-btn"
+        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-lg text-neutral-300 hover:border-white hover:text-white"
+        aria-label="Close order drawer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="mt-3 flex-1 space-y-3 overflow-y-auto pr-1">
+      <!-- Live status of last submitted order -->
+      <div id="live-order-status-card" class="hidden rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-3.5 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span id="live-order-id" class="font-extrabold uppercase tracking-wider text-emerald-300">ORD-102</span>
+          <span id="live-order-badge" class="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[0.68rem] font-extrabold text-amber-200">
+            Waiting Counter Accept
+          </span>
+        </div>
+        <p id="live-order-detail" class="mt-1.5 text-neutral-200"></p>
+      </div>
+
+      <!-- Order Mode Selector -->
+      <div class="rounded-2xl border border-white/10 bg-[#1a1a1f] p-3">
+        <p class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Order Mode</p>
+        <div class="mt-2 grid grid-cols-2 gap-2" id="order-mode-tabs">
+          <button
+            type="button"
+            data-order-mode="dine_in"
+            class="min-h-9 rounded-xl border border-amber-300 bg-amber-300/15 px-3 py-1.5 text-xs font-extrabold text-amber-200 transition-colors"
+          >
+            Dine-In (Table QR)
+          </button>
+          <button
+            type="button"
+            data-order-mode="pickup"
+            class="min-h-9 rounded-xl border border-white/15 bg-black/25 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:border-white/35"
+          >
+            Self-Pickup
+          </button>
+          <button
+            type="button"
+            id="mode-delivery-btn"
+            data-order-mode="delivery"
+            class="col-span-2 hidden min-h-9 rounded-xl border border-white/15 bg-black/25 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:border-white/35"
+          >
+            Home Delivery (Virar Local)
+          </button>
+        </div>
+
+        <!-- Dine-in table lock / simulator -->
+        <div id="dine-in-box" class="mt-3 space-y-2">
+          <div
+            id="locked-table-banner"
+            class="hidden items-center justify-between gap-2 rounded-xl border border-amber-300/35 bg-amber-300/10 px-3 py-2 text-xs"
+          >
+            <div>
+              <p class="font-extrabold text-amber-200" id="locked-table-label">Dining at TABLE 4</p>
+              <p class="text-[0.68rem] text-neutral-300">QR session expires automatically when bill settles.</p>
+            </div>
+            <button
+              type="button"
+              id="reset-locked-table-btn"
+              class="shrink-0 rounded-lg border border-white/20 px-2 py-1 text-[0.68rem] font-bold text-neutral-200 hover:border-white"
+            >
+              Wrong table?
+            </button>
+          </div>
+
+          <div id="manual-table-picker" class="flex items-center justify-between gap-2">
+            <label for="demo-table-select" class="text-xs font-semibold text-neutral-300">Table (QR Sim):</label>
+            <select
+              id="demo-table-select"
+              class="rounded-xl border border-white/15 bg-[#111114] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-amber-300"
+            >
+              <option value="1">Table 1 · Window (2p)</option>
+              <option value="2">Table 2 · Patio (4p)</option>
+              <option value="3">Table 3 · Patio (4p)</option>
+              <option value="4" selected>Table 4 · Oven View (4p)</option>
+              <option value="5">Table 5 · Center (4p)</option>
+              <option value="6">Table 6 · Lounge (6p)</option>
+              <option value="7">Table 7 · Corner (2p)</option>
+              <option value="8">Table 8 · Family (6p)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pickup phone + demo OTP -->
+        <div id="pickup-box" class="mt-3 hidden space-y-2">
+          <div class="flex gap-2">
+            <input
+              type="tel"
+              id="cust-phone-input"
+              placeholder="10-digit WhatsApp / Mobile No."
+              maxlength="13"
+              class="min-w-0 flex-1 rounded-xl border border-white/15 bg-[#111114] px-3 py-2 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-amber-300"
+            />
+            <button
+              type="button"
+              id="verify-otp-btn"
+              class="shrink-0 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-[0.7rem] font-extrabold text-emerald-300 hover:bg-emerald-500/25"
+            >
+              Verify OTP
+            </button>
+          </div>
+          <p id="otp-status-note" class="text-[0.68rem] text-neutral-400">
+            Pickup anti-prank check: quick OTP verify before kitchen fires oven.
+          </p>
+        </div>
+
+        <!-- Delivery address -->
+        <div id="delivery-box" class="mt-3 hidden space-y-2">
+          <input
+            type="text"
+            id="cust-address-input"
+            placeholder="Flat / Building / Street in Virar West"
+            class="w-full rounded-xl border border-white/15 bg-[#111114] px-3 py-2 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <!-- Guest Name & Note -->
+        <div class="mt-2.5 grid grid-cols-2 gap-2">
+          <input
+            type="text"
+            id="cust-name-input"
+            placeholder="Your Name (e.g. Chirag)"
+            class="rounded-xl border border-white/15 bg-[#111114] px-3 py-2 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-amber-300"
+          />
+          <input
+            type="text"
+            id="cust-note-input"
+            placeholder="Note (extra crispy...)"
+            class="rounded-xl border border-white/15 bg-[#111114] px-3 py-2 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-amber-300"
+          />
+        </div>
+      </div>
+
+      <div id="cart-items-list" class="space-y-2.5"></div>
+    </div>
+
+    <div class="mt-3 space-y-2.5 border-t border-white/10 pt-3">
+      <div class="space-y-1 text-xs text-neutral-300">
+        <div class="flex items-center justify-between">
+          <span>Subtotal</span>
+          <span id="drawer-cart-subtotal">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span id="drawer-gst-label">Taxes &amp; Charges (Prices Inclusive)</span>
+          <span id="drawer-cart-gst">₹0</span>
+        </div>
+        <div class="flex items-center justify-between pt-1 text-base font-extrabold text-white">
+          <span>Payable Total</span>
+          <span id="drawer-cart-total" class="text-xl text-amber-300">₹0</span>
+        </div>
+      </div>
+
+      <p id="order-submit-feedback" class="hidden rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-200"></p>
+
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button
+          type="button"
+          id="submit-pos-order-btn"
+          class="flex min-h-11 w-full items-center justify-center rounded-full bg-[#d94e34] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition-colors hover:bg-[#c33f27]"
+        >
+          Send to Counter POS →
+        </button>
+        <a
+          id="wa-send-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex min-h-11 w-full items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-extrabold text-emerald-300 transition-colors hover:bg-emerald-500/25"
+        >
+          WhatsApp Backup ↗
+        </a>
+      </div>
+      <div class="flex items-center justify-between text-[0.68rem] text-neutral-400">
+        <span>Opens live alert in Counter Admin</span>
+        <a href="/demos/pizza-shop/admin" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-300 underline underline-offset-2">
+          Open Admin POS ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

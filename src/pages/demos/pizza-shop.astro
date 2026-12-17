@@ -1,21 +1,11 @@
 ---
 import DemoLayout from '../../layouts/DemoLayout.astro';
-import {
-  heroBestSellers,
-  menuItems,
-  pizzaSizes,
-  pizzaSauces,
-  customToppings,
-} from '../../data/pizza-demo';
-import { whatsappNumber } from '../../data/site';
-
-const pizzas = menuItems.filter((i) => i.category === 'pizza');
-const sides = menuItems.filter((i) => i.category === 'side');
-const beverages = menuItems.filter((i) => i.category === 'beverage');
+import NapoliChrome from '../../components/demos/NapoliChrome.astro';
 
 const heroWords = [
   {
     word: 'NAPOLI',
+    wordClass: "font-['Anton',Impact,sans-serif] uppercase tracking-[0.045em] text-[#f8eed0] text-[0.9em]",
     letters: [
       { ch: 'N', dy: 70, rot: -6, dx: -10 },
       { ch: 'A', dy: 185, rot: 8, dx: -4 },
@@ -26,14 +16,15 @@ const heroWords = [
     ],
   },
   {
-    word: 'CRUSTO',
+    word: 'Crusto',
+    wordClass: "font-['Instrument_Serif',Georgia,serif] italic text-[#f4c675] text-[1.12em] tracking-[-0.02em]",
     letters: [
       { ch: 'C', dy: 130, rot: -9, dx: -8 },
-      { ch: 'R', dy: 255, rot: 12, dx: -2 },
-      { ch: 'U', dy: 95, rot: -5, dx: 4 },
-      { ch: 'S', dy: 215, rot: 9, dx: 2 },
-      { ch: 'T', dy: 285, rot: -14, dx: 8 },
-      { ch: 'O', dy: 165, rot: 11, dx: 12 },
+      { ch: 'r', dy: 255, rot: 12, dx: -2 },
+      { ch: 'u', dy: 95, rot: -5, dx: 4 },
+      { ch: 's', dy: 215, rot: 9, dx: 2 },
+      { ch: 't', dy: 285, rot: -14, dx: 8 },
+      { ch: 'o', dy: 165, rot: 11, dx: 12 },
     ],
   },
 ];
@@ -41,86 +32,19 @@ const heroWords = [
 
 <DemoLayout
   title="Napoli Crusto — Wood-Fired Neapolitan Pizzeria"
-  description="Interactive Neapolitan pizza shop pitch demo for Napoli Crusto Pizzeria with hero video, kinetic scroll title, full menu, custom topping builder, and WhatsApp ordering."
+  description="Editorial restaurant experience for Napoli Crusto Pizzeria featuring wood-fired video, Indian dining lifestyle photography, full menu, and custom pizza builder."
   brandName="Napoli Crusto Pizzeria"
   needParam="Custom websites"
   themeColor="#111113"
 >
-  <!-- Custom desktop cursor icon (tilts with pointer movement, Café Troebel style) -->
-  <div
-    id="pizza-cursor"
-    class="pointer-events-none fixed left-0 top-0 z-50 hidden -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-200"
-    aria-hidden="true"
-  >
-    <svg
-      id="pizza-cursor-svg"
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      fill="none"
-      class="text-[#f3e6b3] drop-shadow-[0_4px_10px_rgba(0,0,0,0.55)]"
-    >
-      <path
-        d="M16 4 27 25c-6.8 2.8-15.2 2.8-22 0L16 4Z"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linejoin="round"
-      />
-      <path d="M6.8 21.8c5.9 2.2 12.5 2.2 18.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-      <circle cx="15.5" cy="14" r="1.8" stroke="currentColor" stroke-width="1.4" />
-      <circle cx="12.5" cy="19" r="1.5" stroke="currentColor" stroke-width="1.4" />
-      <circle cx="19.5" cy="18.5" r="1.5" stroke="currentColor" stroke-width="1.4" />
-    </svg>
-  </div>
+  <NapoliChrome activeNav="home" transparentOverHero />
 
-  <!-- Top Pizzeria Header -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#111113]/82 backdrop-blur-lg">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-      <a href="#top" class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-full border border-[#f3e6b3]/35 bg-[#d94e34] font-serif text-base font-bold tracking-tight text-white">
-          NC
-        </span>
-        <div>
-          <span class="block font-serif text-xl leading-none tracking-wide text-[#f3e6b3]">Napoli Crusto</span>
-          <span class="block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-neutral-400">
-            Wood-Fired Pizzeria
-          </span>
-        </div>
-      </a>
-
-      <nav class="hidden items-center gap-6 text-sm font-semibold text-neutral-300 md:flex" aria-label="Menu sections">
-        <a href="#best-sellers" class="transition-colors hover:text-[#f3e6b3]">Most Sold</a>
-        <a href="#menu-pizzas" class="transition-colors hover:text-[#f3e6b3]">Pizzas</a>
-        <a href="#menu-sides" class="transition-colors hover:text-[#f3e6b3]">Sides &amp; Pasta</a>
-        <a href="#menu-beverages" class="transition-colors hover:text-[#f3e6b3]">Beverages</a>
-        <a href="#custom-pizza" class="rounded-full border border-[#f3e6b3]/35 bg-[#f3e6b3]/10 px-3.5 py-1 text-[#f3e6b3] transition-colors hover:bg-[#f3e6b3]/20">
-          Custom Pizza
-        </a>
-      </nav>
-
-      <button
-        type="button"
-        id="open-cart-top"
-        class="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-2 text-xs font-extrabold text-white transition-colors hover:border-white/35 hover:bg-neutral-700"
-      >
-        <span>Order Bag</span>
-        <span
-          data-cart-count
-          class="grid h-5 min-w-5 place-items-center rounded-full bg-[#d94e34] px-1.5 text-[0.7rem] font-extrabold text-white"
-        >
-          0
-        </span>
-      </button>
-    </div>
-  </header>
-
-  <!-- HERO SCROLL TRACK: pins video while NAPOLI CRUSTO letters drop completely off-screen, then curved products rise -->
-  <div id="hero-scroll-track" class="relative h-[185svh] bg-[#111113] motion-reduce:h-auto">
+  <!-- 1. FULL-BLEED 100svh HERO VIDEO + STAGGERED LETTER DROP -->
+  <div id="hero-scroll-track" class="relative h-[195svh] bg-[#111113] motion-reduce:h-auto">
     <section
       id="top"
-      class="sticky top-[61px] flex h-[calc(100svh-61px)] min-h-[540px] flex-col justify-between overflow-hidden motion-reduce:static motion-reduce:h-auto"
+      class="sticky top-0 flex h-[100svh] min-h-[580px] flex-col justify-between overflow-hidden pt-20 sm:pt-24 motion-reduce:static motion-reduce:h-auto"
     >
-      <!-- Background video: plays immediately with poster fallback for slow connections & reduced-motion -->
       <div class="absolute inset-0 -z-20 overflow-hidden bg-[#0c0c0e]">
         <img
           src="/images/demos/pizza/hero-poster.webp"
@@ -144,50 +68,47 @@ const heroWords = [
         </video>
       </div>
 
-      <!-- Editorial warm charcoal scrim: leaves the center oven & sauce swirl clear -->
       <div
         class="absolute inset-0 -z-10 bg-gradient-to-b from-[#111113]/65 via-[#111113]/15 to-[#111113]/82"
         aria-hidden="true"
       ></div>
 
-      <!-- Top-middle & side editorial framing (Café Troebel composition) -->
-      <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-4 px-4 pt-8 text-center sm:px-6 md:grid-cols-[1fr_auto_1fr] md:pt-12 md:text-left">
-        <p class="hidden text-xs font-semibold leading-relaxed text-[#f3e6b3]/85 md:block">
-          450°C Brick Oven <br />
-          <span class="text-neutral-300">48-hour sourdough crust</span>
+      <div class="mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-4 px-4 text-center sm:px-6 md:grid-cols-[1fr_auto_1fr] md:text-left">
+        <p class="hidden text-xs font-semibold leading-relaxed text-[#f3e6b3]/95 md:block">
+          Virar’s 1st Neapolitan Pizzeria <br />
+          <span class="text-neutral-200/80">450°C Brick Oven · 48h Dough</span>
         </p>
 
-        <p class="mx-auto max-w-sm text-center text-sm font-medium leading-relaxed text-[#f3e6b3]/95 sm:text-base">
-          San Marzano tomatoes, fresh fior di latte, and wood-fired Neapolitan pies baked in 90 seconds.
+        <p class="mx-auto max-w-md text-center text-sm font-medium leading-relaxed text-[#f3e6b3] drop-shadow-xs sm:text-base">
+          The first wood-fired Neapolitan oven in Virar—San Marzano tomatoes, fresh fior di latte, and 90-second blistered crusts.
         </p>
 
         <div class="flex items-center justify-center gap-4 md:justify-end">
           <a
-            href="#menu-pizzas"
+            href="/demos/pizza-shop/menu"
             class="text-xs font-bold uppercase tracking-[0.14em] text-[#f3e6b3] transition-opacity hover:opacity-75"
           >
-            Full menu →
+            Order menu →
           </a>
           <a
-            href="#custom-pizza"
-            class="rounded-full border border-[#f3e6b3]/40 bg-[#111113]/60 px-3.5 py-1.5 text-xs font-bold text-[#f3e6b3] backdrop-blur-md transition-colors hover:bg-[#d94e34] hover:border-[#d94e34] hover:text-white"
+            href="/demos/pizza-shop/custom"
+            class="rounded-full border border-[#f3e6b3]/45 bg-black/35 px-3.5 py-1.5 text-xs font-bold text-[#f3e6b3] backdrop-blur-md transition-colors hover:bg-[#d94e34] hover:border-[#d94e34] hover:text-white"
           >
             Custom pie →
           </a>
         </div>
       </div>
 
-      <!-- Lifted giant display title whose letters cascade completely off-screen during sticky scroll -->
-      <div class="mx-auto w-full max-w-[92rem] px-3 pb-14 pt-16 sm:px-6 sm:pb-24 sm:pt-20">
+      <div class="mx-auto w-full max-w-[96rem] px-3 pb-7 sm:px-6 sm:pb-9">
         <h1 class="sr-only">Napoli Crusto</h1>
         <div
           id="hero-letter-stage"
           aria-hidden="true"
-          class="flex flex-wrap items-baseline justify-center gap-x-[0.26em] font-['Instrument_Serif',Georgia,serif] text-[clamp(3.3rem,11.2vw,10rem)] font-normal leading-[0.86] tracking-[-0.02em] text-[#f3e6b3] select-none"
+          class="flex flex-wrap items-baseline justify-center gap-x-[0.24em] text-[clamp(3.6rem,13.4vw,12.5rem)] font-normal leading-[0.84] drop-shadow-[0_14px_32px_rgba(0,0,0,0.68)] select-none"
         >
           {
             heroWords.map((group) => (
-              <span class="inline-flex whitespace-nowrap">
+              <span class:list={['inline-flex whitespace-nowrap', group.wordClass]}>
                 {group.letters.map((l) => (
                   <span
                     class="hero-drop-letter inline-block will-change-transform"
@@ -203,9 +124,9 @@ const heroWords = [
           }
         </div>
 
-        <div id="hero-scroll-cue" class="mt-6 flex justify-center sm:mt-8">
+        <div id="hero-scroll-cue" class="mt-5 flex justify-center sm:mt-6">
           <a
-            href="#best-sellers"
+            href="#story-sharing"
             class="inline-flex flex-col items-center gap-1 text-[0.65rem] font-extrabold uppercase tracking-[0.24em] text-[#f3e6b3]/85 transition-opacity hover:opacity-100"
           >
             <span>Scroll</span>
@@ -216,9 +137,8 @@ const heroWords = [
     </section>
   </div>
 
-  <!-- CURVED ARCH TRANSITION + SPACIOUS EDITORIAL HEADER + CATEGORY FILTER RIBBON -->
-  <div id="menu-ribbon" class="relative z-10 border-b border-white/10 bg-[#151518] pb-6 pt-14 sm:pb-8 sm:pt-24">
-    <!-- Sweeping convex curve matching Café Troebel scroll reveal -->
+  <!-- 2. CURVED ARCH + CAFE TROEBEL EDITORIAL TWO-COLUMN PHOTOGRAPHY (NO MENU CLUTTER) -->
+  <section id="story-sharing" class="relative z-10 bg-[#151518] pb-20 pt-14 sm:pb-28 sm:pt-24">
     <div class="pointer-events-none absolute -top-16 left-0 right-0 h-16 w-full overflow-hidden sm:-top-24 sm:h-24" aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="block h-full w-full">
         <path d="M0,120 Q720,-28 1440,120 Z" fill="#151518" />
@@ -227,694 +147,323 @@ const heroWords = [
     </div>
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="mb-8 flex flex-col items-start justify-between gap-3 sm:mb-12 md:flex-row md:items-end">
+      <div class="mb-10 flex flex-col items-start justify-between gap-3 border-b border-white/10 pb-6 sm:mb-14 md:flex-row md:items-end">
         <div>
-          <p class="text-[0.7rem] font-extrabold uppercase tracking-[0.22em] text-[#f3e6b3]/80">
-            La Carta · Wood-Fired Kitchen
+          <p class="text-[0.7rem] font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
+            First in Virar · Wood-Fired Neapolitan
           </p>
           <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-none text-white sm:text-5xl">
-            Fresh from the brick oven
+            From Naples to Virar, <span class="italic text-[#f3e6b3]">baked on oak &amp; embers.</span>
           </h2>
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-neutral-400">
-          Slow-fermented 48-hour dough, cast-iron baked pasta, and chilled craft spritzes—tap any dish to build your WhatsApp ticket.
+        <p class="max-w-sm text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">
+          No conveyor belts · No frozen dough
         </p>
       </div>
 
-      <div class="flex items-center justify-between gap-3 overflow-x-auto pt-2">
-      <div class="flex items-center gap-2" id="menu-filter-bar">
-        <button
-          type="button"
-          data-filter="all"
-          class="filter-pill min-h-9 shrink-0 rounded-full border border-white bg-white px-4 py-1.5 text-xs font-extrabold text-[#111113] transition-colors"
-        >
-          Everything ({menuItems.length})
-        </button>
-        <button
-          type="button"
-          data-filter="pizza"
-          class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
-        >
-          Wood-Fired Pizzas ({pizzas.length})
-        </button>
-        <button
-          type="button"
-          data-filter="side"
-          class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
-        >
-          Sides &amp; Pasta ({sides.length})
-        </button>
-        <button
-          type="button"
-          data-filter="beverage"
-          class="filter-pill min-h-9 shrink-0 rounded-full border border-white/15 bg-neutral-800/80 px-4 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:border-white/35"
-        >
-          Beverages ({beverages.length})
-        </button>
-      </div>
-
-      <a
-        href="#custom-pizza"
-        class="shrink-0 rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold text-amber-200 transition-colors hover:bg-amber-400/20"
-      >
-        ✨ Custom Pizza Builder ↓
-      </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- FULL MENU: Most Ordered (Quick Add), Pizzas (5), Sides & Pasta (4), Beverages (4) -->
-  <div class="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 md:py-14">
-    <!-- Most Ordered Tonight (Quick Add) -->
-    <section id="best-sellers" data-menu-section="all-only" aria-labelledby="best-sellers-h">
-      <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <p id="best-sellers-h" class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3e6b3]">
-          Most Ordered Tonight · Quick Add
-        </p>
-        <span class="text-xs font-semibold text-neutral-400">Top pizzas, sides &amp; house beverages</span>
-      </div>
-
-      <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          heroBestSellers.map((item) => (
-            <article class="group flex flex-col justify-between rounded-2xl border border-white/12 bg-neutral-800/72 p-3.5 shadow-xl backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-neutral-800/88">
-              <div class="flex items-center gap-3.5">
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  width="160"
-                  height="120"
-                  loading="eager"
-                  class="h-18 w-20 shrink-0 rounded-xl border border-white/10 object-cover"
-                />
-                <div class="min-w-0 flex-1">
-                  <span class="inline-block rounded-full bg-white/10 px-2 py-0.5 text-[0.65rem] font-bold text-amber-200">
-                    {item.badge}
-                  </span>
-                  <h2 class="mt-1 truncate text-base font-extrabold text-white">{item.name}</h2>
-                  <p class="truncate text-xs text-neutral-300">{item.subtitle}</p>
-                </div>
-              </div>
-
-              <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
-                <div>
-                  <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-neutral-400">
-                    {item.categoryLabel}
-                  </span>
-                  <p class="text-sm font-extrabold text-white">₹{item.price}</p>
-                </div>
-                <button
-                  type="button"
-                  data-add-item
-                  data-id={item.id}
-                  data-name={item.name}
-                  data-price={item.price}
-                  class="min-h-9 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#d94e34] hover:border-[#d94e34]"
-                >
-                  + Add
-                </button>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-    <!-- Wood-Fired Pizzas -->
-    <section id="menu-pizzas" data-menu-section="pizza" aria-labelledby="pizzas-h">
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
-        <div>
-          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e86a4e]">12-Inch Neapolitan · 6 Slices</p>
-          <h2 id="pizzas-h" class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
-            Wood-Fired Pizzas
-          </h2>
-        </div>
-        <a href="#custom-pizza" class="text-sm font-bold text-amber-200 hover:underline">
-          Or build your own custom pie →
-        </a>
-      </div>
-
-      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          pizzas.map((item) => (
-            <article class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25">
-              <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
-                {
-                  item.img ? (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      width="640"
-                      height="480"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#231d19] via-[#17171a] to-[#111113] p-6 text-center">
-                      <svg
-                        width="56"
-                        height="56"
-                        viewBox="0 0 64 64"
-                        fill="none"
-                        class="text-amber-300/85"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M20 18h24l-3 34a4 4 0 0 1-4 3.5H27A4 4 0 0 1 23 52l-3-34Z"
-                          stroke="currentColor"
-                          stroke-width="2.4"
-                          stroke-linejoin="round"
-                        />
-                        <path d="M21 29h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65" />
-                        <path d="M38 18l5-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                        <circle cx="30" cy="40" r="3" fill="currentColor" opacity="0.45" />
-                        <circle cx="36" cy="46" r="2.2" fill="currentColor" opacity="0.6" />
-                      </svg>
-                      <span class="mt-2.5 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-neutral-400">
-                        House Bar · Made Fresh
-                      </span>
-                    </div>
-                  )
-                }
-                {item.tag && (
-                  <span class="absolute left-3.5 top-3.5 rounded-full bg-[#111113]/85 px-3 py-1 text-[0.7rem] font-extrabold text-amber-200 backdrop-blur-xs">
-                    {item.tag}
-                  </span>
-                )}
-                <span
-                  class:list={[
-                    'absolute right-3.5 top-3.5 grid h-6 w-6 place-items-center rounded-md border bg-[#111113]/85 backdrop-blur-xs',
-                    item.veg ? 'border-emerald-400/70' : 'border-rose-400/70',
-                  ]}
-                  title={item.veg ? 'Vegetarian' : 'Non-Vegetarian'}
-                >
-                  <span class:list={['h-2.5 w-2.5 rounded-full', item.veg ? 'bg-emerald-400' : 'bg-rose-400']} />
-                </span>
-              </div>
-
-              <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-xl font-extrabold text-white">{item.name}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-neutral-300">{item.desc}</p>
-                <div class="mt-auto flex items-center justify-between gap-4 pt-5">
-                  <span class="text-lg font-extrabold text-white">₹{item.price}</span>
-                  <button
-                    type="button"
-                    data-add-item
-                    data-id={item.id}
-                    data-name={item.name}
-                    data-price={item.price}
-                    class="min-h-10 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#111113] transition-colors hover:bg-[#d94e34] hover:text-white"
-                  >
-                    + Add to Order
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-
-        <!-- Custom Pizza Shortcut Card inside Pizza Grid -->
-        <article class="flex flex-col justify-between overflow-hidden rounded-3xl border border-dashed border-amber-400/45 bg-gradient-to-br from-[#231d19] to-[#17171a] p-6">
-          <div>
-            <span class="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-extrabold text-amber-200">
-              Interactive Builder
-            </span>
-            <h3 class="mt-4 font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
-              Custom Neapolitan Pizza
-            </h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-neutral-300">
-              Start with our 48-hour sourdough base, pick your sauce, and tap topping pills to watch your custom pie come together live.
-            </p>
-          </div>
-          <div class="mt-6">
+      <div class="grid gap-10 md:grid-cols-2 md:gap-8 lg:gap-12">
+        <!-- Left editorial photo -->
+        <article class="group">
+          <a href="/demos/pizza-shop/menu#menu-pizzas" class="block overflow-hidden rounded-3xl border border-white/10 bg-neutral-900">
+            <img
+              src="/images/demos/pizza/lifestyle-sharing.webp"
+              alt="Young Indian friends smiling and pulling cheesy slices from a wood-fired Neapolitan Margherita pizza"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </a>
+          <div class="mt-5 flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-[#f3e6b3] sm:text-4xl">
+                Slices go in the middle
+              </h2>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+                48-hour slow-fermented dough blistered at 450°C—made for long evenings, extra chilli oil, and passing the wooden board around the table.
+              </p>
+            </div>
             <a
-              href="#custom-pizza"
-              class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#d94e34] px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-[#c24129]"
+              href="/demos/pizza-shop/menu#menu-pizzas"
+              class="mt-1 shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f4c675] hover:underline"
             >
-              Start Customizing ↓
+              Pizzas →
+            </a>
+          </div>
+        </article>
+
+        <!-- Right editorial photo -->
+        <article class="group md:mt-14">
+          <a href="/demos/pizza-shop/menu#menu-sides" class="block overflow-hidden rounded-3xl border border-white/10 bg-neutral-900">
+            <img
+              src="/images/demos/pizza/lifestyle-spritz.webp"
+              alt="Two Indian diners clinking chilled blood orange spritz glasses above warm rosemary garlic knots and skillet pasta"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </a>
+          <div class="mt-5 flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-[#f3e6b3] sm:text-4xl">
+                Pour decisions &amp; warm knots
+              </h2>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+                Sparkling blood-orange spritzes, rosemary parmesan knots pulled straight from the deck oven, and bubbling cast-iron baked pasta.
+              </p>
+            </div>
+            <a
+              href="/demos/pizza-shop/menu#menu-sides"
+              class="mt-1 shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f4c675] hover:underline"
+            >
+              Sides &amp; Bar →
             </a>
           </div>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Sides & Baked Pasta (4 cards) -->
-    <section id="menu-sides" data-menu-section="side" aria-labelledby="sides-h">
-      <div class="border-b border-white/10 pb-4">
-        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e86a4e]">Shareables &amp; Cast-Iron Skillets</p>
-        <h2 id="sides-h" class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
-          Garlic Bread, Knots &amp; Pasta
-        </h2>
+  <!-- 3. PINCHMAN'S STYLE CRAFT & HOURS SPLIT (INDIAN PIZZAIOLO + HOURS OF OPERATION) -->
+  <section class="border-y border-white/10 bg-[#1c1917] py-16 sm:py-24">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl">
+        <img
+          src="/images/demos/pizza/lifestyle-chef.webp"
+          alt="Indian pizzaiolo smiling while pulling a wood-fired Margherita pizza out of a glowing brick oven"
+          width="900"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/4] w-full object-cover"
+        />
       </div>
 
-      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          sides.map((item) => (
-            <article class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25">
-              <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
-                {
-                  item.img ? (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      width="640"
-                      height="480"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#231d19] via-[#17171a] to-[#111113] p-6 text-center">
-                      <svg
-                        width="56"
-                        height="56"
-                        viewBox="0 0 64 64"
-                        fill="none"
-                        class="text-amber-300/85"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M20 18h24l-3 34a4 4 0 0 1-4 3.5H27A4 4 0 0 1 23 52l-3-34Z"
-                          stroke="currentColor"
-                          stroke-width="2.4"
-                          stroke-linejoin="round"
-                        />
-                        <path d="M21 29h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65" />
-                        <path d="M38 18l5-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                        <circle cx="30" cy="40" r="3" fill="currentColor" opacity="0.45" />
-                        <circle cx="36" cy="46" r="2.2" fill="currentColor" opacity="0.6" />
-                      </svg>
-                      <span class="mt-2.5 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-neutral-400">
-                        House Bar · Made Fresh
-                      </span>
-                    </div>
-                  )
-                }
-                {item.tag && (
-                  <span class="absolute left-3 top-3 rounded-full bg-[#111113]/85 px-2.5 py-1 text-[0.68rem] font-extrabold text-neutral-200 backdrop-blur-xs">
-                    {item.tag}
-                  </span>
-                )}
-              </div>
-
-              <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-lg font-extrabold text-white">{item.name}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-neutral-300">{item.desc}</p>
-                <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-                  <span class="text-base font-extrabold text-white">₹{item.price}</span>
-                  <button
-                    type="button"
-                    data-add-item
-                    data-id={item.id}
-                    data-name={item.name}
-                    data-price={item.price}
-                    class="min-h-9 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#d94e34] hover:border-[#d94e34]"
-                  >
-                    + Add
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Craft Beverages (4 cards) -->
-    <section id="menu-beverages" data-menu-section="beverage" aria-labelledby="beverages-h">
-      <div class="border-b border-white/10 pb-4">
-        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e86a4e]">Zero-Proof Spritzes &amp; Cold Brew</p>
-        <h2 id="beverages-h" class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
-          Craft Beverages
-        </h2>
-      </div>
-
-      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          beverages.map((item) => (
-            <article class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25">
-              <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
-                {
-                  item.img ? (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      width="640"
-                      height="480"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#231d19] via-[#17171a] to-[#111113] p-6 text-center">
-                      <svg
-                        width="56"
-                        height="56"
-                        viewBox="0 0 64 64"
-                        fill="none"
-                        class="text-amber-300/85"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M20 18h24l-3 34a4 4 0 0 1-4 3.5H27A4 4 0 0 1 23 52l-3-34Z"
-                          stroke="currentColor"
-                          stroke-width="2.4"
-                          stroke-linejoin="round"
-                        />
-                        <path d="M21 29h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65" />
-                        <path d="M38 18l5-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                        <circle cx="30" cy="40" r="3" fill="currentColor" opacity="0.45" />
-                        <circle cx="36" cy="46" r="2.2" fill="currentColor" opacity="0.6" />
-                      </svg>
-                      <span class="mt-2.5 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-neutral-400">
-                        House Bar · Made Fresh
-                      </span>
-                    </div>
-                  )
-                }
-                {item.tag && (
-                  <span class="absolute left-3 top-3 rounded-full bg-[#111113]/85 px-2.5 py-1 text-[0.68rem] font-extrabold text-amber-200 backdrop-blur-xs">
-                    {item.tag}
-                  </span>
-                )}
-              </div>
-
-              <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-lg font-extrabold text-white">{item.name}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-neutral-300">{item.desc}</p>
-                <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-                  <span class="text-base font-extrabold text-white">₹{item.price}</span>
-                  <button
-                    type="button"
-                    data-add-item
-                    data-id={item.id}
-                    data-name={item.name}
-                    data-price={item.price}
-                    class="min-h-9 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#d94e34] hover:border-[#d94e34]"
-                  >
-                    + Add
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- INTERACTIVE CUSTOM PIZZA BUILDER -->
-    <section
-      id="custom-pizza"
-      aria-labelledby="custom-h"
-      class="overflow-hidden rounded-[2rem] border border-white/12 bg-gradient-to-br from-[#1b1b1f] via-[#151518] to-[#1f1916] p-5 sm:p-8 lg:p-11"
-    >
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
+      <div class="space-y-8">
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
-            Interactive Kitchen · Live Preview
+          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">
+            Virar’s 1st Wood-Fired Brick Oven
           </p>
-          <h2 id="custom-h" class="mt-1 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal text-white sm:text-5xl">
-            Build Your Custom Pizza
+          <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-[1.02] text-white sm:text-6xl">
+            True Neapolitan. <br />
+            <span class="italic text-[#f3e6b3]">Right here in Virar.</span>
           </h2>
-        </div>
-        <button
-          type="button"
-          id="custom-reset-btn"
-          class="min-h-9 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:border-white/35 hover:text-white"
-        >
-          Clear Toppings
-        </button>
-      </div>
-
-      <div class="mt-8 grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-        <!-- Left: 34-degree Dining Angle White Plate + Scaling Pizza + Foreshortened Toppings -->
-        <div class="lg:sticky lg:top-24">
-          <div class="relative mx-auto aspect-[90/76] w-full max-w-[490px] overflow-hidden rounded-3xl border border-white/10 bg-[#1c1d20] shadow-2xl">
-            <!-- Fixed 34-degree angled white porcelain plate on dark slate -->
-            <img
-              src="/images/demos/pizza/plate-angled.webp"
-              alt=""
-              width="900"
-              height="760"
-              loading="lazy"
-              decoding="async"
-              class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
-              aria-hidden="true"
-            />
-
-            <div
-              id="custom-pizza-stage-scaler"
-              class="pizza-stage-scaler relative h-full w-full origin-center transition-transform duration-300 ease-out"
-              style="transform: scale(0.86); filter: drop-shadow(0 12px 16px rgba(18, 10, 6, 0.45));"
-            >
-              <!-- 34-degree angled Neapolitan crust + sauce cutout -->
-              <img
-                src="/images/demos/pizza/custom-base-angled.webp"
-                alt="Angled wood-fired Neapolitan pizza dough base with tomato sauce and blistered crust"
-                width="900"
-                height="760"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full select-none object-contain"
-              />
-
-              <!-- Dynamic Sauce Overlay aligned to angled sauced well -->
-              <div
-                id="custom-sauce-overlay"
-                class="pointer-events-none absolute inset-x-[23%] top-[24%] bottom-[22%] rounded-full opacity-0 transition-opacity duration-300"
-                aria-hidden="true"
-              ></div>
-
-              <!-- Interactive Topping Layer Container -->
-              <div id="custom-pizza-layers" class="pointer-events-none absolute inset-0" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <!-- Live Summary Bar below the plate -->
-          <div class="mx-auto mt-3 flex max-w-[490px] items-center justify-between rounded-2xl border border-white/12 bg-[#111113]/90 px-4 py-2.5 text-xs">
-            <span id="custom-stage-summary" class="font-bold text-neutral-200">
-              Medium (12") · 1–2 people · San Marzano Red
-            </span>
-            <span id="custom-topping-counter" class="shrink-0 font-extrabold text-amber-300">
-              2 toppings
-            </span>
-          </div>
-          <p class="mt-2.5 text-center text-xs text-neutral-400">
-            Switch sizes to see the pie grow on the plate, and tap toppings to drop them on.
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-neutral-300">
+            We built Virar’s first authentic brick-oven pizzeria so you never have to travel to Bandra for real Neapolitan pizza. Every ball of Tipo 00 dough rests 48 hours before hitting crackling 450°C wood fire—giving you a charred, pillowy cornicione in ninety seconds.
           </p>
-        </div>
 
-        <!-- Right: Size, Sauce & Topping Pills -->
-        <div class="space-y-7">
-          <!-- Size selector -->
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-400">1. Pick Size &amp; Serves</p>
-            <div class="mt-3 grid grid-cols-3 gap-2.5" id="custom-size-group">
-              {
-                pizzaSizes.map((s) => (
-                  <button
-                    type="button"
-                    data-size-id={s.id}
-                    data-size-label={s.label}
-                    data-size-serves={s.serves}
-                    data-size-price={s.basePrice}
-                    data-size-scale={s.visualScale}
-                    class:list={[
-                      'size-pill flex flex-col items-start rounded-2xl border p-3 text-left transition-all',
-                      s.id === '12'
-                        ? 'border-[#d94e34] bg-[#d94e34]/15 text-white'
-                        : 'border-white/12 bg-white/5 text-neutral-300 hover:border-white/30',
-                    ]}
-                  >
-                    <span class="text-sm font-extrabold">{s.label}</span>
-                    <span class="mt-0.5 text-[0.72rem] font-bold text-amber-200">{s.serves}</span>
-                    <span class="mt-0.5 text-[0.68rem] text-neutral-400">{s.slices} · ₹{s.basePrice}</span>
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- Sauce selector -->
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-400">2. Base Sauce</p>
-            <div class="mt-3 grid gap-2.5 sm:grid-cols-3" id="custom-sauce-group">
-              {
-                pizzaSauces.map((sauce) => (
-                  <button
-                    type="button"
-                    data-sauce-id={sauce.id}
-                    data-sauce-label={sauce.label}
-                    data-sauce-price={sauce.price}
-                    class:list={[
-                      'sauce-pill flex flex-col items-start rounded-2xl border p-3 text-left transition-all',
-                      sauce.id === 'red'
-                        ? 'border-amber-300/70 bg-amber-300/12 text-white'
-                        : 'border-white/12 bg-white/5 text-neutral-300 hover:border-white/30',
-                    ]}
-                  >
-                    <span class="text-sm font-extrabold">{sauce.label}</span>
-                    <span class="mt-0.5 text-[0.7rem] text-neutral-400">
-                      {sauce.note} {sauce.price > 0 ? `(+₹${sauce.price})` : '(Included)'}
-                    </span>
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- Interactive Circular Topping Grid (drop-from-top placement) -->
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-400">
-                3. Tap Toppings to Drop on Pie
-              </p>
-              <span class="text-xs text-neutral-400">Tap circle to add / remove</span>
-            </div>
-
-            <div class="mt-4 grid grid-cols-4 gap-x-2.5 gap-y-4 sm:grid-cols-5" id="custom-topping-pills">
-              {
-                customToppings.map((t) => {
-                  const defaultOn = t.id === 'mozzarella' || t.id === 'basil';
-                  return (
-                    <button
-                      type="button"
-                      data-topping-id={t.id}
-                      aria-pressed={defaultOn ? 'true' : 'false'}
-                      class:list={[
-                        'topping-pill group flex flex-col items-center text-center transition-transform active:scale-95',
-                        defaultOn ? 'is-active' : '',
-                      ]}
-                    >
-                      <span
-                        data-topping-disc
-                        class:list={[
-                          'relative grid h-16 w-16 place-items-center rounded-full border p-2 transition-all duration-200 sm:h-[4.25rem] sm:w-[4.25rem]',
-                          defaultOn
-                            ? 'border-[#d94e34] bg-[#2a1c19] ring-2 ring-[#d94e34]/45 shadow-lg shadow-[#d94e34]/15'
-                            : 'border-white/15 bg-[#1b1f27] group-hover:border-white/35 group-hover:bg-[#222731]',
-                        ]}
-                      >
-                        <img
-                          src={t.sprite}
-                          alt=""
-                          width="56"
-                          height="56"
-                          loading="lazy"
-                          decoding="async"
-                          class:list={[
-                            'pointer-events-none select-none object-contain transition-transform duration-200 group-hover:scale-110',
-                            t.isOverlay ? 'h-12 w-12 scale-125' : 'h-11 w-11',
-                          ]}
-                        />
-                        <span
-                          data-topping-badge
-                          class:list={[
-                            'absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-[#d94e34] text-[0.65rem] font-extrabold text-white shadow-md transition-transform duration-150',
-                            defaultOn ? 'scale-100' : 'scale-0',
-                          ]}
-                          aria-hidden="true"
-                        >
-                          ✓
-                        </span>
-                      </span>
-                      <span class="mt-1.5 text-[0.72rem] font-bold leading-tight text-neutral-100">{t.label}</span>
-                      <span class="mt-0.5 text-[0.65rem] font-semibold text-neutral-400">+₹{t.price}</span>
-                    </button>
-                  );
-                })
-              }
-            </div>
-          </div>
-
-          <!-- Custom Pizza Total & Add CTA -->
-          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#111113]/90 p-4 sm:p-5">
+          <dl class="mt-6 grid grid-cols-3 gap-3 border-y border-white/10 py-5">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">Custom Pie Total</p>
-              <p id="custom-total-price" class="mt-0.5 text-2xl font-extrabold text-white">₹475</p>
+              <dt class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Fermentation</dt>
+              <dd class="mt-1 font-['Instrument_Serif',Georgia,serif] text-3xl text-[#f3e6b3] sm:text-4xl">48 hrs</dd>
             </div>
-            <button
-              type="button"
-              id="add-custom-pizza-btn"
-              class="min-h-12 flex-1 rounded-full bg-[#d94e34] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#d94e34]/20 transition-all hover:bg-[#c24129] sm:flex-initial"
-            >
-              Add Custom Pizza to Order →
-            </button>
+            <div>
+              <dt class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Oven Heat</dt>
+              <dd class="mt-1 font-['Instrument_Serif',Georgia,serif] text-3xl text-[#f3e6b3] sm:text-4xl">450°C</dd>
+            </div>
+            <div>
+              <dt class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Bake Time</dt>
+              <dd class="mt-1 font-['Instrument_Serif',Georgia,serif] text-3xl text-[#f3e6b3] sm:text-4xl">90 sec</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="grid gap-6 pt-1 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-neutral-400">
+              Visit Us · Virar West
+            </p>
+            <p class="mt-2 text-xs font-semibold text-neutral-300">
+              Dine-in, takeaway &amp; local Virar–Vasai delivery
+            </p>
+            <dl class="mt-3 space-y-1.5 text-sm text-neutral-200">
+              <div class="flex justify-between gap-4">
+                <dt class="font-semibold text-neutral-400">Tue – Fri</dt>
+                <dd class="font-bold">12:00 PM – 11:00 PM</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="font-semibold text-neutral-400">Sat – Sun</dt>
+                <dd class="font-bold">12:00 PM – 11:45 PM</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="font-semibold text-neutral-400">Monday</dt>
+                <dd class="font-bold text-amber-300">Closed (Dough Prep)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="flex flex-col justify-between gap-4">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-neutral-400">
+                Order or Dine In
+              </p>
+              <p class="mt-2 text-sm text-neutral-300">
+                Skip third-party markups. Build your order online and send straight to the counter via WhatsApp.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="/demos/pizza-shop/menu"
+                class="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-[#111113] transition-transform hover:-translate-y-0.5"
+              >
+                Explore Full Menu →
+              </a>
+              <a
+                href="/demos/pizza-shop/custom"
+                class="inline-flex min-h-11 items-center rounded-full border border-[#f4c675]/45 px-5 py-2.5 text-xs font-extrabold text-[#f4c675] transition-colors hover:bg-[#d94e34] hover:border-[#d94e34] hover:text-white"
+              >
+                Custom Pizza →
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- FLOATING CART BAR -->
-  <div class="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
-    <button
-      type="button"
-      id="open-cart-fab"
-      class="flex min-h-12 items-center gap-3 rounded-full border border-white/20 bg-[#1a1a1e]/95 px-5 py-3 text-sm font-extrabold text-white shadow-2xl backdrop-blur-lg transition-transform hover:-translate-y-0.5"
-    >
-      <span class="grid h-6 min-w-6 place-items-center rounded-full bg-[#d94e34] px-1.5 text-xs font-extrabold text-white" data-cart-count>
-        0
-      </span>
-      <span>View Order</span>
-      <span id="fab-cart-total" class="text-amber-300">₹0</span>
-    </button>
-  </div>
-
-  <!-- SLIDE-OUT WHATSAPP ORDER DRAWER -->
-  <div
-    id="cart-modal"
-    class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cart-drawer-h"
-  >
-    <div class="flex h-full w-full max-w-md flex-col border-l border-white/12 bg-[#141417] p-5 text-white shadow-2xl sm:p-6">
-      <div class="flex items-center justify-between border-b border-white/10 pb-4">
-        <div>
-          <p class="text-[0.7rem] font-extrabold uppercase tracking-widest text-amber-300">WhatsApp Kitchen Ticket</p>
-          <h2 id="cart-drawer-h" class="font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
-            Your Order
-          </h2>
-        </div>
-        <button
-          type="button"
-          id="close-cart-btn"
-          class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-lg text-neutral-300 hover:border-white hover:text-white"
-          aria-label="Close order drawer"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div id="cart-items-list" class="mt-4 flex-1 space-y-3 overflow-y-auto pr-1"></div>
-
-      <div class="mt-4 space-y-3 border-t border-white/10 pt-4">
-        <div class="flex items-center justify-between text-base font-extrabold">
-          <span>Order Total</span>
-          <span id="drawer-cart-total" class="text-xl text-amber-300">₹0</span>
-        </div>
-
-        <div class="rounded-2xl border border-white/10 bg-[#0d0d10] p-3">
-          <p class="text-[0.68rem] font-bold uppercase tracking-wider text-neutral-400">WhatsApp Message Preview</p>
-          <pre id="wa-order-preview" class="mt-2 max-h-32 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-neutral-200"></pre>
-        </div>
-
-        <a
-          id="wa-send-btn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex min-h-12 w-full items-center justify-center rounded-full bg-emerald-500 px-5 py-3 text-sm font-extrabold text-[#071912] transition-colors hover:bg-emerald-400"
-        >
-          Send Order on WhatsApp ↗
-        </a>
-        <p class="text-center text-[0.7rem] text-neutral-400">
-          Demo preview: tapping opens WhatsApp with this exact itemized order pre-filled.
-        </p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- 4. FIRST IN VIRAR · 3-PILLAR NEAPOLITAN CRAFT SHOWCASE -->
+  <section class="border-b border-white/10 bg-[#151518] py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
+            First Pizza Shop to Make Neapolitan Pizza in Virar
+          </p>
+          <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-[1.02] text-white sm:text-5xl">
+            Why our pies taste nothing like <span class="italic text-[#f3e6b3]">ordinary delivery pizza.</span>
+          </h2>
+        </div>
+        <a
+          href="/demos/pizza-shop/menu"
+          class="shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f4c675] hover:underline"
+        >
+          See full menu →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="group overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-transform duration-300 hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/demos/pizza/custom-base.webp"
+              alt="Hand-stretched 48-hour sourdough Neapolitan dough with San Marzano sauce"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">01 · Tipo 00 Flour</p>
+            <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-white sm:text-3xl">
+              48-hour cold ferment
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-300">
+              Light, airy dough that rests for two full days—zero baking soda, zero commercial shortcuts, easy on the stomach.
+            </p>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-transform duration-300 hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/demos/pizza/pizza-margherita.webp"
+              alt="Wood-fired Margherita DOP with fior di latte and fresh basil"
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">02 · Italian Pantry</p>
+            <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-white sm:text-3xl">
+              San Marzano &amp; Fior di Latte
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-300">
+              Hand-crushed plum tomatoes, creamy fresh mozzarella puddles, garden basil, and cold-pressed olive oil—never heavy processed cheese.
+            </p>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-3xl border border-white/10 bg-[#1a1a1e] transition-transform duration-300 hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/demos/pizza/pizza-burrata.webp"
+              alt="Blistered Neapolitan burrata pizza fresh from the brick oven"
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">03 · Blazing Stone</p>
+            <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-white sm:text-3xl">
+              Charred in 90 seconds
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-300">
+              Fired at 450°C on seasoned stone embers right here in Virar—crisp leopard-spotted rim outside, tender and foldable inside.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DOUWE EGBERTS STYLE ATMOSPHERE + CUSTOM PIZZA SHOWCASE TEASER -->
+  <section class="bg-[#111113] py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-neutral-900">
+        <img
+          src="/images/demos/pizza/lifestyle-interior.webp"
+          alt="Warm modern Indian wood-fired pizzeria dining room with terracotta counter and brick oven"
+          width="1440"
+          height="810"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[16/10] w-full object-cover opacity-85 sm:aspect-[16/9]"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-[#0d0d10] via-[#0d0d10]/35 to-transparent"
+          aria-hidden="true"
+        ></div>
+
+        <div class="absolute inset-x-0 bottom-0 flex flex-col items-start justify-between gap-5 p-6 sm:p-10 md:flex-row md:items-end">
+          <div class="max-w-xl">
+            <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">
+              Your Evening Table in Virar · Open Till 11:45 PM
+            </p>
+            <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-3xl font-normal leading-tight text-white sm:text-5xl">
+              Craft your own pie, <br />
+              <span class="italic text-[#f3e6b3]">watch toppings land live.</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/demos/pizza-shop/custom"
+              class="inline-flex min-h-12 items-center rounded-full bg-[#d94e34] px-6 py-3 text-sm font-extrabold text-white shadow-xl shadow-[#d94e34]/25 transition-transform hover:-translate-y-0.5 hover:bg-[#c24129]"
+            >
+              Build Custom Pizza →
+            </a>
+            <a
+              href="/demos/pizza-shop/menu"
+              class="inline-flex min-h-12 items-center rounded-full border border-white/25 bg-black/50 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#111113]"
+            >
+              View Menu
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </DemoLayout>
 
 <style>
@@ -930,45 +479,9 @@ const heroWords = [
     }
   }
 
-  @keyframes toppingDropIn {
-    0% {
-      opacity: 0;
-      transform: translate(-50%, -50%) translateY(-230px) scale(1.48);
-    }
-    74% {
-      opacity: 1;
-      transform: translate(-50%, -50%) translateY(5px) scale(0.95);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -50%) translateY(0) scale(1);
-    }
-  }
-
-  @keyframes honeyReveal {
-    0% {
-      opacity: 0;
-      transform: translateY(-160px) scale(1.16);
-    }
-    75% {
-      opacity: 0.96;
-      transform: translateY(3px) scale(0.98);
-    }
-    100% {
-      opacity: 0.92;
-      transform: translateY(0) scale(1);
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .pizza-hero-poster {
       animation: pizzaKenBurns 18s ease-in-out infinite;
-    }
-    .topping-piece-enter {
-      animation: toppingDropIn 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .honey-layer-enter {
-      animation: honeyReveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
 </style>
@@ -976,12 +489,11 @@ const heroWords = [
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { customToppings } from '../../data/pizza-demo';
-  import { whatsappNumber } from '../../data/site';
+  import { initNapoliChrome } from '../../scripts/napoli-cart';
 
   gsap.registerPlugin(ScrollTrigger);
+  initNapoliChrome();
 
-  // 1. Hero Video Playback: ensures smooth autoplay when reduced-motion is off
   const heroVideo = document.getElementById('pizza-hero-video') as HTMLVideoElement | null;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (heroVideo) {
@@ -993,12 +505,26 @@ const heroWords = [
     }
   }
 
-  // 1b. Café Troebel-style pinned sticky letter-drop on scroll + smooth desktop pizza-slice cursor
-  if (!prefersReduced) {
-    const heroTrack = document.getElementById('hero-scroll-track');
+  const siteHeader = document.getElementById('site-header');
+  const heroTrackEl = document.getElementById('hero-scroll-track');
+  if (siteHeader && heroTrackEl) {
+    const syncHeaderBg = () => {
+      const passedHero = window.scrollY > heroTrackEl.offsetHeight * 0.72;
+      siteHeader.classList.toggle('bg-[#111113]/90', passedHero);
+      siteHeader.classList.toggle('backdrop-blur-lg', passedHero);
+      siteHeader.classList.toggle('border-b', passedHero);
+      siteHeader.classList.toggle('border-white/10', passedHero);
+      siteHeader.classList.toggle('max-sm:top-0', passedHero);
+      siteHeader.classList.toggle('max-sm:top-[37px]', !passedHero);
+    };
+    window.addEventListener('scroll', syncHeaderBg, { passive: true });
+    syncHeaderBg();
+  }
+
+  if (!prefersReduced && heroTrackEl) {
     const dropLetters = document.querySelectorAll<HTMLElement>('.hero-drop-letter');
     const scrollCue = document.getElementById('hero-scroll-cue');
-    if (heroTrack && dropLetters.length > 0) {
+    if (dropLetters.length > 0) {
       gsap.to(dropLetters, {
         y: (_idx, el) => Number((el as HTMLElement).dataset.dropY || 180) * 1.9,
         x: (_idx, el) => Number((el as HTMLElement).dataset.dropX || 0) * 1.4,
@@ -1006,455 +532,25 @@ const heroWords = [
         opacity: 0,
         ease: 'power1.in',
         scrollTrigger: {
-          trigger: heroTrack,
+          trigger: heroTrackEl,
           start: 'top top',
-          // Finish dropping ALL letters cleanly before the bottom curved section rises over the video
           end: '48% top',
           scrub: 0.5,
         },
       });
     }
-    if (heroTrack && scrollCue) {
+    if (scrollCue) {
       gsap.to(scrollCue, {
         opacity: 0,
         y: 28,
         ease: 'none',
         scrollTrigger: {
-          trigger: heroTrack,
+          trigger: heroTrackEl,
           start: 'top top',
           end: '18% top',
           scrub: true,
         },
       });
     }
-
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const cursorEl = document.getElementById('pizza-cursor');
-    const cursorSvg = document.getElementById('pizza-cursor-svg');
-    if (canHover && cursorEl && cursorSvg) {
-      cursorEl.classList.remove('hidden');
-      const moveX = gsap.quickTo(cursorEl, 'left', { duration: 0.18, ease: 'power3.out' });
-      const moveY = gsap.quickTo(cursorEl, 'top', { duration: 0.18, ease: 'power3.out' });
-      const tiltTo = gsap.quickTo(cursorSvg, 'rotation', { duration: 0.25, ease: 'power2.out' });
-      let lastX = 0;
-
-      window.addEventListener(
-        'pointermove',
-        (e) => {
-          cursorEl.style.opacity = '1';
-          moveX(e.clientX + 14);
-          moveY(e.clientY + 14);
-          const vx = Math.max(-24, Math.min(24, (e.clientX - lastX) * 0.65));
-          tiltTo(vx);
-          lastX = e.clientX;
-        },
-        { passive: true },
-      );
-
-      document.addEventListener('mouseleave', () => {
-        cursorEl.style.opacity = '0';
-      });
-    }
   }
-
-  // 2. Category Filter Bar
-  const filterPills = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
-  const menuSections = document.querySelectorAll<HTMLElement>('[data-menu-section]');
-  filterPills.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.filter || 'all';
-      filterPills.forEach((p) => {
-        const active = p === btn;
-        p.classList.toggle('bg-white', active);
-        p.classList.toggle('text-[#111113]', active);
-        p.classList.toggle('border-white', active);
-        p.classList.toggle('bg-neutral-800/80', !active);
-        p.classList.toggle('text-neutral-200', !active);
-        p.classList.toggle('border-white/15', !active);
-      });
-      menuSections.forEach((sec) => {
-        const cat = sec.getAttribute('data-menu-section');
-        if (cat === 'all-only') {
-          sec.classList.toggle('hidden', target !== 'all');
-        } else {
-          sec.classList.toggle('hidden', target !== 'all' && cat !== target);
-        }
-      });
-    });
-  });
-
-  // 3. Interactive Custom Pizza Builder
-  const stageScaler = document.getElementById('custom-pizza-stage-scaler');
-  const layersRoot = document.getElementById('custom-pizza-layers');
-  const sauceOverlay = document.getElementById('custom-sauce-overlay');
-  const totalEl = document.getElementById('custom-total-price');
-  const stageSummaryEl = document.getElementById('custom-stage-summary');
-  const counterEl = document.getElementById('custom-topping-counter');
-
-  const state = {
-    sizeId: '12',
-    sizeLabel: 'Medium (12")',
-    sizeServes: '1–2 people',
-    sizePrice: 375,
-    sizeScale: 0.86,
-    sauceId: 'red',
-    sauceLabel: 'San Marzano Red',
-    saucePrice: 0,
-    toppings: new Set<string>(['mozzarella', 'basil']),
-  };
-
-  function renderToppingLayer(toppingId: string, animate: boolean) {
-    if (!layersRoot) return;
-    const t = customToppings.find((x) => x.id === toppingId);
-    if (!t) return;
-
-    const existing = layersRoot.querySelector(`[data-layer-id="${toppingId}"]`);
-    if (existing) existing.remove();
-    if (!state.toppings.has(toppingId)) return;
-
-    const layer = document.createElement('div');
-    layer.setAttribute('data-layer-id', toppingId);
-    layer.className = 'absolute inset-0 pointer-events-none';
-
-    if (t.isOverlay) {
-      const img = document.createElement('img');
-      img.src = t.sprite;
-      img.alt = '';
-      img.draggable = false;
-      img.className = `h-full w-full select-none object-contain ${animate ? 'honey-layer-enter' : ''}`;
-      img.style.transform = 'scale(0.88, 0.72) translateY(1%)';
-      layer.appendChild(img);
-    } else {
-      t.pieces.forEach((p, idx) => {
-        const v = p.y / 100;
-        const mappedX = 50 + (p.x - 50) * (0.90 + 0.14 * v);
-        const y900 = 50 + (p.y - 50) * 0.74 + 1;
-        const mappedY = ((y900 - 7.778) / 84.444) * 100;
-
-        const holder = document.createElement('div');
-        holder.className = `absolute select-none ${animate ? 'topping-piece-enter' : ''}`;
-        holder.style.left = `${mappedX}%`;
-        holder.style.top = `${mappedY}%`;
-        holder.style.width = `${t.sizePct}%`;
-        holder.style.transform = 'translate(-50%, -50%)';
-        if (animate) {
-          holder.style.animationDelay = `${idx * 36}ms`;
-        }
-        const img = document.createElement('img');
-        img.src = t.sprite;
-        img.alt = '';
-        img.draggable = false;
-        img.className = 'block h-auto w-full select-none';
-        img.style.transform = `scaleY(0.76) rotate(${p.rot}deg) scale(${p.scale || 1})`;
-        holder.appendChild(img);
-        layer.appendChild(holder);
-      });
-    }
-
-    layersRoot.appendChild(layer);
-  }
-
-  function updateCustomSummary() {
-    let price = state.sizePrice + state.saucePrice;
-    for (const id of state.toppings) {
-      const t = customToppings.find((x) => x.id === id);
-      if (t) price += t.price;
-    }
-    if (totalEl) totalEl.textContent = `₹${price}`;
-    if (stageSummaryEl) stageSummaryEl.textContent = `${state.sizeLabel} · ${state.sizeServes} · ${state.sauceLabel}`;
-    if (counterEl) {
-      const count = state.toppings.size;
-      counterEl.textContent = count === 1 ? '1 topping' : `${count} toppings`;
-    }
-    if (stageScaler) {
-      stageScaler.style.transform = `scale(${state.sizeScale})`;
-    }
-
-    if (sauceOverlay) {
-      if (state.sauceId === 'white') {
-        sauceOverlay.style.background =
-          'radial-gradient(circle, rgba(247,239,220,0.88) 45%, rgba(235,222,193,0.68) 78%, transparent 100%)';
-        sauceOverlay.style.opacity = '1';
-      } else if (state.sauceId === 'pesto') {
-        sauceOverlay.style.background =
-          'radial-gradient(circle, rgba(58,118,46,0.78) 42%, rgba(44,96,35,0.62) 76%, transparent 100%)';
-        sauceOverlay.style.opacity = '1';
-      } else {
-        sauceOverlay.style.opacity = '0';
-      }
-    }
-  }
-
-  // Initial toppings render
-  for (const id of state.toppings) {
-    renderToppingLayer(id, false);
-  }
-  updateCustomSummary();
-
-  // Size selection
-  document.querySelectorAll<HTMLButtonElement>('.size-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.sizeId = btn.dataset.sizeId || '12';
-      state.sizeLabel = btn.dataset.sizeLabel || 'Medium (12")';
-      state.sizeServes = btn.dataset.sizeServes || '1–2 people';
-      state.sizePrice = Number(btn.dataset.sizePrice || 375);
-      state.sizeScale = Number(btn.dataset.sizeScale || 0.86);
-
-      document.querySelectorAll<HTMLButtonElement>('.size-pill').forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('border-[#d94e34]', active);
-        b.classList.toggle('bg-[#d94e34]/15', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('border-white/12', !active);
-        b.classList.toggle('bg-white/5', !active);
-        b.classList.toggle('text-neutral-300', !active);
-      });
-      updateCustomSummary();
-    });
-  });
-
-  // Sauce selection
-  document.querySelectorAll<HTMLButtonElement>('.sauce-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.sauceId = btn.dataset.sauceId || 'red';
-      state.sauceLabel = btn.dataset.sauceLabel || 'San Marzano Red';
-      state.saucePrice = Number(btn.dataset.saucePrice || 0);
-
-      document.querySelectorAll<HTMLButtonElement>('.sauce-pill').forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('border-amber-300/70', active);
-        b.classList.toggle('bg-amber-300/12', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('border-white/12', !active);
-        b.classList.toggle('bg-white/5', !active);
-        b.classList.toggle('text-neutral-300', !active);
-      });
-      updateCustomSummary();
-    });
-  });
-
-  function setToppingButtonState(btn: Element, isActive: boolean) {
-    btn.setAttribute('aria-pressed', String(isActive));
-    btn.classList.toggle('is-active', isActive);
-    const disc = btn.querySelector('[data-topping-disc]');
-    const badge = btn.querySelector('[data-topping-badge]');
-    if (disc) {
-      disc.classList.toggle('border-[#d94e34]', isActive);
-      disc.classList.toggle('bg-[#2a1c19]', isActive);
-      disc.classList.toggle('ring-2', isActive);
-      disc.classList.toggle('ring-[#d94e34]/45', isActive);
-      disc.classList.toggle('shadow-lg', isActive);
-      disc.classList.toggle('shadow-[#d94e34]/15', isActive);
-      disc.classList.toggle('border-white/15', !isActive);
-      disc.classList.toggle('bg-[#1b1f27]', !isActive);
-    }
-    if (badge) {
-      badge.classList.toggle('scale-100', isActive);
-      badge.classList.toggle('scale-0', !isActive);
-    }
-  }
-
-  // Circular topping disc toggle
-  document.querySelectorAll<HTMLButtonElement>('.topping-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.toppingId;
-      if (!id) return;
-      if (state.toppings.has(id)) {
-        state.toppings.delete(id);
-      } else {
-        state.toppings.add(id);
-      }
-      const isActive = state.toppings.has(id);
-      setToppingButtonState(btn, isActive);
-
-      renderToppingLayer(id, true);
-      updateCustomSummary();
-    });
-  });
-
-  // Clear toppings
-  document.getElementById('custom-reset-btn')?.addEventListener('click', () => {
-    state.toppings.clear();
-    if (layersRoot) layersRoot.textContent = '';
-    document.querySelectorAll('.topping-pill').forEach((btn) => {
-      setToppingButtonState(btn, false);
-    });
-    updateCustomSummary();
-  });
-
-  // 4. Shared Order Bag & WhatsApp Preview Drawer
-  type CartItem = { key: string; name: string; detail?: string; price: number; qty: number };
-  const cart: CartItem[] = [];
-  const countBadges = document.querySelectorAll('[data-cart-count]');
-  const fabTotalEl = document.getElementById('fab-cart-total');
-  const drawerTotalEl = document.getElementById('drawer-cart-total');
-  const cartListEl = document.getElementById('cart-items-list');
-  const waPreviewEl = document.getElementById('wa-order-preview');
-  const waSendBtn = document.getElementById('wa-send-btn') as HTMLAnchorElement | null;
-  const cartModal = document.getElementById('cart-modal');
-
-  function addItemToCart(item: Omit<CartItem, 'qty'>) {
-    const existing = cart.find((c) => c.key === item.key);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({ ...item, qty: 1 });
-    }
-    renderCart();
-  }
-
-  function renderCart() {
-    let totalQty = 0;
-    let totalPrice = 0;
-    const waLines = [];
-
-    if (cartListEl) cartListEl.textContent = '';
-
-    if (cart.length === 0) {
-      if (cartListEl) {
-        const empty = document.createElement('p');
-        empty.className = 'rounded-2xl border border-dashed border-white/15 p-6 text-center text-sm text-neutral-400';
-        empty.textContent = 'Your order bag is empty. Tap + Add on any pizza, side, drink, or build a custom pie.';
-        cartListEl.appendChild(empty);
-      }
-    } else {
-      cart.forEach((entry, idx) => {
-        totalQty += entry.qty;
-        const sub = entry.qty * entry.price;
-        totalPrice += sub;
-        waLines.push(`• ${entry.qty} × ${entry.name}${entry.detail ? ` (${entry.detail})` : ''} — ₹${sub}`);
-
-        if (cartListEl) {
-          const row = document.createElement('div');
-          row.className = 'flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-[#1b1b1f] p-3.5';
-
-          const info = document.createElement('div');
-          info.className = 'min-w-0 flex-1';
-          const title = document.createElement('p');
-          title.className = 'text-sm font-extrabold text-white';
-          title.textContent = entry.name;
-          info.appendChild(title);
-          if (entry.detail) {
-            const subTxt = document.createElement('p');
-            subTxt.className = 'mt-0.5 text-xs text-neutral-400';
-            subTxt.textContent = entry.detail;
-            info.appendChild(subTxt);
-          }
-          const unitPrice = document.createElement('p');
-          unitPrice.className = 'mt-1 text-xs font-bold text-amber-300';
-          unitPrice.textContent = `₹${sub}`;
-          info.appendChild(unitPrice);
-
-          const controls = document.createElement('div');
-          controls.className = 'flex items-center gap-1.5';
-          const minus = document.createElement('button');
-          minus.type = 'button';
-          minus.className = 'grid h-8 w-8 place-items-center rounded-full border border-white/15 text-sm font-bold hover:border-white';
-          minus.textContent = '−';
-          minus.addEventListener('click', () => {
-            entry.qty -= 1;
-            if (entry.qty <= 0) cart.splice(idx, 1);
-            renderCart();
-          });
-
-          const qSpan = document.createElement('span');
-          qSpan.className = 'w-5 text-center text-xs font-extrabold';
-          qSpan.textContent = String(entry.qty);
-
-          const plus = document.createElement('button');
-          plus.type = 'button';
-          plus.className = 'grid h-8 w-8 place-items-center rounded-full border border-white/15 text-sm font-bold hover:border-white';
-          plus.textContent = '+';
-          plus.addEventListener('click', () => {
-            entry.qty += 1;
-            renderCart();
-          });
-
-          controls.append(minus, qSpan, plus);
-          row.append(info, controls);
-          cartListEl.appendChild(row);
-        }
-      });
-    }
-
-    countBadges.forEach((b) => (b.textContent = String(totalQty)));
-    if (fabTotalEl) fabTotalEl.textContent = `₹${totalPrice}`;
-    if (drawerTotalEl) drawerTotalEl.textContent = `₹${totalPrice}`;
-
-    const message =
-      cart.length > 0
-        ? `Hi Napoli Crusto, I would like to order:\n${waLines.join('\n')}\n\nTotal: ₹${totalPrice}`
-        : 'Hi Napoli Crusto, I would like to place an order.';
-    if (waPreviewEl) waPreviewEl.textContent = message;
-    if (waSendBtn) {
-      waSendBtn.href = whatsappNumber
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-        : '#';
-    }
-  }
-
-  // Menu & Hero quick-add buttons
-  document.querySelectorAll('[data-add-item]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-id') || '';
-      const name = btn.getAttribute('data-name') || 'Item';
-      const price = Number(btn.getAttribute('data-price') || 0);
-      addItemToCart({ key: id, name, price });
-
-      const original = btn.textContent;
-      btn.textContent = 'Added ✓';
-      setTimeout(() => {
-        btn.textContent = original;
-      }, 900);
-    });
-  });
-
-  // Add Custom Pizza button
-  const addCustomBtn = document.getElementById('add-custom-pizza-btn');
-  addCustomBtn?.addEventListener('click', () => {
-    let price = state.sizePrice + state.saucePrice;
-    const names: string[] = [];
-    for (const id of state.toppings) {
-      const t = customToppings.find((x) => x.id === id);
-      if (t) {
-        price += t.price;
-        names.push(t.label);
-      }
-    }
-    const detail = `${state.sizeLabel}, ${state.sauceLabel}${names.length ? ` · ${names.join(', ')}` : ' · Plain cheese-less base'}`;
-    addItemToCart({
-      key: `custom-${state.sizeId}-${state.sauceId}-${[...state.toppings].sort().join('-')}`,
-      name: 'Custom Neapolitan Pizza',
-      detail,
-      price,
-    });
-
-    const original = addCustomBtn.textContent;
-    addCustomBtn.textContent = 'Added to Order ✓';
-    setTimeout(() => {
-      addCustomBtn.textContent = original;
-    }, 1000);
-  });
-
-  // Cart drawer open/close
-  function openCart() {
-    cartModal?.classList.remove('hidden');
-    cartModal?.classList.add('flex');
-  }
-  function closeCart() {
-    cartModal?.classList.add('hidden');
-    cartModal?.classList.remove('flex');
-  }
-
-  document.getElementById('open-cart-top')?.addEventListener('click', openCart);
-  document.getElementById('open-cart-fab')?.addEventListener('click', openCart);
-  document.getElementById('close-cart-btn')?.addEventListener('click', closeCart);
-  cartModal?.addEventListener('click', (e) => {
-    if (e.target === cartModal) closeCart();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && cartModal && !cartModal.classList.contains('hidden')) closeCart();
-  });
-
-  renderCart();
 </script>

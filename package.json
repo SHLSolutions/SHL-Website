@@ -21,8 +21,10 @@
     "@fontsource/anton": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
+    "@types/qrcode": "^1.5.6",
     "astro": "^7.4.4",
     "gsap": "^3.15.0",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.3"
   }
 }

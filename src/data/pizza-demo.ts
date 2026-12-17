@@ -1,7 +1,7 @@
 export type MenuItem = {
   id: string;
   name: string;
-  category: 'pizza' | 'side' | 'beverage';
+  category: 'pizza' | 'pasta' | 'side' | 'beverage' | 'dessert';
   tag?: string;
   veg: boolean;
   price: number;
@@ -51,6 +51,7 @@ export const heroBestSellers: {
   name: string;
   subtitle: string;
   price: number;
+  veg: boolean;
   img: string;
   categoryLabel: string;
 }[] = [
@@ -60,6 +61,7 @@ export const heroBestSellers: {
     name: 'Margherita DOP',
     subtitle: 'San Marzano · Fior di Latte · Basil',
     price: 395,
+    veg: true,
     img: '/images/demos/pizza/pizza-margherita.webp',
     categoryLabel: 'Wood-Fired Pizza',
   },
@@ -69,6 +71,7 @@ export const heroBestSellers: {
     name: 'Diavola Hot Honey',
     subtitle: 'Crisp Pepperoni · Chili Honey Drizzle',
     price: 525,
+    veg: false,
     img: '/images/demos/pizza/pizza-pepperoni.webp',
     categoryLabel: 'Wood-Fired Pizza',
   },
@@ -78,6 +81,7 @@ export const heroBestSellers: {
     name: 'Rosemary Garlic Knots',
     subtitle: '6 Warm Knots · Marinara Dip',
     price: 215,
+    veg: true,
     img: '/images/demos/pizza/side-garlic-knots.webp',
     categoryLabel: 'Oven Side',
   },
@@ -87,6 +91,7 @@ export const heroBestSellers: {
     name: 'Blood Orange Spritz',
     subtitle: 'Sparkling Citrus · Fresh Rosemary',
     price: 185,
+    veg: true,
     img: '/images/demos/pizza/drink-blood-orange.webp',
     categoryLabel: 'Craft Beverage',
   },
@@ -149,7 +154,53 @@ export const menuItems: MenuItem[] = [
     alt: 'Four cheese and caramelized onion Neapolitan pizza',
   },
 
-  // Sides & Pasta (4)
+  // Pasta (4)
+  {
+    id: 'penne-arrabbiata',
+    name: 'Skillet Penne Arrabbiata',
+    category: 'pasta',
+    tag: 'Baked Pasta',
+    veg: true,
+    price: 365,
+    desc: 'Al dente penne finished in spicy garlic San Marzano sauce under a bubbly mozzarella crust in cast iron.',
+    img: '/images/demos/pizza/side-penne.webp',
+    alt: 'Baked penne arrabbiata pasta in cast iron skillet',
+  },
+  {
+    id: 'truffle-rigatoni',
+    name: 'Truffle Cream Rigatoni',
+    category: 'pasta',
+    tag: 'Chef Special',
+    veg: true,
+    price: 415,
+    desc: 'Velvety parmesan-garlic cream, sautéed wild mushrooms, shaved Grana Padano and crispy sage.',
+    img: '/images/demos/pizza/side-rigatoni.webp',
+    alt: 'Creamy truffle mushroom rigatoni pasta',
+  },
+  {
+    id: 'pesto-burrata-spaghetti',
+    name: 'Emerald Pesto Spaghetti',
+    category: 'pasta',
+    tag: 'Fresh Burrata',
+    veg: true,
+    price: 445,
+    desc: 'Fresh spaghetti tossed in sweet basil walnut pesto, crowned with torn creamy burrata and toasted pine nuts.',
+    img: '/images/demos/pizza/pasta-pesto.webp',
+    alt: 'Emerald basil pesto spaghetti with burrata',
+  },
+  {
+    id: 'lasagna-al-forno',
+    name: 'Wood-Fired Lasagna al Forno',
+    category: 'pasta',
+    tag: 'Brick-Oven Baked',
+    veg: true,
+    price: 465,
+    desc: 'Slow-layered pasta sheets, roasted vegetable ragu, four Italian cheeses and golden charred mozzarella edges.',
+    img: '/images/demos/pizza/pasta-lasagna.webp',
+    alt: 'Bubbling wood-fired lasagna al forno in cast iron dish',
+  },
+
+  // Oven Sides (2)
   {
     id: 'garlic-bread',
     name: 'Pull-Apart Garlic Bread',
@@ -172,27 +223,50 @@ export const menuItems: MenuItem[] = [
     img: '/images/demos/pizza/side-garlic-knots.webp',
     alt: 'Rosemary parmesan garlic knots with marinara dip',
   },
+
+  // Desserts (4)
   {
-    id: 'penne-arrabbiata',
-    name: 'Skillet Penne Arrabbiata',
-    category: 'side',
-    tag: 'Baked Pasta',
+    id: 'classic-tiramisu',
+    name: 'Classic Espresso Tiramisu',
+    category: 'dessert',
+    tag: 'Eggless Available',
     veg: true,
-    price: 365,
-    desc: 'Al dente penne finished in spicy garlic San Marzano sauce under a bubbly mozzarella crust in cast iron.',
-    img: '/images/demos/pizza/side-penne.webp',
-    alt: 'Baked penne arrabbiata pasta in cast iron skillet',
+    price: 295,
+    desc: 'Espresso-soaked savoiardi layered with whipped mascarpone cream and generous bitter Dutch cocoa.',
+    img: '/images/demos/pizza/dessert-tiramisu.webp',
+    alt: 'Classic Italian espresso tiramisu slice dusted with cocoa',
   },
   {
-    id: 'truffle-rigatoni',
-    name: 'Truffle Cream Rigatoni',
-    category: 'side',
-    tag: 'Baked Pasta',
+    id: 'nutella-calzone',
+    name: 'Wood-Fired Nutella Calzone',
+    category: 'dessert',
+    tag: 'Warm & Melted',
     veg: true,
-    price: 415,
-    desc: 'Velvety parmesan-garlic cream, sautéed wild mushrooms, shaved Grana Padano and crispy sage.',
-    img: '/images/demos/pizza/side-rigatoni.webp',
-    alt: 'Creamy truffle mushroom rigatoni pasta',
+    price: 345,
+    desc: 'Blistered Neapolitan fold stuffed with molten Nutella, roasted Piedmont hazelnuts and icing sugar dust.',
+    img: '/images/demos/pizza/dessert-nutella-calzone.webp',
+    alt: 'Wood-fired Nutella and hazelnut dessert pizza calzone',
+  },
+  {
+    id: 'salted-caramel-panna-cotta',
+    name: 'Salted Caramel Panna Cotta',
+    category: 'dessert',
+    veg: true,
+    price: 265,
+    desc: 'Silky vanilla-bean custard set light, finished with warm salted caramel drip and crushed roasted pistachios.',
+    img: '/images/demos/pizza/dessert-panna-cotta.webp',
+    alt: 'Italian vanilla bean panna cotta with salted caramel',
+  },
+  {
+    id: 'molten-chocolate-tart',
+    name: 'Molten Dark Chocolate Tart',
+    category: 'dessert',
+    tag: 'With Gelato',
+    veg: true,
+    price: 325,
+    desc: 'Warm 70% dark chocolate ganache tart with flaky sea salt served alongside Madagascar vanilla bean gelato.',
+    img: '/images/demos/pizza/dessert-chocolate-tart.webp',
+    alt: 'Warm molten dark chocolate tart with vanilla gelato',
   },
 
   // Beverages (4)
