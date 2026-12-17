@@ -116,8 +116,11 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-base font-extrabold tracking-tight text-white">Napoli Crusto · Counter POS</h1>
-              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.65rem] font-extrabold text-emerald-300">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Live Sync
+              <span
+                id="backend-sync-badge"
+                class="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-extrabold text-amber-200"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span> Checking Sync...
               </span>
             </div>
             <p class="text-[0.7rem] text-neutral-400">Counter Accept · 8-Table QR Sessions · 80mm Thermal Printer</p>

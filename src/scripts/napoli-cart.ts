@@ -1,22 +1,16 @@
 import gsap from 'gsap';
 import { whatsappNumber } from '../data/site';
+import { DEFAULT_POS_SETTINGS, type NapoliCartItem, type OrderMode, type PosOrder, type PosSettings } from '../data/pos-shared';
 import {
   clearCustomerTableSession,
   computeTaxBreakdown,
-  loadPosState,
+  fetchPublicConfig,
   resolveCustomerTableSession,
   submitCustomerOrder,
   subscribePosEvents,
-  type OrderMode,
 } from './napoli-pos';
 
-export type NapoliCartItem = {
-  key: string;
-  name: string;
-  detail?: string;
-  price: number;
-  qty: number;
-};
+export type { NapoliCartItem };
 
 const STORAGE_KEY = 'napoli-crusto-cart-v1';
 const LAST_ORDER_KEY = 'napoli-crusto-last-order-id';
@@ -76,7 +70,9 @@ export function initNapoliChrome() {
 
   // 2. Shared persistent Order Bag + QR Table Session + Live POS Tracker
   let cart: NapoliCartItem[] = loadCart();
-  let sessionState = resolveCustomerTableSession();
+  let sessionState: Awaited<ReturnType<typeof resolveCustomerTableSession>> = { kind: 'none' };
+  let publicSettings: PosSettings = { ...DEFAULT_POS_SETTINGS };
+  let trackedOrder: PosOrder | null = null;
   let orderMode: OrderMode = 'dine_in';
   let otpVerified = false;
   let lastOrderId = localStorage.getItem(LAST_ORDER_KEY) || '';
@@ -135,8 +131,7 @@ export function initNapoliChrome() {
   }
 
   function syncModeUI() {
-    const pos = loadPosState();
-    if (!pos.settings.deliveryEnabled && orderMode === 'delivery') {
+    if (!publicSettings.deliveryEnabled && orderMode === 'delivery') {
       orderMode = 'dine_in';
     }
 
@@ -151,7 +146,7 @@ export function initNapoliChrome() {
     });
 
     if (deliveryBtn) {
-      deliveryBtn.classList.toggle('hidden', !pos.settings.deliveryEnabled);
+      deliveryBtn.classList.toggle('hidden', !publicSettings.deliveryEnabled);
     }
 
     dineInBox?.classList.toggle('hidden', orderMode !== 'dine_in');
@@ -199,16 +194,11 @@ export function initNapoliChrome() {
   }
 
   function syncLiveOrderCard() {
-    if (!liveCard || !lastOrderId) {
+    if (!liveCard || !trackedOrder) {
       liveCard?.classList.add('hidden');
       return;
     }
-    const pos = loadPosState();
-    const order = pos.orders.find((o) => o.id === lastOrderId);
-    if (!order) {
-      liveCard.classList.add('hidden');
-      return;
-    }
+    const order = trackedOrder;
     liveCard.classList.remove('hidden');
     if (liveOrderIdEl) {
       const place =
@@ -331,14 +321,13 @@ export function initNapoliChrome() {
       });
     }
 
-    const pos = loadPosState();
-    const taxes = computeTaxBreakdown(cart, pos.settings.taxMode);
+    const taxes = computeTaxBreakdown(cart, publicSettings.taxMode);
     countBadges.forEach((b) => (b.textContent = String(totalQty)));
     if (fabTotalEl) fabTotalEl.textContent = `₹${taxes.grandTotal}`;
     if (drawerSubtotalEl) drawerSubtotalEl.textContent = `₹${taxes.subtotal}`;
     if (drawerGstLabelEl) {
       drawerGstLabelEl.textContent =
-        pos.settings.taxMode === 'exclusive_5'
+        publicSettings.taxMode === 'exclusive_5'
           ? 'GST (5% · CGST 2.5% + SGST 2.5%)'
           : 'Taxes & Charges (Prices Inclusive)';
     }
@@ -363,6 +352,20 @@ export function initNapoliChrome() {
         ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
         : '#';
     }
+  }
+
+  async function refreshRemoteCustomerState(resolveUrlScan = false) {
+    if (resolveUrlScan) {
+      sessionState = await resolveCustomerTableSession();
+    } else if (sessionState.kind === 'active') {
+      sessionState = await resolveCustomerTableSession();
+    }
+    const cfg = await fetchPublicConfig(lastOrderId || undefined);
+    publicSettings = cfg.settings;
+    trackedOrder = cfg.order;
+    syncModeUI();
+    syncLiveOrderCard();
+    renderCart();
   }
 
   function addItem(item: Omit<NapoliCartItem, 'qty'>) {
@@ -423,7 +426,7 @@ export function initNapoliChrome() {
     }
   });
 
-  submitPosBtn?.addEventListener('click', () => {
+  submitPosBtn?.addEventListener('click', async () => {
     showFeedback('', false);
     if (cart.length === 0) {
       showFeedback('Add at least one item before sending to Counter POS.');
@@ -431,13 +434,12 @@ export function initNapoliChrome() {
     }
     const name = custNameInput?.value.trim() || 'Guest';
     if (orderMode === 'pickup') {
-      const pos = loadPosState();
       const phone = (custPhoneInput?.value || '').replace(/\D/g, '');
       if (phone.length < 10) {
         showFeedback('Please enter a 10-digit mobile number for Self-Pickup.');
         return;
       }
-      if (pos.settings.requirePickupOtp && !otpVerified) {
+      if (publicSettings.requirePickupOtp && !otpVerified) {
         showFeedback('Tap "Verify OTP" first (anti-prank check for pickup orders).');
         return;
       }
@@ -454,7 +456,9 @@ export function initNapoliChrome() {
           : Number(demoTableSelect?.value || 4)
         : undefined;
 
-    const order = submitCustomerOrder({
+    submitPosBtn.disabled = true;
+    submitPosBtn.textContent = 'Sending...';
+    const result = await submitCustomerOrder({
       mode: orderMode,
       tableNo,
       tableSessionId: sessionState.kind === 'active' ? sessionState.session.sessionId : undefined,
@@ -465,19 +469,24 @@ export function initNapoliChrome() {
       items: cart,
       note: custNoteInput?.value,
     });
+    submitPosBtn.disabled = false;
+    submitPosBtn.textContent = 'Send to Counter POS →';
 
-    lastOrderId = order.id;
-    localStorage.setItem(LAST_ORDER_KEY, order.id);
+    if (!result.ok) {
+      showFeedback(result.error);
+      await refreshRemoteCustomerState(false);
+      return;
+    }
 
-    // Clear bag cleanly after submitting to kitchen
+    lastOrderId = result.order.id;
+    trackedOrder = result.order;
+    localStorage.setItem(LAST_ORDER_KEY, result.order.id);
+
     cart = [];
     saveCart(cart);
-    sessionState = resolveCustomerTableSession();
     if (custNoteInput) custNoteInput.value = '';
-    syncModeUI();
-    renderCart();
-    syncLiveOrderCard();
-    showFeedback(`Sent ${order.id} to Counter Admin! Keep Admin tab open to hear live chime.`, false);
+    await refreshRemoteCustomerState(false);
+    showFeedback(`Sent ${result.order.id} to Counter Admin!`, false);
   });
 
   // Quick-add buttons on Menu / Home
@@ -499,8 +508,7 @@ export function initNapoliChrome() {
   function openCart() {
     cartModal?.classList.remove('hidden');
     cartModal?.classList.add('flex');
-    syncModeUI();
-    syncLiveOrderCard();
+    void refreshRemoteCustomerState(false);
   }
   function closeCart() {
     cartModal?.classList.add('hidden');
@@ -518,15 +526,21 @@ export function initNapoliChrome() {
   });
 
   subscribePosEvents(() => {
-    sessionState = resolveCustomerTableSession();
-    syncModeUI();
-    syncLiveOrderCard();
-    renderCart();
+    void refreshRemoteCustomerState(false);
   });
 
-  syncModeUI();
-  syncLiveOrderCard();
+  // Poll every 8s ONLY while page is visible and either drawer is open or an order/table is active
+  window.setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    const isDrawerOpen = cartModal && !cartModal.classList.contains('hidden');
+    const hasActiveOrder = Boolean(trackedOrder && trackedOrder.status !== 'settled' && trackedOrder.status !== 'rejected');
+    if (isDrawerOpen || hasActiveOrder || sessionState.kind === 'active') {
+      void refreshRemoteCustomerState(false);
+    }
+  }, 8000);
+
   renderCart();
+  void refreshRemoteCustomerState(true);
 
   return { addItem, openCart };
 }

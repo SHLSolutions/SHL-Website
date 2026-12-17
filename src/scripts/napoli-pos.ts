@@ -1,125 +1,73 @@
-import type { NapoliCartItem } from './napoli-cart';
+import {
+  DEFAULT_POS_SETTINGS,
+  SESSION_TTL_MS,
+  TABLE_CONFIGS,
+  buildConsolidatedTableBill,
+  buildOrderPayload,
+  computeTaxBreakdown,
+  type CustomerSessionCheck,
+  type NapoliCartItem,
+  type OrderMode,
+  type OrderStatus,
+  type PaymentMethod,
+  type PosOrder,
+  type PosSettings,
+  type PosState,
+  type TableConfig,
+  type TableSession,
+  type TaxMode,
+} from '../data/pos-shared';
 
-export type OrderMode = 'dine_in' | 'pickup' | 'delivery';
-export type OrderStatus = 'pending_accept' | 'accepted_kot' | 'served' | 'settled' | 'rejected';
-export type TaxMode = 'inclusive' | 'exclusive_5';
-
-export type TableConfig = {
-  tableNo: number;
-  token: string;
-  label: string;
-  seats: number;
+export {
+  DEFAULT_POS_SETTINGS,
+  TABLE_CONFIGS,
+  buildConsolidatedTableBill,
+  computeTaxBreakdown,
+  type CustomerSessionCheck,
+  type OrderMode,
+  type OrderStatus,
+  type PaymentMethod,
+  type PosOrder,
+  type PosSettings,
+  type PosState,
+  type TableConfig,
+  type TableSession,
+  type TaxMode,
 };
-
-export type TableSession = {
-  sessionId: string;
-  tableNo: number;
-  openedAt: string;
-  expiresAt: string;
-  guestName?: string;
-};
-
-export type PosOrder = {
-  id: string;
-  billNo: string;
-  createdAt: string;
-  mode: OrderMode;
-  tableNo?: number;
-  tableSessionId?: string;
-  customerName: string;
-  customerPhone?: string;
-  pickupOtpVerified?: boolean;
-  deliveryAddress?: string;
-  items: NapoliCartItem[];
-  subtotal: number;
-  cgst: number;
-  sgst: number;
-  roundOff: number;
-  grandTotal: number;
-  status: OrderStatus;
-  note?: string;
-  kotPrintedAt?: string;
-  settledAt?: string;
-  paymentMethod?: 'UPI' | 'Cash' | 'Card';
-};
-
-export type PosSettings = {
-  dineInEnabled: boolean;
-  pickupEnabled: boolean;
-  deliveryEnabled: boolean;
-  requirePickupOtp: boolean;
-  requireAdminOpenTable: boolean;
-  taxMode: TaxMode;
-  upiId: string;
-  shopPhone: string;
-};
-
-export type PosState = {
-  nextSeq: number;
-  orders: PosOrder[];
-  activeTables: Record<number, TableSession>;
-  revokedSessions: string[];
-  settings: PosSettings;
-};
-
-export type CustomerSessionCheck =
-  | { kind: 'none' }
-  | { kind: 'active'; session: TableSession; table: TableConfig }
-  | { kind: 'expired'; tableNo: number; reason: 'settled' | 'timed_out' | 'table_closed' }
-  | { kind: 'invalid_token' };
-
-export const TABLE_CONFIGS: TableConfig[] = [
-  { tableNo: 1, token: 'nc-9f4k2x', label: 'Table 1 · Window', seats: 2 },
-  { tableNo: 2, token: 'nc-3p8m7q', label: 'Table 2 · Patio', seats: 4 },
-  { tableNo: 3, token: 'nc-6v2w5z', label: 'Table 3 · Patio', seats: 4 },
-  { tableNo: 4, token: 'nc-4k9n1c', label: 'Table 4 · Oven View', seats: 4 },
-  { tableNo: 5, token: 'nc-8r3t6y', label: 'Table 5 · Center', seats: 4 },
-  { tableNo: 6, token: 'nc-2j5h9b', label: 'Table 6 · Lounge', seats: 6 },
-  { tableNo: 7, token: 'nc-7d4s3f', label: 'Table 7 · Corner', seats: 2 },
-  { tableNo: 8, token: 'nc-5m1g8v', label: 'Table 8 · Family', seats: 6 },
-];
 
 const POS_STATE_KEY = 'napoli-crusto-pos-v2';
 const CUSTOMER_SESSION_KEY = 'napoli-crusto-table-sess-v1';
 const SESSION_COOKIE_NAME = 'nc_table_sess';
 const CHANNEL_NAME = 'napoli-pos-channel';
-const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
 
-const DEFAULT_SETTINGS: PosSettings = {
-  dineInEnabled: true,
-  pickupEnabled: true,
-  deliveryEnabled: false,
-  requirePickupOtp: true,
-  requireAdminOpenTable: false,
-  taxMode: 'inclusive',
-  upiId: 'napolicrusto.virar@okaxis',
-  shopPhone: '+91 98200 45120',
-};
+let backendMode: 'unknown' | 'd1' | 'local' = 'unknown';
+
+export function getBackendMode(): 'unknown' | 'd1' | 'local' {
+  return backendMode;
+}
 
 function createDefaultState(): PosState {
   const now = Date.now();
-  const seededOrders: PosOrder[] = [
-    buildOrderPayload({
-      seq: 101,
-      mode: 'dine_in',
-      tableNo: 2,
-      tableSessionId: 'sess_seed_t2',
-      customerName: 'Aarav & Friends',
-      items: [
-        { key: 'margherita-dop', name: 'Margherita DOP', price: 395, qty: 1 },
-        { key: 'truffle-funghi', name: 'Truffle Wild Funghi', price: 545, qty: 1 },
-        { key: 'blood-orange-spritz', name: 'Blood Orange Spritz', price: 185, qty: 2 },
-      ],
-      status: 'accepted_kot',
-      taxMode: 'inclusive',
-      createdAt: new Date(now - 18 * 60 * 1000).toISOString(),
-      kotPrintedAt: new Date(now - 17 * 60 * 1000).toISOString(),
-    }),
-  ];
-
   return {
     nextSeq: 102,
-    orders: seededOrders,
+    orders: [
+      buildOrderPayload({
+        seq: 101,
+        mode: 'dine_in',
+        tableNo: 2,
+        tableSessionId: 'sess_seed_t2',
+        customerName: 'Aarav & Friends',
+        items: [
+          { key: 'margherita-dop', name: 'Margherita DOP', price: 395, qty: 1 },
+          { key: 'truffle-funghi', name: 'Truffle Wild Funghi', price: 545, qty: 1 },
+          { key: 'blood-orange-spritz', name: 'Blood Orange Spritz', price: 185, qty: 2 },
+        ],
+        status: 'accepted_kot',
+        taxMode: 'inclusive',
+        createdAt: new Date(now - 18 * 60 * 1000).toISOString(),
+        kotPrintedAt: new Date(now - 17 * 60 * 1000).toISOString(),
+      }),
+    ],
     activeTables: {
       2: {
         sessionId: 'sess_seed_t2',
@@ -130,65 +78,16 @@ function createDefaultState(): PosState {
       },
     },
     revokedSessions: [],
-    settings: { ...DEFAULT_SETTINGS },
+    settings: { ...DEFAULT_POS_SETTINGS },
   };
 }
 
-export function computeTaxBreakdown(items: NapoliCartItem[], taxMode: TaxMode = 'inclusive') {
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-  if (taxMode === 'inclusive') {
-    return { subtotal, cgst: 0, sgst: 0, roundOff: 0, grandTotal: subtotal };
-  }
-  const cgst = Math.round(subtotal * 0.025 * 100) / 100;
-  const sgst = Math.round(subtotal * 0.025 * 100) / 100;
-  const rawTotal = subtotal + cgst + sgst;
-  const grandTotal = Math.round(rawTotal);
-  const roundOff = Math.round((grandTotal - rawTotal) * 100) / 100;
-  return { subtotal, cgst, sgst, roundOff, grandTotal };
-}
-
-function buildOrderPayload(input: {
-  seq: number;
-  mode: OrderMode;
-  tableNo?: number;
-  tableSessionId?: string;
-  customerName: string;
-  customerPhone?: string;
-  pickupOtpVerified?: boolean;
-  deliveryAddress?: string;
-  items: NapoliCartItem[];
-  status: OrderStatus;
-  taxMode?: TaxMode;
-  note?: string;
-  createdAt?: string;
-  kotPrintedAt?: string;
-}): PosOrder {
-  const taxes = computeTaxBreakdown(input.items, input.taxMode || 'inclusive');
-  return {
-    id: `ORD-${input.seq}`,
-    billNo: `NC-2026-0${input.seq}`,
-    createdAt: input.createdAt || new Date().toISOString(),
-    mode: input.mode,
-    tableNo: input.tableNo,
-    tableSessionId: input.tableSessionId,
-    customerName: input.customerName.trim() || 'Walk-in Guest',
-    customerPhone: input.customerPhone?.trim() || undefined,
-    pickupOtpVerified: input.pickupOtpVerified,
-    deliveryAddress: input.deliveryAddress?.trim() || undefined,
-    items: input.items.map((item) => ({ ...item })),
-    ...taxes,
-    status: input.status,
-    note: input.note?.trim() || undefined,
-    kotPrintedAt: input.kotPrintedAt,
-  };
-}
-
-export function loadPosState(): PosState {
+export function loadLocalPosState(): PosState {
   try {
     const raw = localStorage.getItem(POS_STATE_KEY);
     if (!raw) {
       const initial = createDefaultState();
-      savePosState(initial, false);
+      saveLocalPosState(initial, false);
       return initial;
     }
     const parsed = JSON.parse(raw) as Partial<PosState>;
@@ -197,14 +96,19 @@ export function loadPosState(): PosState {
       orders: Array.isArray(parsed.orders) ? parsed.orders : [],
       activeTables: parsed.activeTables && typeof parsed.activeTables === 'object' ? parsed.activeTables : {},
       revokedSessions: Array.isArray(parsed.revokedSessions) ? parsed.revokedSessions : [],
-      settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+      settings: { ...DEFAULT_POS_SETTINGS, ...(parsed.settings || {}) },
     };
   } catch {
     return createDefaultState();
   }
 }
 
-export function savePosState(state: PosState, notify = true, eventType: 'NEW_ORDER' | 'STATE_UPDATED' = 'STATE_UPDATED', orderId?: string) {
+function saveLocalPosState(
+  state: PosState,
+  notify = true,
+  eventType: 'NEW_ORDER' | 'STATE_UPDATED' = 'STATE_UPDATED',
+  orderId?: string,
+) {
   try {
     localStorage.setItem(POS_STATE_KEY, JSON.stringify(state));
     if (notify && typeof BroadcastChannel !== 'undefined') {
@@ -213,7 +117,7 @@ export function savePosState(state: PosState, notify = true, eventType: 'NEW_ORD
       ch.close();
     }
   } catch {
-    // ignore storage quota / private mode issues
+    // ignore storage quota errors
   }
 }
 
@@ -228,9 +132,7 @@ export function subscribePosEvents(onChange: (event?: { type: string; orderId?: 
   let channel: BroadcastChannel | null = null;
   if (typeof BroadcastChannel !== 'undefined') {
     channel = new BroadcastChannel(CHANNEL_NAME);
-    channel.addEventListener('message', (ev) => {
-      onChange(ev.data);
-    });
+    channel.addEventListener('message', (ev) => onChange(ev.data));
   }
 
   return () => {
@@ -244,7 +146,7 @@ function readStoredCustomerSession(): TableSession | null {
     const raw = localStorage.getItem(CUSTOMER_SESSION_KEY);
     if (raw) return JSON.parse(raw) as TableSession;
   } catch {
-    // fallback to cookie below
+    // ignore
   }
   const match = document.cookie.match(new RegExp(`(?:^|; )${SESSION_COOKIE_NAME}=([^;]*)`));
   if (!match) return null;
@@ -269,29 +171,96 @@ function writeCustomerSession(session: TableSession | null) {
   }
 }
 
-/**
- * Validates any `?t=<opaque-token>` in the URL, issues or attaches a short-lived
- * TableSession, and immediately strips `?t=...` so bookmarking `/menu` stays table-free.
- */
-export function resolveCustomerTableSession(): CustomerSessionCheck {
+export function clearCustomerTableSession() {
+  writeCustomerSession(null);
+}
+
+async function apiJson<T>(
+  path: string,
+  init?: RequestInit,
+): Promise<{ ok: true; status: number; data: T } | { ok: false; status: number; error?: string; unavailable?: boolean }> {
+  try {
+    const res = await fetch(`/api/pos/${path}`, {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(init?.headers || {}),
+      },
+    });
+    if (res.status === 404 || res.status === 503) {
+      const errBody = (await res.json().catch(() => ({}))) as { error?: string };
+      if (res.status === 404 || errBody.error === 'D1_NOT_BOUND') {
+        backendMode = 'local';
+        return { ok: false, status: res.status, error: errBody.error, unavailable: true };
+      }
+    }
+    const data = (await res.json().catch(() => ({}))) as T & { error?: string; message?: string };
+    if (!res.ok) {
+      if (res.status !== 401 && res.status !== 400 && res.status !== 409) {
+        backendMode = 'local';
+      } else {
+        backendMode = 'd1';
+      }
+      return { ok: false, status: res.status, error: data.message || data.error || 'Request failed' };
+    }
+    backendMode = 'd1';
+    return { ok: true, status: res.status, data };
+  } catch {
+    backendMode = 'local';
+    return { ok: false, status: 0, unavailable: true };
+  }
+}
+
+// ==========================================
+// CUSTOMER API + LOCAL FALLBACK ADAPTERS
+// ==========================================
+
+export async function fetchPublicConfig(orderId?: string): Promise<{
+  settings: PosSettings;
+  order: PosOrder | null;
+}> {
+  const qs = orderId ? `?orderId=${encodeURIComponent(orderId)}` : '';
+  const res = await apiJson<{ ok: boolean; settings: PosSettings; order: PosOrder | null }>(`public-config${qs}`);
+  if (res.ok) {
+    return {
+      settings: { ...DEFAULT_POS_SETTINGS, ...res.data.settings },
+      order: res.data.order,
+    };
+  }
+  const local = loadLocalPosState();
+  const order = orderId ? local.orders.find((o) => o.id === orderId) || null : null;
+  return { settings: local.settings, order };
+}
+
+export async function resolveCustomerTableSession(): Promise<CustomerSessionCheck> {
   const url = new URL(window.location.href);
   const tokenParam = url.searchParams.get('t');
-  const pos = loadPosState();
 
   if (tokenParam) {
     url.searchParams.delete('t');
     window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
 
-    const table = TABLE_CONFIGS.find((t) => t.token === tokenParam);
-    if (!table) {
-      return { kind: 'invalid_token' };
+    const remote = await apiJson<CustomerSessionCheck>('scan', {
+      method: 'POST',
+      body: JSON.stringify({ token: tokenParam }),
+    });
+    if (remote.ok) {
+      if (remote.data.kind === 'active') {
+        writeCustomerSession(remote.data.session);
+      } else {
+        writeCustomerSession(null);
+      }
+      return remote.data;
     }
 
+    // Local fallback
+    const table = TABLE_CONFIGS.find((t) => t.token === tokenParam);
+    if (!table) return { kind: 'invalid_token' };
+    const pos = loadLocalPosState();
     const existingActive = pos.activeTables[table.tableNo];
     if (pos.settings.requireAdminOpenTable && !existingActive) {
       return { kind: 'expired', tableNo: table.tableNo, reason: 'table_closed' };
     }
-
     const now = Date.now();
     const session: TableSession =
       existingActive && new Date(existingActive.expiresAt).getTime() > now
@@ -302,10 +271,9 @@ export function resolveCustomerTableSession(): CustomerSessionCheck {
             openedAt: new Date(now).toISOString(),
             expiresAt: new Date(now + SESSION_TTL_MS).toISOString(),
           };
-
     if (!existingActive) {
       pos.activeTables[table.tableNo] = session;
-      savePosState(pos, true, 'STATE_UPDATED');
+      saveLocalPosState(pos, true, 'STATE_UPDATED');
     }
     writeCustomerSession(session);
     return { kind: 'active', session, table };
@@ -314,58 +282,37 @@ export function resolveCustomerTableSession(): CustomerSessionCheck {
   const saved = readStoredCustomerSession();
   if (!saved) return { kind: 'none' };
 
+  const remoteCheck = await apiJson<CustomerSessionCheck>(`session?sessionId=${encodeURIComponent(saved.sessionId)}`);
+  if (remoteCheck.ok) {
+    if (remoteCheck.data.kind === 'active') {
+      writeCustomerSession(remoteCheck.data.session);
+    } else {
+      writeCustomerSession(null);
+    }
+    return remoteCheck.data;
+  }
+
+  // Local fallback
+  const pos = loadLocalPosState();
   if (pos.revokedSessions.includes(saved.sessionId)) {
     writeCustomerSession(null);
     return { kind: 'expired', tableNo: saved.tableNo, reason: 'settled' };
   }
-
   if (Date.now() > new Date(saved.expiresAt).getTime()) {
     writeCustomerSession(null);
     return { kind: 'expired', tableNo: saved.tableNo, reason: 'timed_out' };
   }
-
   const active = pos.activeTables[saved.tableNo];
-  // Check if admin moved this customer's order or reopened the table with a newer sessionId
   if (active && active.sessionId !== saved.sessionId) {
-    // Allow if the active session belongs to a moved order, else mark settled
     writeCustomerSession(null);
     return { kind: 'expired', tableNo: saved.tableNo, reason: 'settled' };
   }
-
   const table = TABLE_CONFIGS.find((t) => t.tableNo === saved.tableNo);
   if (!table) return { kind: 'none' };
   return { kind: 'active', session: saved, table };
 }
 
-export function clearCustomerTableSession() {
-  writeCustomerSession(null);
-}
-
-/**
- * Forces a demo scan of Table N from the UI (simulating scanning the opaque QR code).
- */
-export function startDemoTableScan(tableNo: number): CustomerSessionCheck {
-  const table = TABLE_CONFIGS.find((t) => t.tableNo === tableNo);
-  if (!table) return { kind: 'invalid_token' };
-  const pos = loadPosState();
-  const now = Date.now();
-  const existing = pos.activeTables[tableNo];
-  const session: TableSession =
-    existing && new Date(existing.expiresAt).getTime() > now
-      ? existing
-      : {
-          sessionId: `sess_${tableNo}_${Math.random().toString(36).slice(2, 8)}`,
-          tableNo,
-          openedAt: new Date(now).toISOString(),
-          expiresAt: new Date(now + SESSION_TTL_MS).toISOString(),
-        };
-  pos.activeTables[tableNo] = session;
-  savePosState(pos, true, 'STATE_UPDATED');
-  writeCustomerSession(session);
-  return { kind: 'active', session, table };
-}
-
-export function submitCustomerOrder(input: {
+export async function submitCustomerOrder(input: {
   mode: OrderMode;
   tableNo?: number;
   tableSessionId?: string;
@@ -375,8 +322,20 @@ export function submitCustomerOrder(input: {
   deliveryAddress?: string;
   items: NapoliCartItem[];
   note?: string;
-}): PosOrder {
-  const pos = loadPosState();
+}): Promise<{ ok: true; order: PosOrder } | { ok: false; error: string }> {
+  const remote = await apiJson<{ ok: true; order: PosOrder }>('orders', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+  if (remote.ok) {
+    return { ok: true, order: remote.data.order };
+  }
+  if (!remote.unavailable) {
+    return { ok: false, error: remote.error || 'Could not place order.' };
+  }
+
+  // Local fallback
+  const pos = loadLocalPosState();
   const seq = pos.nextSeq;
   pos.nextSeq += 1;
 
@@ -412,12 +371,48 @@ export function submitCustomerOrder(input: {
   });
 
   pos.orders.unshift(order);
-  savePosState(pos, true, 'NEW_ORDER', order.id);
-  return order;
+  saveLocalPosState(pos, true, 'NEW_ORDER', order.id);
+  return { ok: true, order };
 }
 
-export function acceptOrderAndFireKot(orderId: string) {
-  const pos = loadPosState();
+// ==========================================
+// ADMIN API + LOCAL FALLBACK ADAPTERS
+// ==========================================
+
+export async function adminLogin(pin: string): Promise<{ ok: boolean; error?: string }> {
+  const remote = await apiJson<{ ok: true }>('admin/login', {
+    method: 'POST',
+    body: JSON.stringify({ pin }),
+  });
+  if (remote.ok) return { ok: true };
+  if (!remote.unavailable) return { ok: false, error: remote.error || 'Invalid Counter PIN.' };
+
+  if (pin.trim() && pin.trim() !== '1234') {
+    return { ok: false, error: 'Demo PIN is 1234.' };
+  }
+  return { ok: true };
+}
+
+export async function adminLogout(): Promise<void> {
+  await apiJson('admin/logout', { method: 'POST' });
+}
+
+export async function fetchAdminState(): Promise<{ unauthorized?: boolean; state: PosState }> {
+  const remote = await apiJson<PosState>('admin/state');
+  if (remote.ok) {
+    return { state: remote.data };
+  }
+  if (remote.status === 401) {
+    return { unauthorized: true, state: loadLocalPosState() };
+  }
+  return { state: loadLocalPosState() };
+}
+
+export async function acceptOrderAndFireKot(orderId: string): Promise<void> {
+  const remote = await apiJson(`admin/orders/${encodeURIComponent(orderId)}/accept`, { method: 'POST' });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const order = pos.orders.find((o) => o.id === orderId);
   if (!order) return;
   order.status = 'accepted_kot';
@@ -432,30 +427,39 @@ export function acceptOrderAndFireKot(orderId: string) {
       guestName: order.customerName,
     };
   }
-  savePosState(pos, true, 'STATE_UPDATED', orderId);
+  saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
 }
 
-export function markOrderServed(orderId: string) {
-  const pos = loadPosState();
+export async function markOrderServed(orderId: string): Promise<void> {
+  const remote = await apiJson(`admin/orders/${encodeURIComponent(orderId)}/serve`, { method: 'POST' });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const order = pos.orders.find((o) => o.id === orderId);
   if (!order) return;
   order.status = 'served';
-  savePosState(pos, true, 'STATE_UPDATED', orderId);
+  saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
 }
 
-export function rejectOrder(orderId: string) {
-  const pos = loadPosState();
+export async function rejectOrder(orderId: string): Promise<void> {
+  const remote = await apiJson(`admin/orders/${encodeURIComponent(orderId)}/reject`, { method: 'POST' });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const order = pos.orders.find((o) => o.id === orderId);
   if (!order) return;
   order.status = 'rejected';
-  savePosState(pos, true, 'STATE_UPDATED', orderId);
+  saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
 }
 
-/**
- * Moves an incoming or active dine-in order to another table (fixes "scanned yesterday's bookmark").
- */
-export function moveOrderToTable(orderId: string, newTableNo: number) {
-  const pos = loadPosState();
+export async function moveOrderToTable(orderId: string, newTableNo: number): Promise<void> {
+  const remote = await apiJson(`admin/orders/${encodeURIComponent(orderId)}/move-table`, {
+    method: 'POST',
+    body: JSON.stringify({ tableNo: newTableNo }),
+  });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const order = pos.orders.find((o) => o.id === orderId);
   if (!order) return;
   order.mode = 'dine_in';
@@ -471,11 +475,17 @@ export function moveOrderToTable(orderId: string, newTableNo: number) {
     };
   }
   order.tableSessionId = pos.activeTables[newTableNo].sessionId;
-  savePosState(pos, true, 'STATE_UPDATED', orderId);
+  saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
 }
 
-export function adminOpenTable(tableNo: number, guestName?: string) {
-  const pos = loadPosState();
+export async function adminOpenTable(tableNo: number, guestName?: string): Promise<void> {
+  const remote = await apiJson(`admin/tables/${tableNo}/open`, {
+    method: 'POST',
+    body: JSON.stringify({ guestName }),
+  });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const now = Date.now();
   pos.activeTables[tableNo] = {
     sessionId: `sess_${tableNo}_${Math.random().toString(36).slice(2, 8)}`,
@@ -484,15 +494,17 @@ export function adminOpenTable(tableNo: number, guestName?: string) {
     expiresAt: new Date(now + SESSION_TTL_MS).toISOString(),
     guestName: guestName?.trim() || undefined,
   };
-  savePosState(pos, true, 'STATE_UPDATED');
+  saveLocalPosState(pos, true, 'STATE_UPDATED');
 }
 
-/**
- * Settles all active orders for a table (or a single pickup/delivery order),
- * marks them settled, and immediately revokes the table session URL/cookie.
- */
-export function settleTableAndExpireSession(tableNo: number, paymentMethod: 'UPI' | 'Cash' | 'Card') {
-  const pos = loadPosState();
+export async function settleTableAndExpireSession(tableNo: number, paymentMethod: PaymentMethod): Promise<void> {
+  const remote = await apiJson(`admin/tables/${tableNo}/settle`, {
+    method: 'POST',
+    body: JSON.stringify({ paymentMethod }),
+  });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const session = pos.activeTables[tableNo];
   if (session) {
     pos.revokedSessions.push(session.sessionId);
@@ -513,65 +525,44 @@ export function settleTableAndExpireSession(tableNo: number, paymentMethod: 'UPI
       order.paymentMethod = paymentMethod;
     }
   });
-  savePosState(pos, true, 'STATE_UPDATED');
+  saveLocalPosState(pos, true, 'STATE_UPDATED');
 }
 
-export function settleSingleOrder(orderId: string, paymentMethod: 'UPI' | 'Cash' | 'Card') {
-  const pos = loadPosState();
+export async function settleSingleOrder(orderId: string, paymentMethod: PaymentMethod): Promise<void> {
+  const remote = await apiJson(`admin/orders/${encodeURIComponent(orderId)}/settle`, {
+    method: 'POST',
+    body: JSON.stringify({ paymentMethod }),
+  });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
   const order = pos.orders.find((o) => o.id === orderId);
   if (!order) return;
   order.status = 'settled';
   order.settledAt = new Date().toISOString();
   order.paymentMethod = paymentMethod;
-  savePosState(pos, true, 'STATE_UPDATED', orderId);
+  saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
 }
 
-export function updatePosSettings(partial: Partial<PosSettings>) {
-  const pos = loadPosState();
-  pos.settings = { ...pos.settings, ...partial };
-  savePosState(pos, true, 'STATE_UPDATED');
-}
-
-export function resetDemoPosData() {
-  const fresh = createDefaultState();
-  savePosState(fresh, true, 'STATE_UPDATED');
-  writeCustomerSession(null);
-}
-
-/**
- * Merges multiple accepted/served dine-in orders for a single table into one consolidated 80mm bill.
- */
-export function buildConsolidatedTableBill(orders: PosOrder[], tableNo: number, taxMode: TaxMode = 'inclusive'): PosOrder | null {
-  const tableOrders = orders.filter(
-    (o) => o.mode === 'dine_in' && o.tableNo === tableNo && (o.status === 'accepted_kot' || o.status === 'served' || o.status === 'pending_accept'),
-  );
-  if (tableOrders.length === 0) return null;
-
-  const mergedMap = new Map<string, NapoliCartItem>();
-  tableOrders.forEach((order) => {
-    order.items.forEach((item) => {
-      const k = `${item.key}::${item.detail || ''}`;
-      const prev = mergedMap.get(k);
-      if (prev) {
-        prev.qty += item.qty;
-      } else {
-        mergedMap.set(k, { ...item });
-      }
-    });
+export async function updatePosSettings(partial: Partial<PosSettings>): Promise<void> {
+  const remote = await apiJson('admin/settings', {
+    method: 'POST',
+    body: JSON.stringify(partial),
   });
+  if (remote.ok || !remote.unavailable) return;
 
-  const mergedItems = Array.from(mergedMap.values());
-  const taxes = computeTaxBreakdown(mergedItems, taxMode);
-  const primary = tableOrders[0];
-  return {
-    id: tableOrders.map((o) => o.id).join('+'),
-    billNo: primary.billNo,
-    createdAt: primary.createdAt,
-    mode: 'dine_in',
-    tableNo,
-    customerName: primary.customerName,
-    items: mergedItems,
-    ...taxes,
-    status: primary.status,
-  };
+  const pos = loadLocalPosState();
+  pos.settings = { ...pos.settings, ...partial };
+  saveLocalPosState(pos, true, 'STATE_UPDATED');
+}
+
+export async function resetDemoPosData(): Promise<void> {
+  const remote = await apiJson('admin/reset', { method: 'POST' });
+  if (remote.ok) {
+    writeCustomerSession(null);
+    return;
+  }
+  const fresh = createDefaultState();
+  saveLocalPosState(fresh, true, 'STATE_UPDATED');
+  writeCustomerSession(null);
 }

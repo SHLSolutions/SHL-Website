@@ -1,10 +1,18 @@
 import QRCode from 'qrcode';
 import {
+  DEFAULT_POS_SETTINGS,
   TABLE_CONFIGS,
-  acceptOrderAndFireKot,
-  adminOpenTable,
   buildConsolidatedTableBill,
-  loadPosState,
+  type PosOrder,
+  type PosState,
+} from '../data/pos-shared';
+import {
+  acceptOrderAndFireKot,
+  adminLogin,
+  adminLogout,
+  adminOpenTable,
+  fetchAdminState,
+  getBackendMode,
   markOrderServed,
   moveOrderToTable,
   rejectOrder,
@@ -14,14 +22,14 @@ import {
   submitCustomerOrder,
   subscribePosEvents,
   updatePosSettings,
-  type PosOrder,
 } from './napoli-pos';
 
 const AUTH_UNLOCKED_KEY = 'napoli-crusto-admin-unlocked';
 
 function playKitchenBell() {
   try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
@@ -80,16 +88,26 @@ export function initNapoliAdmin() {
   let currentReceiptOrder: PosOrder | null = null;
   let currentReceiptKind: 'bill' | 'kot' = 'bill';
   let qrsGenerated = false;
+  let latestState: PosState = {
+    nextSeq: 102,
+    orders: [],
+    activeTables: {},
+    revokedSessions: [],
+    settings: { ...DEFAULT_POS_SETTINGS },
+  };
+  let knownPendingIds = new Set<string>();
+  let firstLoadDone = false;
 
   const authGate = document.getElementById('admin-auth-gate');
   const dashboardShell = document.getElementById('admin-dashboard-shell');
   const pinInput = document.getElementById('admin-pin-input') as HTMLInputElement | null;
   const authError = document.getElementById('admin-auth-error');
-  const unlockBtn = document.getElementById('admin-unlock-btn');
+  const unlockBtn = document.getElementById('admin-unlock-btn') as HTMLButtonElement | null;
   const lockBtn = document.getElementById('admin-lock-btn');
 
+  const syncBadgeEl = document.getElementById('backend-sync-badge');
   const soundToggleBtn = document.getElementById('sound-toggle-btn');
-  const simulateOrderBtn = document.getElementById('simulate-order-btn');
+  const simulateOrderBtn = document.getElementById('simulate-order-btn') as HTMLButtonElement | null;
   const resetDemoBtn = document.getElementById('reset-demo-btn');
 
   const pendingCountBadge = document.getElementById('pending-count-badge');
@@ -122,17 +140,44 @@ export function initNapoliAdmin() {
   const receiptPrintBtn = document.getElementById('receipt-print-btn');
   const receiptPaperEl = document.getElementById('thermal-paper-sheet');
 
+  function updateBackendBadge() {
+    if (!syncBadgeEl) return;
+    const mode = getBackendMode();
+    syncBadgeEl.textContent = '';
+    const dot = document.createElement('span');
+    if (mode === 'd1') {
+      syncBadgeEl.className =
+        'inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.65rem] font-extrabold text-emerald-300';
+      dot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400';
+      syncBadgeEl.append(dot, document.createTextNode(' D1 Live Sync'));
+    } else {
+      syncBadgeEl.className =
+        'inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-extrabold text-amber-200';
+      dot.className = 'h-1.5 w-1.5 rounded-full bg-amber-300';
+      syncBadgeEl.append(dot, document.createTextNode(' Local Preview (Bind POS_DB)'));
+    }
+  }
+
   function syncAuthVisibility() {
     const unlocked = sessionStorage.getItem(AUTH_UNLOCKED_KEY) === '1';
     authGate?.classList.toggle('hidden', unlocked);
     dashboardShell?.classList.toggle('hidden', !unlocked);
   }
 
-  unlockBtn?.addEventListener('click', () => {
+  unlockBtn?.addEventListener('click', async () => {
     const val = (pinInput?.value || '').trim();
-    if (val && val !== '1234') {
+    if (unlockBtn) {
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = 'Unlocking...';
+    }
+    const res = await adminLogin(val);
+    if (unlockBtn) {
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = 'Unlock Counter POS →';
+    }
+    if (!res.ok) {
       if (authError) {
-        authError.textContent = 'Demo PIN is 1234 (or leave as 1234 to unlock).';
+        authError.textContent = res.error || 'Invalid Counter PIN.';
         authError.classList.remove('hidden');
       }
       return;
@@ -141,11 +186,12 @@ export function initNapoliAdmin() {
     authError?.classList.add('hidden');
     syncAuthVisibility();
     playKitchenBell();
-    renderAll();
+    await refreshAndRender();
   });
 
-  lockBtn?.addEventListener('click', () => {
+  lockBtn?.addEventListener('click', async () => {
     sessionStorage.removeItem(AUTH_UNLOCKED_KEY);
+    await adminLogout();
     syncAuthVisibility();
   });
 
@@ -176,7 +222,7 @@ export function initNapoliAdmin() {
   async function renderThermalReceipt() {
     if (!receiptPaperEl || !currentReceiptOrder) return;
     const order = currentReceiptOrder;
-    const pos = loadPosState();
+    const pos = latestState;
     receiptPaperEl.textContent = '';
 
     if (currentReceiptKind === 'kot') {
@@ -242,7 +288,6 @@ export function initNapoliAdmin() {
     meta.append(r1, r2);
     receiptPaperEl.appendChild(meta);
 
-    // Table header
     const th = el('div', 'flex justify-between border-b border-black py-1 text-[10px] font-black');
     th.appendChild(el('span', 'flex-1', 'ITEM'));
     th.appendChild(el('span', 'w-8 text-center', 'QTY'));
@@ -288,7 +333,6 @@ export function initNapoliAdmin() {
     }
     receiptPaperEl.appendChild(totals);
 
-    // Dynamic scannable UPI QR right on the 80mm paper bill
     const upiSection = el('div', 'py-2.5 text-center');
     const upiUri = `upi://pay?pa=${encodeURIComponent(pos.settings.upiId)}&pn=${encodeURIComponent('Napoli Crusto Pizzeria')}&am=${order.grandTotal}&cu=INR&tn=${encodeURIComponent(order.billNo)}`;
     upiSection.appendChild(el('p', 'text-[10px] font-black uppercase', `Scan UPI QR to Pay ₹${order.grandTotal}`));
@@ -372,7 +416,7 @@ export function initNapoliAdmin() {
   }
 
   function renderOrdersTab() {
-    const pos = loadPosState();
+    const pos = latestState;
     const pending = pos.orders.filter((o) => o.status === 'pending_accept');
     const activeKitchen = pos.orders.filter((o) => o.status === 'accepted_kot' || o.status === 'served');
 
@@ -385,15 +429,12 @@ export function initNapoliAdmin() {
           el(
             'div',
             'rounded-2xl border border-dashed border-white/15 bg-[#16161a] p-6 text-center text-xs text-neutral-400',
-            'No unconfirmed orders waiting. Click "+ Simulate Table 4 Order" above or place one from the Customer Menu.',
+            'No unconfirmed orders waiting. Scan a table QR from your phone or click "+ Simulate Table 4 Custom Order" above.',
           ),
         );
       } else {
         pending.forEach((order) => {
-          const card = el(
-            'article',
-            'rounded-2xl border-2 border-amber-400/50 bg-[#1a1a1f] p-4 shadow-xl',
-          );
+          const card = el('article', 'rounded-2xl border-2 border-amber-400/50 bg-[#1a1a1f] p-4 shadow-xl');
           const top = el('div', 'flex flex-wrap items-center justify-between gap-2');
           const placeBadge =
             order.mode === 'dine_in' && order.tableNo
@@ -422,7 +463,6 @@ export function initNapoliAdmin() {
 
           card.appendChild(buildOrderItemsList(order));
 
-          // Counter Accept + Move Table + Reject controls
           const actions = el('div', 'mt-3 flex flex-wrap items-center gap-2');
           const acceptBtn = el(
             'button',
@@ -430,10 +470,10 @@ export function initNapoliAdmin() {
             '✓ Accept & Print KOT',
           );
           acceptBtn.type = 'button';
-          acceptBtn.addEventListener('click', () => {
-            acceptOrderAndFireKot(order.id);
-            renderAll();
-            const updated = loadPosState().orders.find((o) => o.id === order.id);
+          acceptBtn.addEventListener('click', async () => {
+            await acceptOrderAndFireKot(order.id);
+            await refreshAndRender();
+            const updated = latestState.orders.find((o) => o.id === order.id);
             if (updated) openReceiptModal(updated, 'kot');
           });
 
@@ -453,9 +493,9 @@ export function initNapoliAdmin() {
             'Apply',
           );
           moveBtn.type = 'button';
-          moveBtn.addEventListener('click', () => {
-            moveOrderToTable(order.id, Number(moveSel.value));
-            renderAll();
+          moveBtn.addEventListener('click', async () => {
+            await moveOrderToTable(order.id, Number(moveSel.value));
+            await refreshAndRender();
           });
           moveWrap.append(moveSel, moveBtn);
 
@@ -465,9 +505,9 @@ export function initNapoliAdmin() {
             'Reject',
           );
           rejectBtn.type = 'button';
-          rejectBtn.addEventListener('click', () => {
-            rejectOrder(order.id);
-            renderAll();
+          rejectBtn.addEventListener('click', async () => {
+            await rejectOrder(order.id);
+            await refreshAndRender();
           });
 
           actions.append(acceptBtn, moveWrap, rejectBtn);
@@ -518,9 +558,9 @@ export function initNapoliAdmin() {
               'Mark Served',
             );
             servedBtn.type = 'button';
-            servedBtn.addEventListener('click', () => {
-              markOrderServed(order.id);
-              renderAll();
+            servedBtn.addEventListener('click', async () => {
+              await markOrderServed(order.id);
+              await refreshAndRender();
             });
             rowBtns.appendChild(servedBtn);
           }
@@ -557,9 +597,9 @@ export function initNapoliAdmin() {
               'Mark Paid (UPI)',
             );
             settleNow.type = 'button';
-            settleNow.addEventListener('click', () => {
-              settleSingleOrder(order.id, 'UPI');
-              renderAll();
+            settleNow.addEventListener('click', async () => {
+              await settleSingleOrder(order.id, 'UPI');
+              await refreshAndRender();
             });
             rowBtns.appendChild(settleNow);
           }
@@ -572,13 +612,11 @@ export function initNapoliAdmin() {
   }
 
   function renderTablesTab() {
-    const pos = loadPosState();
+    const pos = latestState;
     const occupiedCount = Object.keys(pos.activeTables).length;
     if (occupiedCountBadge) occupiedCountBadge.textContent = `${occupiedCount}/8`;
 
-    const settledTotal = pos.orders
-      .filter((o) => o.status === 'settled')
-      .reduce((sum, o) => sum + o.grandTotal, 0);
+    const settledTotal = pos.orders.filter((o) => o.status === 'settled').reduce((sum, o) => sum + o.grandTotal, 0);
     if (todaySalesBadge) todaySalesBadge.textContent = `₹${settledTotal}`;
 
     if (tableGridEl) {
@@ -652,9 +690,9 @@ export function initNapoliAdmin() {
             'Done · UPI',
           );
           doneUpi.type = 'button';
-          doneUpi.addEventListener('click', () => {
-            settleTableAndExpireSession(t.tableNo, 'UPI');
-            renderAll();
+          doneUpi.addEventListener('click', async () => {
+            await settleTableAndExpireSession(t.tableNo, 'UPI');
+            await refreshAndRender();
           });
 
           const doneCash = el(
@@ -663,9 +701,9 @@ export function initNapoliAdmin() {
             'Cash',
           );
           doneCash.type = 'button';
-          doneCash.addEventListener('click', () => {
-            settleTableAndExpireSession(t.tableNo, 'Cash');
-            renderAll();
+          doneCash.addEventListener('click', async () => {
+            await settleTableAndExpireSession(t.tableNo, 'Cash');
+            await refreshAndRender();
           });
 
           footer.append(doneUpi, doneCash);
@@ -676,9 +714,9 @@ export function initNapoliAdmin() {
             'Open Table Session',
           );
           openBtn.type = 'button';
-          openBtn.addEventListener('click', () => {
-            adminOpenTable(t.tableNo);
-            renderAll();
+          openBtn.addEventListener('click', async () => {
+            await adminOpenTable(t.tableNo);
+            await refreshAndRender();
           });
           footer.appendChild(openBtn);
         }
@@ -748,7 +786,7 @@ export function initNapoliAdmin() {
   }
 
   function syncSettingsUI() {
-    const { settings } = loadPosState();
+    const { settings } = latestState;
     if (toggleDineIn) toggleDineIn.checked = settings.dineInEnabled;
     if (togglePickup) togglePickup.checked = settings.pickupEnabled;
     if (toggleDelivery) toggleDelivery.checked = settings.deliveryEnabled;
@@ -758,15 +796,34 @@ export function initNapoliAdmin() {
     if (upiInput && document.activeElement !== upiInput) upiInput.value = settings.upiId;
   }
 
-  toggleDineIn?.addEventListener('change', () => updatePosSettings({ dineInEnabled: toggleDineIn.checked }));
-  togglePickup?.addEventListener('change', () => updatePosSettings({ pickupEnabled: togglePickup.checked }));
-  toggleDelivery?.addEventListener('change', () => updatePosSettings({ deliveryEnabled: toggleDelivery.checked }));
-  togglePickupOtp?.addEventListener('change', () => updatePosSettings({ requirePickupOtp: togglePickupOtp.checked }));
-  toggleStrictTable?.addEventListener('change', () => updatePosSettings({ requireAdminOpenTable: toggleStrictTable.checked }));
-  toggleGstExtra?.addEventListener('change', () =>
-    updatePosSettings({ taxMode: toggleGstExtra.checked ? 'exclusive_5' : 'inclusive' }),
-  );
-  upiInput?.addEventListener('change', () => updatePosSettings({ upiId: upiInput.value.trim() || 'napolicrusto.virar@okaxis' }));
+  toggleDineIn?.addEventListener('change', async () => {
+    await updatePosSettings({ dineInEnabled: toggleDineIn.checked });
+    await refreshAndRender();
+  });
+  togglePickup?.addEventListener('change', async () => {
+    await updatePosSettings({ pickupEnabled: togglePickup.checked });
+    await refreshAndRender();
+  });
+  toggleDelivery?.addEventListener('change', async () => {
+    await updatePosSettings({ deliveryEnabled: toggleDelivery.checked });
+    await refreshAndRender();
+  });
+  togglePickupOtp?.addEventListener('change', async () => {
+    await updatePosSettings({ requirePickupOtp: togglePickupOtp.checked });
+    await refreshAndRender();
+  });
+  toggleStrictTable?.addEventListener('change', async () => {
+    await updatePosSettings({ requireAdminOpenTable: toggleStrictTable.checked });
+    await refreshAndRender();
+  });
+  toggleGstExtra?.addEventListener('change', async () => {
+    await updatePosSettings({ taxMode: toggleGstExtra.checked ? 'exclusive_5' : 'inclusive' });
+    await refreshAndRender();
+  });
+  upiInput?.addEventListener('change', async () => {
+    await updatePosSettings({ upiId: upiInput.value.trim() || 'napolicrusto.virar@okaxis' });
+    await refreshAndRender();
+  });
 
   soundToggleBtn?.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
@@ -776,8 +833,9 @@ export function initNapoliAdmin() {
     if (soundEnabled) playKitchenBell();
   });
 
-  simulateOrderBtn?.addEventListener('click', () => {
-    submitCustomerOrder({
+  simulateOrderBtn?.addEventListener('click', async () => {
+    if (simulateOrderBtn) simulateOrderBtn.disabled = true;
+    await submitCustomerOrder({
       mode: 'dine_in',
       tableNo: 4,
       customerName: 'Rohan (Table 4 Demo)',
@@ -798,30 +856,59 @@ export function initNapoliAdmin() {
         },
       ],
     });
-    if (soundEnabled) playKitchenBell();
+    if (simulateOrderBtn) simulateOrderBtn.disabled = false;
     switchTab('orders');
-    renderAll();
+    await refreshAndRender();
   });
 
-  resetDemoBtn?.addEventListener('click', () => {
-    resetDemoPosData();
-    renderAll();
+  resetDemoBtn?.addEventListener('click', async () => {
+    await resetDemoPosData();
+    firstLoadDone = false;
+    knownPendingIds.clear();
+    await refreshAndRender();
   });
 
-  function renderAll() {
+  async function refreshAndRender() {
+    if (sessionStorage.getItem(AUTH_UNLOCKED_KEY) !== '1') return;
+    const res = await fetchAdminState();
+    updateBackendBadge();
+    if (res.unauthorized) {
+      sessionStorage.removeItem(AUTH_UNLOCKED_KEY);
+      syncAuthVisibility();
+      return;
+    }
+    latestState = res.state;
+
+    const currentPendingIds = new Set(
+      latestState.orders.filter((o) => o.status === 'pending_accept').map((o) => o.id),
+    );
+    if (firstLoadDone) {
+      let hasNewPending = false;
+      currentPendingIds.forEach((id) => {
+        if (!knownPendingIds.has(id)) hasNewPending = true;
+      });
+      if (hasNewPending && soundEnabled) playKitchenBell();
+    }
+    knownPendingIds = currentPendingIds;
+    firstLoadDone = true;
+
     renderOrdersTab();
     renderTablesTab();
     syncSettingsUI();
   }
 
-  subscribePosEvents((ev) => {
-    if (ev?.type === 'NEW_ORDER' && soundEnabled) {
-      playKitchenBell();
-    }
-    renderAll();
+  subscribePosEvents(() => {
+    void refreshAndRender();
   });
+
+  // Visibility-aware D1 polling (only when unlocked & Admin tab is open/visible)
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible' && sessionStorage.getItem(AUTH_UNLOCKED_KEY) === '1') {
+      void refreshAndRender();
+    }
+  }, 4000);
 
   syncAuthVisibility();
   switchTab('orders');
-  renderAll();
+  void refreshAndRender();
 }
