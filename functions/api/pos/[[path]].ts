@@ -66,9 +66,18 @@ function parseCookies(header: string | null): Record<string, string> {
     if (idx === -1) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    if (k) out[k] = decodeURIComponent(v);
+    if (!k) continue;
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch {
+      out[k] = v;
+    }
   }
   return out;
+}
+
+function getAdminSecret(env: Env): string {
+  return env.ADMIN_SECRET || env.ADMIN_PIN || 'napoli-crusto-demo-secret-2026';
 }
 
 async function signAdminToken(secret: string, expiresAt: number): Promise<string> {
@@ -90,7 +99,7 @@ async function verifyAdminCookie(request: Request, env: Env): Promise<boolean> {
   if (parts.length !== 3 || parts[0] !== 'admin') return false;
   const exp = Number(parts[1]);
   if (!Number.isFinite(exp) || Date.now() > exp) return false;
-  const secret = env.ADMIN_SECRET || env.ADMIN_PIN || 'napoli-crusto-demo-secret-2026';
+  const secret = getAdminSecret(env);
   const expected = await signAdminToken(secret, exp);
   return expected === token;
 }
@@ -565,7 +574,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
       return json({ error: 'INVALID_PIN', message: 'Invalid Counter PIN.' }, 401);
     }
     const exp = Date.now() + 12 * 60 * 60 * 1000;
-    const secret = env.ADMIN_SECRET || expectedPin || 'napoli-crusto-demo-secret-2026';
+    const secret = getAdminSecret(env);
     const token = await signAdminToken(secret, exp);
     const secureFlag = url.protocol === 'https:' ? '; Secure' : '';
     return json(

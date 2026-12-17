@@ -181,6 +181,7 @@ async function apiJson<T>(
 ): Promise<{ ok: true; status: number; data: T } | { ok: false; status: number; error?: string; unavailable?: boolean }> {
   try {
     const res = await fetch(`/api/pos/${path}`, {
+      credentials: 'same-origin',
       ...init,
       headers: {
         'Content-Type': 'application/json',

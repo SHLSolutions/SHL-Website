@@ -187,6 +187,10 @@ export function initNapoliAdmin() {
     syncAuthVisibility();
     playKitchenBell();
     await refreshAndRender();
+    if (sessionStorage.getItem(AUTH_UNLOCKED_KEY) !== '1' && authError) {
+      authError.textContent = 'Session cookie was rejected or expired. Please try again.';
+      authError.classList.remove('hidden');
+    }
   });
 
   lockBtn?.addEventListener('click', async () => {
