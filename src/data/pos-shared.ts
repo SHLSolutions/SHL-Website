@@ -96,7 +96,7 @@ export const DEFAULT_POS_SETTINGS: PosSettings = {
   requirePickupOtp: true,
   requireAdminOpenTable: false,
   taxMode: 'inclusive',
-  upiId: 'napolicrusto.virar@okaxis',
+  upiId: 'lapizzeria.virar@okaxis',
   shopPhone: '+91 98200 45120',
 };
 
@@ -133,7 +133,7 @@ export function buildOrderPayload(input: {
   const taxes = computeTaxBreakdown(input.items, taxMode);
   return {
     id: `ORD-${input.seq}`,
-    billNo: `NC-2026-0${input.seq}`,
+    billNo: `LP-2026-0${input.seq}`,
     createdAt: input.createdAt || new Date().toISOString(),
     mode: input.mode,
     tableNo: input.tableNo,

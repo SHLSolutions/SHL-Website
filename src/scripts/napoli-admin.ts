@@ -272,7 +272,7 @@ export function initNapoliAdmin() {
 
     // 80mm Customer Thermal Bill
     const header = el('div', 'border-b border-dashed border-black pb-2.5 text-center');
-    header.appendChild(el('p', 'text-base font-black tracking-wider uppercase', 'NAPOLI CRUSTO PIZZERIA'));
+    header.appendChild(el('p', 'text-base font-black tracking-wider uppercase', 'LA PIZZERIA DU COIN'));
     header.appendChild(el('p', 'text-[10px]', 'Wood-Fired Neapolitan Kitchen'));
     header.appendChild(el('p', 'text-[10px]', 'Virar West, Palghar, MH 401303'));
     header.appendChild(el('p', 'text-[10px]', `Ph: ${pos.settings.shopPhone} · FSSAI: 21524109000XXX`));
@@ -340,7 +340,7 @@ export function initNapoliAdmin() {
     receiptPaperEl.appendChild(totals);
 
     const upiSection = el('div', 'py-2.5 text-center');
-    const upiUri = `upi://pay?pa=${encodeURIComponent(pos.settings.upiId)}&pn=${encodeURIComponent('Napoli Crusto Pizzeria')}&am=${order.grandTotal}&cu=INR&tn=${encodeURIComponent(order.billNo)}`;
+    const upiUri = `upi://pay?pa=${encodeURIComponent(pos.settings.upiId)}&pn=${encodeURIComponent('La Pizzeria du Coin')}&am=${order.grandTotal}&cu=INR&tn=${encodeURIComponent(order.billNo)}`;
     upiSection.appendChild(el('p', 'text-[10px] font-black uppercase', `Scan UPI QR to Pay ₹${order.grandTotal}`));
     const qrWrap = el('div', 'my-1.5 flex justify-center');
     const qrImg = document.createElement('img');
@@ -860,7 +860,7 @@ export function initNapoliAdmin() {
     await refreshAndRender();
   });
   upiInput?.addEventListener('change', async () => {
-    await updatePosSettings({ upiId: upiInput.value.trim() || 'napolicrusto.virar@okaxis' });
+    await updatePosSettings({ upiId: upiInput.value.trim() || 'lapizzeria.virar@okaxis' });
     await refreshAndRender();
   });
 

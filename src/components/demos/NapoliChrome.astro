@@ -40,19 +40,19 @@ const { activeNav, transparentOverHero = false } = Astro.props;
   class:list={[
     'z-40 transition-all duration-300',
     transparentOverHero
-      ? 'fixed inset-x-0 top-0 bg-gradient-to-b from-black/50 via-black/20 to-transparent max-sm:top-[37px]'
+      ? 'fixed inset-x-0 top-0 border-b border-white/10 bg-gradient-to-b from-black/55 via-black/25 to-transparent max-sm:top-[37px]'
       : 'sticky top-0 border-b border-white/10 bg-[#111113]/90 backdrop-blur-lg',
   ]}
 >
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
     <a href="/demos/pizza-shop" class="flex items-center gap-2.5">
       <span class="grid h-9 w-9 place-items-center rounded-full border border-[#f3e6b3]/40 bg-[#d94e34]/90 font-serif text-base font-bold tracking-tight text-white shadow-md">
-        NC
+        LP
       </span>
       <div>
         <span class="block text-xl leading-none tracking-wide text-white drop-shadow-xs">
-          <span class="font-['Anton',Impact,sans-serif] uppercase tracking-[0.06em]">NAPOLI</span>{' '}
-          <span class="font-['Instrument_Serif',Georgia,serif] italic text-[1.18em] text-[#f4c675]">Crusto</span>
+          <span class="font-['Anton',Impact,sans-serif] uppercase tracking-[0.06em]">LA PIZZERIA</span>{' '}
+          <span class="font-['Instrument_Serif',Georgia,serif] italic text-[1.18em] text-[#f4c675]">du Coin</span>
         </span>
         <span class="block text-[0.62rem] font-bold uppercase tracking-[0.2em] text-neutral-300">
           Wood-Fired Pizzeria
@@ -60,12 +60,12 @@ const { activeNav, transparentOverHero = false } = Astro.props;
       </div>
     </a>
 
-    <nav class="hidden items-center gap-5 text-sm font-semibold lg:gap-6 md:flex" aria-label="Napoli Crusto navigation">
+    <nav class="hidden items-center gap-6 text-sm font-semibold lg:gap-8 md:flex" aria-label="La Pizzeria du Coin navigation">
       <a
         href="/demos/pizza-shop"
         class:list={[
           'transition-colors hover:text-white',
-          activeNav === 'home' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/85',
+          activeNav === 'home' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/80',
         ]}
       >
         Home
@@ -74,45 +74,22 @@ const { activeNav, transparentOverHero = false } = Astro.props;
         href="/demos/pizza-shop/menu"
         class:list={[
           'transition-colors hover:text-white',
-          activeNav === 'menu' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/85',
+          activeNav === 'menu' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/80',
         ]}
       >
         Menu
       </a>
       <a
-        href="/demos/pizza-shop/menu#menu-pizzas"
-        class="text-[#f3e6b3]/85 transition-colors hover:text-white"
+        href="/demos/pizza-shop#story-sharing"
+        class="text-[#f3e6b3]/80 transition-colors hover:text-white"
       >
-        Pizzas
+        Our Story
       </a>
       <a
-        href="/demos/pizza-shop/menu#menu-pasta"
-        class="text-[#f3e6b3]/85 transition-colors hover:text-white"
+        href="/demos/pizza-shop#visit-us"
+        class="text-[#f3e6b3]/80 transition-colors hover:text-white"
       >
-        Pasta
-      </a>
-      <a
-        href="/demos/pizza-shop/menu#menu-desserts"
-        class="text-[#f3e6b3]/85 transition-colors hover:text-white"
-      >
-        Desserts
-      </a>
-      <a
-        href="/demos/pizza-shop/menu#menu-sides"
-        class="hidden text-[#f3e6b3]/85 transition-colors hover:text-white lg:inline"
-      >
-        Sides &amp; Drinks
-      </a>
-      <a
-        href="/demos/pizza-shop/custom"
-        class:list={[
-          'rounded-full border px-3.5 py-1 transition-colors',
-          activeNav === 'custom'
-            ? 'border-[#d94e34] bg-[#d94e34] text-white'
-            : 'border-[#f3e6b3]/40 bg-black/25 text-[#f3e6b3] backdrop-blur-xs hover:bg-[#f3e6b3]/20',
-        ]}
-      >
-        Custom Pizza
+        Visit Us
       </a>
     </nav>
 
@@ -122,16 +99,6 @@ const { activeNav, transparentOverHero = false } = Astro.props;
         class="inline-flex min-h-9 items-center rounded-full border border-[#f3e6b3]/30 bg-black/30 px-3 py-1.5 text-xs font-bold text-[#f3e6b3] md:hidden"
       >
         {activeNav === 'menu' ? 'Custom Pie' : 'Menu'}
-      </a>
-      <a
-        href="/demos/pizza-shop/admin"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-[0.72rem] font-bold text-emerald-300 transition-colors hover:border-emerald-300/60 hover:bg-emerald-500/20 lg:inline-flex"
-        title="Open Kitchen & Counter Admin POS in a new tab"
-      >
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-        <span>Admin POS ↗</span>
       </a>
       <button
         type="button"
@@ -162,21 +129,6 @@ const { activeNav, transparentOverHero = false } = Astro.props;
     class="rounded-full border border-white/20 px-2 py-0.5 text-[0.68rem] text-neutral-200 hover:border-white hover:text-white"
   >
     Switch
-  </button>
-</div>
-
-<!-- FLOATING CART BAR -->
-<div class="fixed bottom-4 right-4 z-40 print:hidden sm:bottom-5 sm:right-5">
-  <button
-    type="button"
-    id="open-cart-fab"
-    class="flex min-h-12 items-center gap-3 rounded-full border border-white/20 bg-[#1a1a1e]/95 px-5 py-3 text-sm font-extrabold text-white shadow-2xl backdrop-blur-lg transition-transform hover:-translate-y-0.5"
-  >
-    <span class="grid h-6 min-w-6 place-items-center rounded-full bg-[#d94e34] px-1.5 text-xs font-extrabold text-white" data-cart-count>
-      0
-    </span>
-    <span>View Order</span>
-    <span id="fab-cart-total" class="text-amber-300">₹0</span>
   </button>
 </div>
 

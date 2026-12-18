@@ -78,7 +78,6 @@ export function initNapoliChrome() {
   let lastOrderId = localStorage.getItem(LAST_ORDER_KEY) || '';
 
   const countBadges = document.querySelectorAll('[data-cart-count]');
-  const fabTotalEl = document.getElementById('fab-cart-total');
   const drawerSubtotalEl = document.getElementById('drawer-cart-subtotal');
   const drawerGstLabelEl = document.getElementById('drawer-gst-label');
   const drawerGstEl = document.getElementById('drawer-cart-gst');
@@ -249,7 +248,7 @@ export function initNapoliChrome() {
       settled: {
         label: `Settled (${order.paymentMethod || 'Paid'})`,
         cls: 'rounded-full bg-white/15 px-2.5 py-0.5 text-[0.68rem] font-extrabold text-neutral-200',
-        msg: 'Bill settled & table QR session closed. Thank you for dining at Napoli Crusto!',
+        msg: 'Bill settled & table QR session closed. Thank you for dining at La Pizzeria du Coin!',
       },
       rejected: {
         label: 'Rejected / Cancelled',
@@ -375,7 +374,6 @@ export function initNapoliChrome() {
 
     const taxes = computeTaxBreakdown(cart, publicSettings.taxMode);
     countBadges.forEach((b) => (b.textContent = String(totalQty)));
-    if (fabTotalEl) fabTotalEl.textContent = `₹${taxes.grandTotal}`;
     if (drawerSubtotalEl) drawerSubtotalEl.textContent = `₹${taxes.subtotal}`;
     if (drawerGstLabelEl) {
       drawerGstLabelEl.textContent =
@@ -397,8 +395,8 @@ export function initNapoliChrome() {
 
     const message =
       cart.length > 0
-        ? `Hi Napoli Crusto (${modeTag}), order:\n${waLines.join('\n')}\n\nTotal: ₹${taxes.grandTotal}`
-        : 'Hi Napoli Crusto, I would like to place an order.';
+        ? `Hi La Pizzeria du Coin (${modeTag}), order:\n${waLines.join('\n')}\n\nTotal: ₹${taxes.grandTotal}`
+        : 'Hi La Pizzeria du Coin, I would like to place an order.';
     if (waSendBtn) {
       waSendBtn.href = whatsappNumber
         ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
@@ -562,10 +560,11 @@ export function initNapoliChrome() {
       const price = Number(btn.getAttribute('data-price') || 0);
       addItem({ key: id, name, price });
 
-      const original = btn.textContent;
-      btn.textContent = 'Added ✓';
+      const labelEl = btn.querySelector<HTMLElement>('[data-add-label]') ?? btn;
+      const original = labelEl.textContent;
+      labelEl.textContent = 'Added to Order Bag ✓';
       setTimeout(() => {
-        btn.textContent = original;
+        labelEl.textContent = original;
       }, 900);
     });
   });
@@ -581,7 +580,6 @@ export function initNapoliChrome() {
   }
 
   document.getElementById('open-cart-top')?.addEventListener('click', openCart);
-  document.getElementById('open-cart-fab')?.addEventListener('click', openCart);
   document.getElementById('close-cart-btn')?.addEventListener('click', closeCart);
   liveOrderAddMoreBtn?.addEventListener('click', closeCart);
   cartModal?.addEventListener('click', (e) => {

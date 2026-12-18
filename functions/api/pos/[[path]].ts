@@ -116,7 +116,7 @@ async function ensureSchemaAndSeed(db: D1Database) {
         require_pickup_otp INTEGER NOT NULL DEFAULT 1,
         require_admin_open_table INTEGER NOT NULL DEFAULT 0,
         tax_mode TEXT NOT NULL DEFAULT 'inclusive',
-        upi_id TEXT NOT NULL DEFAULT 'napolicrusto.virar@okaxis',
+        upi_id TEXT NOT NULL DEFAULT 'lapizzeria.virar@okaxis',
         shop_phone TEXT NOT NULL DEFAULT '+91 98200 45120',
         next_seq INTEGER NOT NULL DEFAULT 102,
         updated_at TEXT NOT NULL
