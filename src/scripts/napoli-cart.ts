@@ -111,6 +111,10 @@ export function initNapoliChrome() {
   const liveOrderIdEl = document.getElementById('live-order-id');
   const liveOrderBadgeEl = document.getElementById('live-order-badge');
   const liveOrderDetailEl = document.getElementById('live-order-detail');
+  const liveOrderItemsEl = document.getElementById('live-order-items');
+  const liveOrderTotalEl = document.getElementById('live-order-total');
+  const liveOrderAddMoreBtn = document.getElementById('live-order-add-more-btn') as HTMLButtonElement | null;
+  const liveOrderLockNoteEl = document.getElementById('live-order-lock-note');
 
   const tableToast = document.getElementById('table-session-toast');
   const tableToastText = document.getElementById('table-session-toast-text');
@@ -193,9 +197,25 @@ export function initNapoliChrome() {
     }
   }
 
+  function isOrderOpen(order: PosOrder | null): order is PosOrder {
+    return Boolean(
+      order && (order.status === 'pending_accept' || order.status === 'accepted_kot' || order.status === 'served'),
+    );
+  }
+
+  function syncSubmitButtonLabel() {
+    if (!submitPosBtn || submitPosBtn.disabled) return;
+    if (isOrderOpen(trackedOrder)) {
+      submitPosBtn.textContent = `Add to ${trackedOrder.id} (Same Bill) →`;
+    } else {
+      submitPosBtn.textContent = 'Send to Counter POS →';
+    }
+  }
+
   function syncLiveOrderCard() {
     if (!liveCard || !trackedOrder) {
       liveCard?.classList.add('hidden');
+      syncSubmitButtonLabel();
       return;
     }
     const order = trackedOrder;
@@ -232,7 +252,7 @@ export function initNapoliChrome() {
         msg: 'Bill settled & table QR session closed. Thank you for dining at Napoli Crusto!',
       },
       rejected: {
-        label: 'Rejected by Counter',
+        label: 'Rejected / Cancelled',
         cls: 'rounded-full bg-red-500/20 px-2.5 py-0.5 text-[0.68rem] font-extrabold text-red-200',
         msg: 'Please check with our counter staff regarding this order.',
       },
@@ -245,6 +265,38 @@ export function initNapoliChrome() {
     if (liveOrderDetailEl) {
       liveOrderDetailEl.textContent = info.msg;
     }
+
+    if (liveOrderItemsEl) {
+      liveOrderItemsEl.textContent = '';
+      order.items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-2 text-neutral-200';
+        const left = document.createElement('div');
+        left.className = 'min-w-0';
+        const nameEl = document.createElement('p');
+        nameEl.className = 'font-bold text-white';
+        nameEl.textContent = `🔒 ${item.qty}× ${item.name}`;
+        left.appendChild(nameEl);
+        if (item.detail) {
+          const detEl = document.createElement('p');
+          detEl.className = 'text-[0.65rem] text-neutral-400';
+          detEl.textContent = item.detail;
+          left.appendChild(detEl);
+        }
+        const priceEl = document.createElement('span');
+        priceEl.className = 'shrink-0 font-bold text-neutral-300';
+        priceEl.textContent = `₹${item.qty * item.price}`;
+        row.append(left, priceEl);
+        liveOrderItemsEl.appendChild(row);
+      });
+    }
+    if (liveOrderTotalEl) {
+      liveOrderTotalEl.textContent = `Bill (${order.billNo}): ₹${order.grandTotal}`;
+    }
+    const open = isOrderOpen(order);
+    liveOrderAddMoreBtn?.classList.toggle('hidden', !open);
+    liveOrderLockNoteEl?.classList.toggle('hidden', !open);
+    syncSubmitButtonLabel();
   }
 
   function renderCart() {
@@ -456,9 +508,17 @@ export function initNapoliChrome() {
           : Number(demoTableSelect?.value || 4)
         : undefined;
 
+    const appendOrderId =
+      isOrderOpen(trackedOrder) &&
+      trackedOrder.mode === orderMode &&
+      (orderMode !== 'dine_in' || trackedOrder.tableNo === tableNo)
+        ? trackedOrder.id
+        : undefined;
+
     submitPosBtn.disabled = true;
-    submitPosBtn.textContent = 'Sending...';
+    submitPosBtn.textContent = appendOrderId ? 'Adding to bill...' : 'Sending...';
     const result = await submitCustomerOrder({
+      appendOrderId,
       mode: orderMode,
       tableNo,
       tableSessionId: sessionState.kind === 'active' ? sessionState.session.sessionId : undefined,
@@ -470,9 +530,9 @@ export function initNapoliChrome() {
       note: custNoteInput?.value,
     });
     submitPosBtn.disabled = false;
-    submitPosBtn.textContent = 'Send to Counter POS →';
 
     if (!result.ok) {
+      syncSubmitButtonLabel();
       showFeedback(result.error);
       await refreshRemoteCustomerState(false);
       return;
@@ -486,7 +546,12 @@ export function initNapoliChrome() {
     saveCart(cart);
     if (custNoteInput) custNoteInput.value = '';
     await refreshRemoteCustomerState(false);
-    showFeedback(`Sent ${result.order.id} to Counter Admin!`, false);
+    showFeedback(
+      result.appended
+        ? `Added to ${result.order.id} (Same Bill ${result.order.billNo})!`
+        : `Sent ${result.order.id} to Counter Admin!`,
+      false,
+    );
   });
 
   // Quick-add buttons on Menu / Home
@@ -518,6 +583,7 @@ export function initNapoliChrome() {
   document.getElementById('open-cart-top')?.addEventListener('click', openCart);
   document.getElementById('open-cart-fab')?.addEventListener('click', openCart);
   document.getElementById('close-cart-btn')?.addEventListener('click', closeCart);
+  liveOrderAddMoreBtn?.addEventListener('click', closeCart);
   cartModal?.addEventListener('click', (e) => {
     if (e.target === cartModal) closeCart();
   });

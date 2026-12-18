@@ -254,6 +254,7 @@ html.dark .smk-stage-card .text-brand-deep {
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
@@ -261,6 +262,7 @@ html.dark .smk-stage-card .text-brand-deep {
     font-weight: 450;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
   h1,
   h2,

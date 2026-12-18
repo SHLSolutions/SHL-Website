@@ -151,6 +151,20 @@ export function buildOrderPayload(input: {
   };
 }
 
+export function mergeCartItems(existing: NapoliCartItem[], incoming: NapoliCartItem[]): NapoliCartItem[] {
+  const mergedMap = new Map<string, NapoliCartItem>();
+  [...existing, ...incoming].forEach((item) => {
+    const k = `${item.key}::${item.detail || ''}`;
+    const prev = mergedMap.get(k);
+    if (prev) {
+      prev.qty += item.qty;
+    } else {
+      mergedMap.set(k, { ...item });
+    }
+  });
+  return Array.from(mergedMap.values());
+}
+
 export function buildConsolidatedTableBill(
   orders: PosOrder[],
   tableNo: number,
@@ -164,20 +178,10 @@ export function buildConsolidatedTableBill(
   );
   if (tableOrders.length === 0) return null;
 
-  const mergedMap = new Map<string, NapoliCartItem>();
-  tableOrders.forEach((order) => {
-    order.items.forEach((item) => {
-      const k = `${item.key}::${item.detail || ''}`;
-      const prev = mergedMap.get(k);
-      if (prev) {
-        prev.qty += item.qty;
-      } else {
-        mergedMap.set(k, { ...item });
-      }
-    });
-  });
-
-  const mergedItems = Array.from(mergedMap.values());
+  const mergedItems = tableOrders.reduce<NapoliCartItem[]>(
+    (acc, order) => mergeCartItems(acc, order.items),
+    [],
+  );
   const taxes = computeTaxBreakdown(mergedItems, taxMode);
   const primary = tableOrders[0];
   return {

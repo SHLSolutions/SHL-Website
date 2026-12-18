@@ -216,6 +216,20 @@ const { activeNav, transparentOverHero = false } = Astro.props;
           </span>
         </div>
         <p id="live-order-detail" class="mt-1.5 text-neutral-200"></p>
+        <div id="live-order-items" class="mt-2.5 space-y-1 border-t border-emerald-400/20 pt-2 text-[0.72rem]"></div>
+        <div id="live-order-footer" class="mt-2.5 flex items-center justify-between gap-2 border-t border-emerald-400/20 pt-2">
+          <span id="live-order-total" class="font-extrabold text-amber-300">Bill Total: ₹0</span>
+          <button
+            type="button"
+            id="live-order-add-more-btn"
+            class="rounded-full border border-amber-300/50 bg-amber-300/15 px-3 py-1 text-[0.7rem] font-extrabold text-amber-200 transition-colors hover:bg-amber-300/25"
+          >
+            + Add More Items
+          </button>
+        </div>
+        <p id="live-order-lock-note" class="mt-1.5 text-[0.65rem] text-neutral-400">
+          Sent items are locked on your bill. Need to remove an item? Ask the counter staff.
+        </p>
       </div>
 
       <!-- Order Mode Selector -->

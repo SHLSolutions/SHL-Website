@@ -4,6 +4,7 @@ import {
   TABLE_CONFIGS,
   buildOrderPayload,
   computeTaxBreakdown,
+  mergeCartItems,
   type CustomerSessionCheck,
   type NapoliCartItem,
   type OrderMode,
@@ -463,9 +464,10 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     return json({ kind: 'active', session: mapSession(row), table } satisfies CustomerSessionCheck);
   }
 
-  // 4. Customer submits order -> saved to D1 for Admin POS
+  // 4. Customer submits order -> saved to D1 (or appended to existing open order/bill)
   if (method === 'POST' && route === 'orders') {
     const body = (await request.json().catch(() => ({}))) as {
+      appendOrderId?: string;
       mode?: OrderMode;
       tableNo?: number;
       tableSessionId?: string;
@@ -512,6 +514,60 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
       }
       const sess = await ensureActiveTableSession(db, tableNo, body.customerName);
       activeSessId = sess.sessionId;
+    }
+
+    // Check if an open order exists to append to (same bill)
+    let existingOrderRow: OrderRow | null = null;
+    if (body.appendOrderId) {
+      existingOrderRow = await db
+        .prepare(`SELECT * FROM pos_orders WHERE id = ? AND status IN ('pending_accept', 'accepted_kot', 'served')`)
+        .bind(body.appendOrderId)
+        .first<OrderRow>();
+    }
+    if (!existingOrderRow && mode === 'dine_in' && activeSessId) {
+      existingOrderRow = await db
+        .prepare(
+          `SELECT * FROM pos_orders WHERE mode = 'dine_in' AND table_session_id = ? AND status IN ('pending_accept', 'accepted_kot', 'served') ORDER BY created_at ASC LIMIT 1`,
+        )
+        .bind(activeSessId)
+        .first<OrderRow>();
+    }
+
+    if (existingOrderRow) {
+      const existingOrder = mapOrder(existingOrderRow);
+      const mergedItems = mergeCartItems(existingOrder.items, items);
+      const effectiveTaxMode = existingOrder.taxMode || settings.taxMode;
+      const taxes = computeTaxBreakdown(mergedItems, effectiveTaxMode);
+      const incomingNote = body.note?.trim();
+      const mergedNote = incomingNote
+        ? existingOrder.note
+          ? `${existingOrder.note} | Add-on: ${incomingNote}`
+          : incomingNote
+        : existingOrder.note;
+
+      await db
+        .prepare(
+          `UPDATE pos_orders SET items_json = ?, subtotal = ?, cgst = ?, sgst = ?, round_off = ?, grand_total = ?, note = ? WHERE id = ?`,
+        )
+        .bind(
+          JSON.stringify(mergedItems),
+          taxes.subtotal,
+          taxes.cgst,
+          taxes.sgst,
+          taxes.roundOff,
+          taxes.grandTotal,
+          mergedNote ?? null,
+          existingOrder.id,
+        )
+        .run();
+
+      const updated: PosOrder = {
+        ...existingOrder,
+        items: mergedItems,
+        ...taxes,
+        note: mergedNote,
+      };
+      return json({ ok: true, order: updated, appended: true });
     }
 
     const seqRow = await db
@@ -717,6 +773,45 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
         await db
           .prepare(`UPDATE pos_orders SET status = 'settled', settled_at = ?, payment_method = ? WHERE id = ?`)
           .bind(new Date().toISOString(), pm, orderId)
+          .run();
+        return json({ ok: true });
+      }
+      if (action === 'remove-item') {
+        const body = (await request.json().catch(() => ({}))) as { index?: number; mode?: 'decrement' | 'remove' };
+        const idx = Number(body.index);
+        const existing = mapOrder(oRow);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= existing.items.length) {
+          return json({ error: 'INVALID_ITEM_INDEX' }, 400);
+        }
+        const nextItems = existing.items.map((item) => ({ ...item }));
+        if (body.mode === 'remove' || nextItems[idx].qty <= 1) {
+          nextItems.splice(idx, 1);
+        } else {
+          nextItems[idx].qty -= 1;
+        }
+        if (nextItems.length === 0) {
+          await db
+            .prepare(
+              `UPDATE pos_orders SET items_json = '[]', subtotal = 0, cgst = 0, sgst = 0, round_off = 0, grand_total = 0, status = 'rejected' WHERE id = ?`,
+            )
+            .bind(orderId)
+            .run();
+          return json({ ok: true, rejected: true });
+        }
+        const taxes = computeTaxBreakdown(nextItems, existing.taxMode || 'inclusive');
+        await db
+          .prepare(
+            `UPDATE pos_orders SET items_json = ?, subtotal = ?, cgst = ?, sgst = ?, round_off = ?, grand_total = ? WHERE id = ?`,
+          )
+          .bind(
+            JSON.stringify(nextItems),
+            taxes.subtotal,
+            taxes.cgst,
+            taxes.sgst,
+            taxes.roundOff,
+            taxes.grandTotal,
+            orderId,
+          )
           .run();
         return json({ ok: true });
       }

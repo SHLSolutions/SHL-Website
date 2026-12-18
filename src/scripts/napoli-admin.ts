@@ -16,6 +16,7 @@ import {
   markOrderServed,
   moveOrderToTable,
   rejectOrder,
+  removeOrderItem,
   resetDemoPosData,
   settleSingleOrder,
   settleTableAndExpireSession,
@@ -96,6 +97,7 @@ export function initNapoliAdmin() {
     settings: { ...DEFAULT_POS_SETTINGS },
   };
   let knownPendingIds = new Set<string>();
+  let knownOrderQty = new Map<string, number>();
   let firstLoadDone = false;
 
   const authGate = document.getElementById('admin-auth-gate');
@@ -400,17 +402,50 @@ export function initNapoliAdmin() {
   });
   receiptPrintBtn?.addEventListener('click', () => window.print());
 
-  function buildOrderItemsList(order: PosOrder): HTMLDivElement {
+  function buildOrderItemsList(order: PosOrder, allowRemove = false): HTMLDivElement {
     const wrap = el('div', 'mt-2.5 space-y-1.5 rounded-xl bg-[#111114] p-3 text-xs');
-    order.items.forEach((item) => {
+    order.items.forEach((item, idx) => {
       const row = el('div', 'flex items-start justify-between gap-2');
-      const left = el('div', 'min-w-0');
+      const left = el('div', 'min-w-0 flex-1');
       left.appendChild(el('p', 'font-extrabold text-white', `${item.qty}× ${item.name}`));
       if (item.detail) {
         left.appendChild(el('p', 'text-[0.7rem] text-amber-200/85', item.detail));
       }
       row.appendChild(left);
-      row.appendChild(el('span', 'shrink-0 font-bold text-neutral-300', `₹${item.qty * item.price}`));
+
+      const right = el('div', 'flex shrink-0 items-center gap-1.5');
+      right.appendChild(el('span', 'font-bold text-neutral-300', `₹${item.qty * item.price}`));
+      if (allowRemove) {
+        if (item.qty > 1) {
+          const decBtn = el(
+            'button',
+            'grid h-5 w-5 place-items-center rounded border border-white/15 bg-white/5 text-[0.7rem] font-extrabold text-neutral-200 hover:border-amber-300 hover:text-amber-200',
+            '−',
+          );
+          decBtn.type = 'button';
+          decBtn.title = 'Reduce quantity by 1';
+          decBtn.addEventListener('click', async () => {
+            decBtn.disabled = true;
+            await removeOrderItem(order.id, idx, 'decrement');
+            await refreshAndRender();
+          });
+          right.appendChild(decBtn);
+        }
+        const delBtn = el(
+          'button',
+          'grid h-5 w-5 place-items-center rounded border border-red-400/35 bg-red-500/10 text-[0.65rem] font-extrabold text-red-300 hover:bg-red-500/25',
+          '✕',
+        );
+        delBtn.type = 'button';
+        delBtn.title = 'Remove item from bill';
+        delBtn.addEventListener('click', async () => {
+          delBtn.disabled = true;
+          await removeOrderItem(order.id, idx, 'remove');
+          await refreshAndRender();
+        });
+        right.appendChild(delBtn);
+      }
+      row.appendChild(right);
       wrap.appendChild(row);
     });
     if (order.note) {
@@ -465,7 +500,7 @@ export function initNapoliAdmin() {
             card.appendChild(el('p', 'mt-0.5 text-[0.7rem] text-neutral-300', `Address: ${order.deliveryAddress}`));
           }
 
-          card.appendChild(buildOrderItemsList(order));
+          card.appendChild(buildOrderItemsList(order, true));
 
           const actions = el('div', 'mt-3 flex flex-wrap items-center gap-2');
           const acceptBtn = el(
@@ -552,7 +587,7 @@ export function initNapoliAdmin() {
             ),
           );
           card.appendChild(top);
-          card.appendChild(buildOrderItemsList(order));
+          card.appendChild(buildOrderItemsList(order, true));
 
           const rowBtns = el('div', 'mt-3 flex flex-wrap gap-2');
           if (order.status === 'accepted_kot') {
@@ -869,6 +904,7 @@ export function initNapoliAdmin() {
     await resetDemoPosData();
     firstLoadDone = false;
     knownPendingIds.clear();
+    knownOrderQty.clear();
     await refreshAndRender();
   });
 
@@ -886,14 +922,28 @@ export function initNapoliAdmin() {
     const currentPendingIds = new Set(
       latestState.orders.filter((o) => o.status === 'pending_accept').map((o) => o.id),
     );
+    const currentOrderQty = new Map<string, number>();
+    latestState.orders.forEach((o) => {
+      if (o.status === 'pending_accept' || o.status === 'accepted_kot' || o.status === 'served') {
+        currentOrderQty.set(
+          o.id,
+          o.items.reduce((s, item) => s + item.qty, 0),
+        );
+      }
+    });
     if (firstLoadDone) {
-      let hasNewPending = false;
+      let hasNewActivity = false;
       currentPendingIds.forEach((id) => {
-        if (!knownPendingIds.has(id)) hasNewPending = true;
+        if (!knownPendingIds.has(id)) hasNewActivity = true;
       });
-      if (hasNewPending && soundEnabled) playKitchenBell();
+      currentOrderQty.forEach((qty, id) => {
+        const prev = knownOrderQty.get(id);
+        if (prev !== undefined && qty > prev) hasNewActivity = true;
+      });
+      if (hasNewActivity && soundEnabled) playKitchenBell();
     }
     knownPendingIds = currentPendingIds;
+    knownOrderQty = currentOrderQty;
     firstLoadDone = true;
 
     renderOrdersTab();

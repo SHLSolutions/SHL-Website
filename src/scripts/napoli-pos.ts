@@ -5,6 +5,7 @@ import {
   buildConsolidatedTableBill,
   buildOrderPayload,
   computeTaxBreakdown,
+  mergeCartItems,
   type CustomerSessionCheck,
   type NapoliCartItem,
   type OrderMode,
@@ -314,6 +315,7 @@ export async function resolveCustomerTableSession(): Promise<CustomerSessionChec
 }
 
 export async function submitCustomerOrder(input: {
+  appendOrderId?: string;
   mode: OrderMode;
   tableNo?: number;
   tableSessionId?: string;
@@ -323,13 +325,13 @@ export async function submitCustomerOrder(input: {
   deliveryAddress?: string;
   items: NapoliCartItem[];
   note?: string;
-}): Promise<{ ok: true; order: PosOrder } | { ok: false; error: string }> {
-  const remote = await apiJson<{ ok: true; order: PosOrder }>('orders', {
+}): Promise<{ ok: true; order: PosOrder; appended?: boolean } | { ok: false; error: string }> {
+  const remote = await apiJson<{ ok: true; order: PosOrder; appended?: boolean }>('orders', {
     method: 'POST',
     body: JSON.stringify(input),
   });
   if (remote.ok) {
-    return { ok: true, order: remote.data.order };
+    return { ok: true, order: remote.data.order, appended: remote.data.appended };
   }
   if (!remote.unavailable) {
     return { ok: false, error: remote.error || 'Could not place order.' };
@@ -337,9 +339,8 @@ export async function submitCustomerOrder(input: {
 
   // Local fallback
   const pos = loadLocalPosState();
-  const seq = pos.nextSeq;
-  pos.nextSeq += 1;
 
+  let sessionId = input.tableSessionId;
   if (input.mode === 'dine_in' && input.tableNo) {
     const existing = pos.activeTables[input.tableNo];
     if (!existing) {
@@ -354,13 +355,43 @@ export async function submitCustomerOrder(input: {
     } else if (!existing.guestName && input.customerName) {
       existing.guestName = input.customerName;
     }
+    sessionId = pos.activeTables[input.tableNo].sessionId;
   }
+
+  const isOpenStatus = (s: OrderStatus) => s === 'pending_accept' || s === 'accepted_kot' || s === 'served';
+  let existingOrder = input.appendOrderId
+    ? pos.orders.find((o) => o.id === input.appendOrderId && isOpenStatus(o.status))
+    : undefined;
+  if (!existingOrder && input.mode === 'dine_in' && sessionId) {
+    existingOrder = pos.orders.find(
+      (o) => o.mode === 'dine_in' && o.tableSessionId === sessionId && isOpenStatus(o.status),
+    );
+  }
+
+  if (existingOrder) {
+    existingOrder.items = mergeCartItems(existingOrder.items, input.items);
+    const taxes = computeTaxBreakdown(existingOrder.items, existingOrder.taxMode || pos.settings.taxMode);
+    existingOrder.subtotal = taxes.subtotal;
+    existingOrder.cgst = taxes.cgst;
+    existingOrder.sgst = taxes.sgst;
+    existingOrder.roundOff = taxes.roundOff;
+    existingOrder.grandTotal = taxes.grandTotal;
+    const incomingNote = input.note?.trim();
+    if (incomingNote) {
+      existingOrder.note = existingOrder.note ? `${existingOrder.note} | Add-on: ${incomingNote}` : incomingNote;
+    }
+    saveLocalPosState(pos, true, 'STATE_UPDATED', existingOrder.id);
+    return { ok: true, order: existingOrder, appended: true };
+  }
+
+  const seq = pos.nextSeq;
+  pos.nextSeq += 1;
 
   const order = buildOrderPayload({
     seq,
     mode: input.mode,
     tableNo: input.tableNo,
-    tableSessionId: input.tableSessionId || (input.tableNo ? pos.activeTables[input.tableNo]?.sessionId : undefined),
+    tableSessionId: sessionId,
     customerName: input.customerName,
     customerPhone: input.customerPhone,
     pickupOtpVerified: input.pickupOtpVerified,
@@ -373,7 +404,7 @@ export async function submitCustomerOrder(input: {
 
   pos.orders.unshift(order);
   saveLocalPosState(pos, true, 'NEW_ORDER', order.id);
-  return { ok: true, order };
+  return { ok: true, order, appended: false };
 }
 
 // ==========================================
@@ -450,6 +481,43 @@ export async function rejectOrder(orderId: string): Promise<void> {
   const order = pos.orders.find((o) => o.id === orderId);
   if (!order) return;
   order.status = 'rejected';
+  saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
+}
+
+export async function removeOrderItem(
+  orderId: string,
+  index: number,
+  mode: 'decrement' | 'remove' = 'decrement',
+): Promise<void> {
+  const remote = await apiJson(`admin/orders/${encodeURIComponent(orderId)}/remove-item`, {
+    method: 'POST',
+    body: JSON.stringify({ index, mode }),
+  });
+  if (remote.ok || !remote.unavailable) return;
+
+  const pos = loadLocalPosState();
+  const order = pos.orders.find((o) => o.id === orderId);
+  if (!order || index < 0 || index >= order.items.length) return;
+  if (mode === 'remove' || order.items[index].qty <= 1) {
+    order.items.splice(index, 1);
+  } else {
+    order.items[index].qty -= 1;
+  }
+  if (order.items.length === 0) {
+    order.subtotal = 0;
+    order.cgst = 0;
+    order.sgst = 0;
+    order.roundOff = 0;
+    order.grandTotal = 0;
+    order.status = 'rejected';
+  } else {
+    const taxes = computeTaxBreakdown(order.items, order.taxMode || pos.settings.taxMode);
+    order.subtotal = taxes.subtotal;
+    order.cgst = taxes.cgst;
+    order.sgst = taxes.sgst;
+    order.roundOff = taxes.roundOff;
+    order.grandTotal = taxes.grandTotal;
+  }
   saveLocalPosState(pos, true, 'STATE_UPDATED', orderId);
 }
 

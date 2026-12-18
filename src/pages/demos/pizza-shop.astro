@@ -46,25 +46,16 @@ const heroWords = [
       class="sticky top-0 flex h-[100svh] min-h-[580px] flex-col justify-between overflow-hidden pt-20 sm:pt-24 motion-reduce:static motion-reduce:h-auto"
     >
       <div class="absolute inset-0 -z-20 overflow-hidden bg-[#0c0c0e]">
-        <img
-          src="/images/demos/pizza/hero-poster.webp"
-          alt="Neapolitan pizza sliding into a blazing wood-fired brick oven"
-          width="1440"
-          height="810"
-          fetchpriority="high"
-          class="pizza-hero-poster absolute inset-0 h-full w-full object-cover object-center opacity-85"
-        />
         <video
           id="pizza-hero-video"
-          class="absolute inset-0 h-full w-full object-cover object-center opacity-85 motion-reduce:hidden"
+          class="absolute inset-0 h-full w-full object-cover object-center opacity-85"
           autoplay
           muted
           loop
           playsinline
           preload="auto"
-          poster="/images/demos/pizza/hero-poster.webp"
         >
-          <source src="/videos/demos/pizza-hero.mp4" type="video/mp4" />
+          <source src="/videos/demos/pizza-hero.webm" type="video/webm" />
         </video>
       </div>
 
@@ -465,26 +456,6 @@ const heroWords = [
     </div>
   </section>
 </DemoLayout>
-
-<style>
-  @keyframes pizzaKenBurns {
-    0% {
-      transform: scale(1) translate3d(0, 0, 0);
-    }
-    50% {
-      transform: scale(1.06) translate3d(-1%, -0.8%, 0);
-    }
-    100% {
-      transform: scale(1) translate3d(0, 0, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .pizza-hero-poster {
-      animation: pizzaKenBurns 18s ease-in-out infinite;
-    }
-  }
-</style>
 
 <script>
   import gsap from 'gsap';
