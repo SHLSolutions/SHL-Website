@@ -1,0 +1,163 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import NapoliChrome from '../../../components/demos/NapoliChrome.astro';
+import { whatsappLink } from '../../../data/site';
+
+const waReserveHref = whatsappLink('Hi La Pizzeria du Coin, I would like to book a table or check wait time.');
+---
+
+<DemoLayout
+  title="Visit Us — La Pizzeria du Coin"
+  description="Dining hours, Virar West location, table QR ordering, and WhatsApp table reservations for La Pizzeria du Coin."
+  brandName="La Pizzeria du Coin"
+  needParam="Custom websites"
+  themeColor="#0c0c0e"
+>
+  <NapoliChrome activeNav="visit" />
+
+  <div class="min-h-screen bg-[#0c0c0e] pb-20 pt-8 sm:pt-12">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <a
+        href="/demos/pizza-shop"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 transition-colors hover:text-[#f3e6b3]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to the pizzeria</span>
+      </a>
+
+      <!-- Header -->
+      <div class="mt-7 flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-8 sm:mt-9 md:flex-row md:items-end">
+        <div>
+          <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
+            Come Say Ciao · Virar West
+          </p>
+          <h1 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-5xl font-normal leading-[0.95] text-white sm:text-6xl">
+            Your evening table, <span class="italic text-[#f4c675]">fresh out of the oven.</span>
+          </h1>
+        </div>
+        <p class="max-w-sm text-sm text-neutral-400">
+          Dine-in by the brick oven, quick self-pickup counter, and local Virar–Vasai service.
+        </p>
+      </div>
+
+      <!-- Interior Feature Image -->
+      <div class="mt-10 overflow-hidden rounded-3xl border border-white/12 bg-neutral-900">
+        <img
+          src="/images/demos/pizza/lifestyle-interior.webp"
+          alt="Warm modern Indian wood-fired pizzeria dining room with terracotta counter and brick oven"
+          width="1440"
+          height="810"
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover opacity-90 sm:aspect-[21/9]"
+        />
+      </div>
+
+      <!-- Hours, Address & Dining Flow Cards -->
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <!-- Card 1: Opening Hours -->
+        <section class="rounded-2xl border border-white/10 bg-[#141417] p-6">
+          <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">
+            01 · Opening Hours
+          </p>
+          <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
+            When the oven is hot
+          </h2>
+          <dl class="mt-5 space-y-3 border-t border-white/10 pt-4 text-sm text-neutral-200">
+            <div class="flex justify-between gap-4">
+              <dt class="font-semibold text-neutral-400">Tue – Fri</dt>
+              <dd class="font-bold">12:00 PM – 11:00 PM</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="font-semibold text-neutral-400">Sat – Sun</dt>
+              <dd class="font-bold">12:00 PM – 11:45 PM</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="font-semibold text-neutral-400">Monday</dt>
+              <dd class="font-bold text-amber-300">Closed (Dough Prep)</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Card 2: Location & Contact -->
+        <section class="rounded-2xl border border-white/10 bg-[#141417] p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">
+              02 · Location
+            </p>
+            <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
+              Find us in Virar West
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-neutral-300">
+              Shop 4, Courtyard Ground Floor, <br />
+              Global City / Arnala Road Belt, <br />
+              Virar West, Palghar, MH 401303
+            </p>
+            <p class="mt-3 text-xs font-semibold text-neutral-400">
+              Counter Phone: <span class="text-neutral-200">+91 98200 45120</span>
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a
+              href="https://maps.google.com/?q=Virar+West+Maharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-10 items-center rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold text-white transition-colors hover:border-[#f4c675] hover:text-[#f4c675]"
+            >
+              Get Directions ↗
+            </a>
+            {
+              waReserveHref && (
+                <a
+                  href={waReserveHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-10 items-center rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-300 transition-colors hover:bg-emerald-500/25"
+                >
+                  WhatsApp Table ↗
+                </a>
+              )
+            }
+          </div>
+        </section>
+
+        <!-- Card 3: Order / QR Table Experience -->
+        <section class="rounded-2xl border border-[#f4c675]/25 bg-gradient-to-br from-[#1b1815] to-[#141417] p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">
+              03 · Skip Third-Party Apps
+            </p>
+            <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-white">
+              Order direct at your table
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-neutral-300">
+              Scan the QR standee on your table to send orders straight to our kitchen oven—add extra pizzas or drinks anytime onto one single bill.
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a
+              href="/demos/pizza-shop/menu"
+              class="inline-flex min-h-10 items-center rounded-lg bg-[#d94e34] px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-[#c33f27]"
+            >
+              Explore Menu →
+            </a>
+            <a
+              href="/demos/pizza-shop/custom"
+              class="inline-flex min-h-10 items-center rounded-lg border border-[#f4c675]/45 px-4 py-2 text-xs font-bold text-[#f4c675] transition-colors hover:bg-[#f4c675] hover:text-[#111113]"
+            >
+              Custom Pizza →
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initNapoliChrome } from '../../../scripts/napoli-cart';
+
+  initNapoliChrome();
+</script>

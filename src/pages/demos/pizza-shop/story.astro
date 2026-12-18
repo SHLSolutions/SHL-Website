@@ -1,0 +1,262 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import NapoliChrome from '../../../components/demos/NapoliChrome.astro';
+---
+
+<DemoLayout
+  title="Our Story — La Pizzeria du Coin"
+  description="From Naples to Virar: 48-hour fermented Tipo 00 dough, San Marzano tomatoes, and a 450°C wood-fired brick oven at La Pizzeria du Coin."
+  brandName="La Pizzeria du Coin"
+  needParam="Custom websites"
+  themeColor="#0c0c0e"
+>
+  <NapoliChrome activeNav="story" />
+
+  <div class="min-h-screen bg-[#0c0c0e] pb-20 pt-8 sm:pt-12">
+    <!-- 1. EDITORIAL HEADER & LIFESTYLE STORY -->
+    <section class="mx-auto max-w-6xl px-5 sm:px-8">
+      <a
+        href="/demos/pizza-shop"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 transition-colors hover:text-[#f3e6b3]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to the pizzeria</span>
+      </a>
+
+      <div class="mt-7 flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-8 sm:mt-9 md:flex-row md:items-end">
+        <div>
+          <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
+            First in Virar · Wood-Fired Neapolitan
+          </p>
+          <h1 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-5xl font-normal leading-[0.95] text-white sm:text-6xl">
+            From Naples to Virar, <span class="italic text-[#f4c675]">baked on oak &amp; embers.</span>
+          </h1>
+        </div>
+        <p class="max-w-sm text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">
+          No conveyor belts · No frozen dough
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-8 lg:gap-12">
+        <article class="group">
+          <a href="/demos/pizza-shop/menu" class="block overflow-hidden rounded-3xl border border-white/10 bg-neutral-900">
+            <img
+              src="/images/demos/pizza/lifestyle-sharing.webp"
+              alt="Young Indian friends smiling and pulling cheesy slices from a wood-fired Neapolitan Margherita pizza"
+              width="900"
+              height="1125"
+              loading="eager"
+              decoding="async"
+              class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </a>
+          <div class="mt-5 flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-[#f3e6b3] sm:text-4xl">
+                Slices go in the middle
+              </h2>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+                48-hour slow-fermented dough blistered at 450°C—made for long evenings, extra chilli oil, and passing the wooden board around the table.
+              </p>
+            </div>
+            <a
+              href="/demos/pizza-shop/menu"
+              class="mt-1 shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f4c675] hover:underline"
+            >
+              Pizzas →
+            </a>
+          </div>
+        </article>
+
+        <article class="group md:mt-14">
+          <a href="/demos/pizza-shop/menu" class="block overflow-hidden rounded-3xl border border-white/10 bg-neutral-900">
+            <img
+              src="/images/demos/pizza/lifestyle-spritz.webp"
+              alt="Two Indian diners clinking chilled blood orange spritz glasses above warm rosemary garlic knots and skillet pasta"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </a>
+          <div class="mt-5 flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-['Instrument_Serif',Georgia,serif] text-3xl font-normal text-[#f3e6b3] sm:text-4xl">
+                Pour decisions &amp; warm knots
+              </h2>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+                Sparkling blood-orange spritzes, rosemary parmesan knots pulled straight from the deck oven, and bubbling cast-iron baked pasta.
+              </p>
+            </div>
+            <a
+              href="/demos/pizza-shop/menu"
+              class="mt-1 shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f4c675] hover:underline"
+            >
+              Sides &amp; Bar →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. PIZZAIOLO CRAFT & METRICS SPLIT -->
+    <section class="mt-20 border-y border-white/10 bg-[#151518] py-16 sm:mt-24 sm:py-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div class="overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl">
+          <img
+            src="/images/demos/pizza/lifestyle-chef.webp"
+            alt="Indian pizzaiolo smiling while pulling a wood-fired Margherita pizza out of a glowing brick oven"
+            width="900"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[3/4] w-full object-cover"
+          />
+        </div>
+
+        <div class="space-y-7">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">
+              Virar’s 1st Wood-Fired Brick Oven
+            </p>
+            <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-[1.02] text-white sm:text-6xl">
+              True Neapolitan. <br />
+              <span class="italic text-[#f3e6b3]">Right here in Virar.</span>
+            </h2>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-neutral-300">
+              We built Virar’s first authentic brick-oven pizzeria so you never have to travel to Bandra for real Neapolitan pizza. Every ball of Tipo 00 dough rests 48 hours before hitting crackling 450°C wood fire—giving you a charred, pillowy cornicione in ninety seconds.
+            </p>
+          </div>
+
+          <dl class="grid grid-cols-3 gap-3 border-y border-white/10 py-5">
+            <div>
+              <dt class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Fermentation</dt>
+              <dd class="mt-1 font-['Instrument_Serif',Georgia,serif] text-3xl text-[#f3e6b3] sm:text-4xl">48 hrs</dd>
+            </div>
+            <div>
+              <dt class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Oven Heat</dt>
+              <dd class="mt-1 font-['Instrument_Serif',Georgia,serif] text-3xl text-[#f3e6b3] sm:text-4xl">450°C</dd>
+            </div>
+            <div>
+              <dt class="text-[0.68rem] font-extrabold uppercase tracking-wider text-neutral-400">Bake Time</dt>
+              <dd class="mt-1 font-['Instrument_Serif',Georgia,serif] text-3xl text-[#f3e6b3] sm:text-4xl">90 sec</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/demos/pizza-shop/menu"
+              class="inline-flex min-h-11 items-center rounded-lg bg-[#d94e34] px-5 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-[#c33f27]"
+            >
+              Explore the Menu →
+            </a>
+            <a
+              href="/demos/pizza-shop/visit"
+              class="inline-flex min-h-11 items-center rounded-lg border border-white/25 bg-black/40 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:border-white/50"
+            >
+              Visit Us &amp; Hours ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THREE PILLARS OF NEAPOLITAN CRAFT -->
+    <section class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
+      <div class="flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
+            Crafted Without Shortcuts
+          </p>
+          <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-[1.02] text-white sm:text-5xl">
+            Why our pies taste nothing like <span class="italic text-[#f3e6b3]">ordinary delivery pizza.</span>
+          </h2>
+        </div>
+        <a
+          href="/demos/pizza-shop/custom"
+          class="shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f4c675] hover:underline"
+        >
+          Build custom pie →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="group overflow-hidden rounded-2xl border border-white/10 bg-[#141417] transition-transform duration-300 hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/demos/pizza/custom-base.webp"
+              alt="Hand-stretched 48-hour sourdough Neapolitan dough with San Marzano sauce"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">01 · Tipo 00 Flour</p>
+            <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-white sm:text-3xl">
+              48-hour cold ferment
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+              Light, airy dough that rests for two full days—zero baking soda, zero commercial shortcuts, easy on the stomach.
+            </p>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-2xl border border-white/10 bg-[#141417] transition-transform duration-300 hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/demos/pizza/pizza-margherita.webp"
+              alt="Wood-fired Margherita DOP with fior di latte and fresh basil"
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">02 · Italian Pantry</p>
+            <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-white sm:text-3xl">
+              San Marzano &amp; Fior di Latte
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+              Hand-crushed plum tomatoes, creamy fresh mozzarella puddles, garden basil, and cold-pressed olive oil—never heavy processed cheese.
+            </p>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-2xl border border-white/10 bg-[#141417] transition-transform duration-300 hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/demos/pizza/pizza-burrata.webp"
+              alt="Blistered Neapolitan burrata pizza fresh from the brick oven"
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f4c675]">03 · Blazing Stone</p>
+            <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-white sm:text-3xl">
+              Charred in 90 seconds
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+              Fired at 450°C on seasoned stone embers right here in Virar—crisp leopard-spotted rim outside, tender and foldable inside.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initNapoliChrome } from '../../../scripts/napoli-cart';
+
+  initNapoliChrome();
+</script>

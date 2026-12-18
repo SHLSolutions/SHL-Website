@@ -1,6 +1,6 @@
 ---
 interface Props {
-  activeNav: 'home' | 'menu' | 'custom';
+  activeNav: 'home' | 'menu' | 'story' | 'visit' | 'custom';
   transparentOverHero?: boolean;
 }
 
@@ -80,14 +80,20 @@ const { activeNav, transparentOverHero = false } = Astro.props;
         Menu
       </a>
       <a
-        href="/demos/pizza-shop#story-sharing"
-        class="text-[#f3e6b3]/80 transition-colors hover:text-white"
+        href="/demos/pizza-shop/story"
+        class:list={[
+          'transition-colors hover:text-white',
+          activeNav === 'story' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/80',
+        ]}
       >
         Our Story
       </a>
       <a
-        href="/demos/pizza-shop#visit-us"
-        class="text-[#f3e6b3]/80 transition-colors hover:text-white"
+        href="/demos/pizza-shop/visit"
+        class:list={[
+          'transition-colors hover:text-white',
+          activeNav === 'visit' ? 'text-white underline decoration-[#f4c675] underline-offset-8' : 'text-[#f3e6b3]/80',
+        ]}
       >
         Visit Us
       </a>
