@@ -159,11 +159,11 @@ const heroWords = [
     </section>
   </div>
 
-  <!-- 2. CURVED ARCH + 3-BEAT ALTERNATING 50/50 SPLIT SCROLL SHOWCASE (PIZZA · PASTA · SIDES & DOLCI) -->
-  <section id="story-sharing" class="scroll-mt-20 relative z-10 overflow-x-clip bg-[#151518] pt-8 sm:pt-12">
+  <!-- 2. CURVED ARCH + 3-BEAT INTERACTIVE SPINNING SHOWCASE (PIZZA · PASTA · SIDES & DOLCI) -->
+  <section id="story-sharing" class="scroll-mt-20 relative z-10 overflow-x-clip bg-[#11100f] pt-8 sm:pt-12">
     <div class="pointer-events-none absolute -top-12 left-0 right-0 h-12 w-full overflow-hidden sm:-top-20 sm:h-20" aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="block h-full w-full">
-        <path d="M0,120 Q720,-28 1440,120 Z" fill="#151518" />
+        <path d="M0,120 Q720,-28 1440,120 Z" fill="#11100f" />
         <path d="M0,120 Q720,-28 1440,120" fill="none" stroke="rgba(243,230,179,0.22)" stroke-width="2" />
       </svg>
     </div>
@@ -179,29 +179,42 @@ const heroWords = [
       </div>
     </div>
 
+    <!-- Right-edge 01 / 02 / 03 beat switcher (shown while inside showcase) -->
+    <nav
+      id="beat-rail"
+      aria-label="Showcase chapters"
+      class="pointer-events-none fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2.5 opacity-0 transition-opacity duration-300 lg:flex"
+    >
+      <a href="#beat-1" data-beat-dot="0" class="grid h-8 w-8 place-items-center rounded-full border border-[#f4c675] bg-[#f4c675] text-[0.65rem] font-black text-[#11100f] shadow-lg transition-all">01</a>
+      <a href="#beat-2" data-beat-dot="1" class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-[#141312]/80 text-[0.65rem] font-bold text-neutral-300 backdrop-blur-md transition-all hover:border-white/50">02</a>
+      <a href="#beat-3" data-beat-dot="2" class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-[#141312]/80 text-[0.65rem] font-bold text-neutral-300 backdrop-blur-md transition-all hover:border-white/50">03</a>
+    </nav>
+
     <div class="w-full">
-      <!-- BEAT 1: DARK TEXT LEFT · FULL TERRACOTTA RIGHT HALF + PIZZA -->
-      <div class="scroll-beat grid lg:min-h-[80svh] lg:grid-cols-2" data-scroll-beat>
-        <div class="flex flex-col justify-center px-5 py-16 sm:px-10 lg:py-24 lg:pl-16 lg:pr-12 xl:pl-24">
+      <!-- BEAT 1: TEXT LEFT · SPINNING PIZZA RIGHT (EMBER GLOW) -->
+      <div
+        id="beat-1"
+        class="scroll-beat relative grid items-center lg:min-h-[86svh] lg:grid-cols-2"
+        data-scroll-beat="0"
+      >
+        <div class="relative z-10 flex flex-col justify-center px-5 py-16 sm:px-10 lg:py-24 lg:pl-16 lg:pr-8 xl:pl-24">
           <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
             (01) · Wood-Fired Pizza
           </p>
-          <h2 class="mt-4 font-['Anton',Impact,sans-serif] text-[clamp(2.35rem,5vw,4.85rem)] font-normal uppercase leading-[0.94] tracking-[0.015em] text-[#f8eed0]">
+          <h2 class="mt-4 font-['Anton',Impact,sans-serif] text-[clamp(2.6rem,5.4vw,5.15rem)] font-normal uppercase leading-[0.94] tracking-[0.015em] text-[#f8eed0]">
             <span class="scroll-lit-line block">48-Hour Dough.</span>
             <span class="scroll-lit-line block">
-              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.1em]">blistered</span>
+              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.12em]">blistered</span>
               {' '}at 450°C.
             </span>
-            <span class="scroll-lit-line block">San Marzano Tomatoes,</span>
-            <span class="scroll-lit-line block">Fior di Latte, and</span>
-            <span class="scroll-lit-line block">
-              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.1em]">real oak fire.</span>
-            </span>
           </h2>
-          <div class="mt-7 flex flex-wrap items-center gap-5">
+          <p class="mt-5 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+            San Marzano tomatoes, fior di latte and real oak fire.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="/demos/pizza-shop/menu"
-              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#f3e6b3]/30 bg-white/5 px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f3e6b3] transition-colors hover:border-[#d94e34] hover:bg-[#d94e34] hover:text-white"
+              class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d94e34] px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-lg shadow-[#d94e34]/30 transition-colors hover:bg-[#c33f27]"
             >
               <span>Explore Pizzas</span>
               <span aria-hidden="true">→</span>
@@ -210,143 +223,204 @@ const heroWords = [
           </div>
         </div>
 
-        <div class="relative flex items-center justify-center overflow-hidden px-6 py-16 sm:px-10 lg:p-16">
-          <!-- Full right-half terracotta color panel -->
+        <div class="relative z-10 flex flex-col items-center justify-center px-4 pb-14 pt-4 lg:p-8" data-dish-enter="right">
           <div
-            data-dish-bg
-            class="absolute inset-0 bg-gradient-to-br from-[#ef5d40] via-[#d94e34] to-[#8c2311]"
+            class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(204,58,28,0.55)_0%,rgba(128,32,16,0.24)_46%,transparent_72%)] blur-3xl sm:h-[940px] sm:w-[940px] lg:h-[1060px] lg:w-[1060px]"
             aria-hidden="true"
           ></div>
-          <div class="relative z-10 w-full max-w-[460px]" data-dish-enter="right">
-            <div class="aspect-square w-full overflow-hidden rounded-2xl border border-white/25 bg-[#101012] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)]">
-              <img
-                src="/images/demos/pizza/pizza-burrata.webp"
-                alt="Wood-fired Neapolitan pizza topped with creamy burrata and fresh basil pesto"
-                width="640"
-                height="640"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover"
-              />
+          <div
+            data-spin-stage
+            class="relative aspect-square w-full max-w-[520px] cursor-grab select-none touch-none active:cursor-grabbing sm:max-w-[600px] lg:max-w-[640px]"
+            aria-label="Interactive spinning Margherita Burrata pizza — drag to spin"
+          >
+            <!-- Rotating curved text ring -->
+            <svg data-spin-ring viewBox="0 0 420 420" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                <path id="ring-path-1" d="M 210,210 m -176,0 a 176,176 0 1,1 352,0 a 176,176 0 1,1 -352,0" />
+              </defs>
+              <text class="fill-[#f3e6b3]/50 text-[10.5px] font-bold uppercase tracking-[0.26em]">
+                <textPath href="#ring-path-1">48-HOUR DOUGH ✦ 450°C OAK FIRE ✦ MADE FRESH ✦ MADE WITH AMORE ✦</textPath>
+              </text>
+            </svg>
+
+            <!-- Orbiting garnish sprites -->
+            <img src="/images/demos/pizza/toppings/basil.webp" alt="" width="48" height="48" class="pointer-events-none absolute left-[10%] top-[18%] z-20 h-11 w-11 -rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)] sm:h-13 sm:w-13" aria-hidden="true" />
+            <img src="/images/demos/pizza/toppings/tomato.webp" alt="" width="44" height="44" class="pointer-events-none absolute right-[8%] top-[24%] z-20 h-9 w-9 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)] sm:h-11 sm:w-11" aria-hidden="true" />
+            <img src="/images/demos/pizza/toppings/mozzarella.webp" alt="" width="46" height="46" class="pointer-events-none absolute bottom-[18%] left-[7%] z-20 h-10 w-10 rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)] sm:h-12 sm:w-12" aria-hidden="true" />
+            <img src="/images/demos/pizza/toppings/mushroom.webp" alt="" width="48" height="48" class="pointer-events-none absolute bottom-[14%] right-[9%] z-20 h-11 w-11 rotate-6 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)] sm:h-13 sm:w-13" aria-hidden="true" />
+
+            <!-- Auto-spinning & draggable circular pizza -->
+            <div class="absolute inset-[11%] rounded-full shadow-[0_32px_80px_rgba(0,0,0,0.88)]">
+              <div data-spin-disc class="h-full w-full overflow-hidden rounded-full will-change-transform [mask-image:radial-gradient(circle,black_67%,transparent_72%)]">
+                <img
+                  src="/images/demos/pizza/pizza-burrata.webp"
+                  alt="Wood-fired Neapolitan pizza topped with creamy burrata and fresh basil pesto"
+                  width="640"
+                  height="640"
+                  draggable="false"
+                  loading="lazy"
+                  decoding="async"
+                  class="pointer-events-none h-full w-full scale-[1.16] object-cover"
+                />
+              </div>
             </div>
           </div>
+          <p class="mt-1 text-[0.62rem] font-extrabold uppercase tracking-[0.24em] text-neutral-400">
+            Drag to spin
+          </p>
         </div>
       </div>
 
-      <!-- BEAT 2: FULL SAFFRON-GOLD LEFT HALF + PASTA · DARK TEXT RIGHT -->
-      <div class="scroll-beat grid lg:min-h-[80svh] lg:grid-cols-2" data-scroll-beat>
-        <div class="relative order-2 flex items-center justify-center overflow-hidden px-6 py-16 sm:px-10 lg:order-1 lg:p-16">
-          <!-- Full left-half saffron-gold color panel -->
+      <!-- BEAT 2: SPINNING PASTA LEFT · TEXT RIGHT (SAFFRON-AMBER GLOW) -->
+      <div
+        id="beat-2"
+        class="scroll-beat relative grid items-center lg:min-h-[86svh] lg:grid-cols-2"
+        data-scroll-beat="1"
+      >
+        <div class="relative z-10 order-2 flex flex-col items-center justify-center px-4 pb-14 pt-4 lg:order-1 lg:p-8" data-dish-enter="left">
           <div
-            data-dish-bg
-            class="absolute inset-0 bg-gradient-to-br from-[#f8d489] via-[#e3a33e] to-[#945c10]"
+            class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(227,156,48,0.46)_0%,rgba(140,86,20,0.22)_46%,transparent_72%)] blur-3xl sm:h-[940px] sm:w-[940px] lg:h-[1060px] lg:w-[1060px]"
             aria-hidden="true"
           ></div>
-          <div class="relative z-10 w-full max-w-[460px]" data-dish-enter="left">
-            <div class="aspect-square w-full overflow-hidden rounded-2xl border border-black/15 bg-[#101012] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.55)]">
-              <img
-                src="/images/demos/pizza/side-rigatoni.webp"
-                alt="Velvety truffle cream rigatoni pasta with shaved parmesan and crispy sage"
-                width="640"
-                height="640"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover"
-              />
+          <div
+            data-spin-stage
+            class="relative aspect-square w-full max-w-[520px] cursor-grab select-none touch-none active:cursor-grabbing sm:max-w-[600px] lg:max-w-[640px]"
+            aria-label="Interactive spinning Emerald Pesto Spaghetti — drag to spin"
+          >
+            <svg data-spin-ring viewBox="0 0 420 420" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                <path id="ring-path-2" d="M 210,210 m -176,0 a 176,176 0 1,1 352,0 a 176,176 0 1,1 -352,0" />
+              </defs>
+              <text class="fill-[#f3e6b3]/50 text-[10.5px] font-bold uppercase tracking-[0.26em]">
+                <textPath href="#ring-path-2">CAST-IRON BAKED ✦ TRUFFLE CREAM ✦ FRESH BASIL PESTO ✦</textPath>
+              </text>
+            </svg>
+
+            <img src="/images/demos/pizza/toppings/basil.webp" alt="" width="48" height="48" class="pointer-events-none absolute right-[10%] top-[16%] z-20 h-11 w-11 rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)]" aria-hidden="true" />
+            <img src="/images/demos/pizza/toppings/mozzarella.webp" alt="" width="46" height="46" class="pointer-events-none absolute left-[8%] top-[26%] z-20 h-10 w-10 -rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)]" aria-hidden="true" />
+            <img src="/images/demos/pizza/toppings/mushroom.webp" alt="" width="48" height="48" class="pointer-events-none absolute bottom-[16%] right-[10%] z-20 h-11 w-11 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)]" aria-hidden="true" />
+
+            <div class="absolute inset-[11%] rounded-full shadow-[0_32px_80px_rgba(0,0,0,0.88)]">
+              <div data-spin-disc class="h-full w-full overflow-hidden rounded-full will-change-transform [mask-image:radial-gradient(circle,black_67%,transparent_72%)]">
+                <img
+                  src="/images/demos/pizza/pasta-pesto.webp"
+                  alt="Fresh basil walnut pesto spaghetti crowned with creamy burrata"
+                  width="640"
+                  height="640"
+                  draggable="false"
+                  loading="lazy"
+                  decoding="async"
+                  class="pointer-events-none h-full w-full scale-[1.16] object-cover"
+                />
+              </div>
             </div>
           </div>
+          <p class="mt-1 text-[0.62rem] font-extrabold uppercase tracking-[0.24em] text-neutral-400">
+            Drag to spin
+          </p>
         </div>
 
-        <div class="order-1 flex flex-col justify-center px-5 py-16 sm:px-10 lg:order-2 lg:py-24 lg:pl-12 lg:pr-16 xl:pr-24">
+        <div class="relative z-10 order-1 flex flex-col justify-center px-5 py-16 sm:px-10 lg:order-2 lg:py-24 lg:pl-8 lg:pr-16 xl:pr-24">
           <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
             (02) · Artisan Pasta
           </p>
-          <h2 class="mt-4 font-['Anton',Impact,sans-serif] text-[clamp(2.35rem,5vw,4.85rem)] font-normal uppercase leading-[0.94] tracking-[0.015em] text-[#f8eed0]">
+          <h2 class="mt-4 font-['Anton',Impact,sans-serif] text-[clamp(2.6rem,5.4vw,5.15rem)] font-normal uppercase leading-[0.94] tracking-[0.015em] text-[#f8eed0]">
             <span class="scroll-lit-line block">Slow-Simmered</span>
             <span class="scroll-lit-line block">
-              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.1em]">truffle cream</span>
-              {' '}and
-            </span>
-            <span class="scroll-lit-line block">Spicy Arrabbiata,</span>
-            <span class="scroll-lit-line block">Baked Bubbling</span>
-            <span class="scroll-lit-line block">
-              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.1em]">in cast iron.</span>
+              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.12em]">truffle cream</span>
+              {' '}pasta.
             </span>
           </h2>
-          <div class="mt-7 flex flex-wrap items-center gap-5">
+          <p class="mt-5 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+            Spicy San Marzano arrabbiata, emerald basil pesto, and bubbly cast-iron lasagna al forno.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="/demos/pizza-shop/menu"
-              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#f3e6b3]/30 bg-white/5 px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f3e6b3] transition-colors hover:border-[#d94e34] hover:bg-[#d94e34] hover:text-white"
+              class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e3a33e] px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#11100f] shadow-lg shadow-[#e3a33e]/25 transition-colors hover:bg-[#f4c675]"
             >
               <span>See Pasta &amp; Bakes</span>
               <span aria-hidden="true">→</span>
             </a>
-            <span class="text-xs font-medium text-neutral-400">Rigatoni · Pesto Burrata · Lasagna al Forno</span>
+            <span class="text-xs font-medium text-neutral-400">Rigatoni · Pesto Burrata · Lasagna</span>
           </div>
         </div>
       </div>
 
-      <!-- BEAT 3: DARK TEXT LEFT · FULL BASIL-OLIVE RIGHT HALF + SIDES & DESSERTS -->
-      <div class="scroll-beat grid lg:min-h-[80svh] lg:grid-cols-2" data-scroll-beat>
-        <div class="flex flex-col justify-center px-5 py-16 sm:px-10 lg:py-24 lg:pl-16 lg:pr-12 xl:pl-24">
+      <!-- BEAT 3: TEXT LEFT · SPINNING SIDES & DESSERTS RIGHT (BASIL-OLIVE GLOW) -->
+      <div
+        id="beat-3"
+        class="scroll-beat relative grid items-center lg:min-h-[86svh] lg:grid-cols-2"
+        data-scroll-beat="2"
+      >
+        <div class="relative z-10 flex flex-col justify-center px-5 py-16 sm:px-10 lg:py-24 lg:pl-16 lg:pr-8 xl:pl-24">
           <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f4c675]">
             (03) · Oven Sides &amp; Dolci
           </p>
-          <h2 class="mt-4 font-['Anton',Impact,sans-serif] text-[clamp(2.35rem,5vw,4.85rem)] font-normal uppercase leading-[0.94] tracking-[0.015em] text-[#f8eed0]">
-            <span class="scroll-lit-line block">Rosemary</span>
+          <h2 class="mt-4 font-['Anton',Impact,sans-serif] text-[clamp(2.6rem,5.4vw,5.15rem)] font-normal uppercase leading-[0.94] tracking-[0.015em] text-[#f8eed0]">
+            <span class="scroll-lit-line block">Garlic Knots</span>
             <span class="scroll-lit-line block">
-              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.1em]">garlic knots,</span>
-              {' '}espresso
-            </span>
-            <span class="scroll-lit-line block">Tiramisu, and</span>
-            <span class="scroll-lit-line block">Warm Nutella</span>
-            <span class="scroll-lit-line block">
-              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.1em]">calzones.</span>
+              <span class="font-['Instrument_Serif',Georgia,serif] italic font-normal lowercase text-[#f4c675] text-[1.12em]">warm &amp;</span>
+              {' '}tiramisu.
             </span>
           </h2>
-          <div class="mt-7 flex flex-wrap items-center gap-5">
+          <p class="mt-5 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+            Hand-tied rosemary parmesan knots, Nutella calzones, and classic espresso mascarpone tiramisu.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="/demos/pizza-shop/menu"
-              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#f3e6b3]/30 bg-white/5 px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#f3e6b3] transition-colors hover:border-[#d94e34] hover:bg-[#d94e34] hover:text-white"
+              class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4d8c63] px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-lg shadow-[#4d8c63]/30 transition-colors hover:bg-[#5ca375]"
             >
-              <span>Explore Sides &amp; Desserts</span>
+              <span>Sides &amp; Desserts</span>
               <span aria-hidden="true">→</span>
             </a>
             <span class="text-xs font-medium text-neutral-400">Pull-apart garlic bread · Citrus spritzes</span>
           </div>
         </div>
 
-        <div class="relative flex items-center justify-center overflow-hidden px-6 py-16 sm:px-10 lg:p-16">
-          <!-- Full right-half basil-olive green color panel -->
+        <div class="relative z-10 flex flex-col items-center justify-center px-4 pb-14 pt-4 lg:p-8" data-dish-enter="right">
           <div
-            data-dish-bg
-            class="absolute inset-0 bg-gradient-to-br from-[#629c73] via-[#457854] to-[#23452d]"
+            class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(82,148,104,0.48)_0%,rgba(38,78,52,0.22)_46%,transparent_72%)] blur-3xl sm:h-[940px] sm:w-[940px] lg:h-[1060px] lg:w-[1060px]"
             aria-hidden="true"
           ></div>
-          <div class="relative z-10 w-full max-w-[470px] pb-10 pr-6 sm:pb-12 sm:pr-10" data-dish-enter="right">
-            <div class="aspect-square w-full overflow-hidden rounded-2xl border border-white/25 bg-[#101012] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)]">
-              <img
-                src="/images/demos/pizza/side-garlic-knots.webp"
-                alt="Warm rosemary parmesan garlic knots with marinara dip"
-                width="640"
-                height="640"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover"
-              />
+          <div
+            data-spin-stage
+            class="relative aspect-square w-full max-w-[520px] cursor-grab select-none touch-none active:cursor-grabbing sm:max-w-[600px] lg:max-w-[640px]"
+            aria-label="Interactive spinning Rosemary Garlic Knots — drag to spin"
+          >
+            <svg data-spin-ring viewBox="0 0 420 420" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                <path id="ring-path-3" d="M 210,210 m -176,0 a 176,176 0 1,1 352,0 a 176,176 0 1,1 -352,0" />
+              </defs>
+              <text class="fill-[#f3e6b3]/50 text-[10.5px] font-bold uppercase tracking-[0.26em]">
+                <textPath href="#ring-path-3">ROSEMARY KNOTS ✦ ESPRESSO TIRAMISU ✦ WARM DOLCI ✦</textPath>
+              </text>
+            </svg>
+
+            <img src="/images/demos/pizza/toppings/basil.webp" alt="" width="48" height="48" class="pointer-events-none absolute left-[10%] top-[18%] z-20 h-11 w-11 -rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.7)]" aria-hidden="true" />
+            <div class="pointer-events-none absolute bottom-[8%] right-[3%] z-20 h-28 w-28 overflow-hidden rounded-full border-2 border-[#f4c675]/75 bg-[#11100f] shadow-2xl sm:h-36 sm:w-36">
+              <img src="/images/demos/pizza/dessert-tiramisu.webp" alt="Classic espresso tiramisu" width="160" height="160" class="h-full w-full object-cover" />
             </div>
-            <div class="absolute bottom-0 right-0 aspect-square w-36 overflow-hidden rounded-xl border-2 border-[#f4c675]/80 bg-[#101012] p-1 shadow-2xl sm:w-48">
-              <img
-                src="/images/demos/pizza/dessert-tiramisu.webp"
-                alt="Classic Italian espresso tiramisu dusted with cocoa"
-                width="320"
-                height="320"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full rounded-lg object-cover"
-              />
+
+            <div class="absolute inset-[11%] rounded-full shadow-[0_32px_80px_rgba(0,0,0,0.88)]">
+              <div data-spin-disc class="h-full w-full overflow-hidden rounded-full will-change-transform [mask-image:radial-gradient(circle,black_67%,transparent_72%)]">
+                <img
+                  src="/images/demos/pizza/side-garlic-knots.webp"
+                  alt="Warm rosemary parmesan garlic knots with marinara dip"
+                  width="640"
+                  height="640"
+                  draggable="false"
+                  loading="lazy"
+                  decoding="async"
+                  class="pointer-events-none h-full w-full scale-[1.14] object-cover"
+                />
+              </div>
             </div>
           </div>
+          <p class="mt-1 text-[0.62rem] font-extrabold uppercase tracking-[0.24em] text-neutral-400">
+            Drag to spin
+          </p>
         </div>
       </div>
     </div>
@@ -486,42 +560,121 @@ const heroWords = [
     }
   }
 
+  // Auto-spinning + interactive "Drag to spin" engine for each dish stage
+  document.querySelectorAll<HTMLElement>('[data-spin-stage]').forEach((stage) => {
+    const disc = stage.querySelector<HTMLElement>('[data-spin-disc]');
+    const ring = stage.querySelector<SVGElement>('[data-spin-ring]');
+    if (!disc) return;
+
+    const baseSpeed = prefersReduced ? 0 : 0.14;
+    let angle = 0;
+    let velocity = baseSpeed;
+    let dragging = false;
+    let lastPointerAngle = 0;
+
+    const getPointerAngle = (e: PointerEvent) => {
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      return (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      velocity = 0;
+      lastPointerAngle = getPointerAngle(e);
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const next = getPointerAngle(e);
+      const delta = ((next - lastPointerAngle + 540) % 360) - 180;
+      angle += delta;
+      velocity = delta * 0.85;
+      lastPointerAngle = next;
+    });
+
+    const endDrag = () => {
+      dragging = false;
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    const tick = () => {
+      if (!dragging) {
+        angle += velocity;
+        velocity = velocity * 0.94 + baseSpeed * 0.06;
+      }
+      disc.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      if (ring) {
+        ring.style.transform = `rotate(${(-angle * 0.35).toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  // Right-edge 01 / 02 / 03 beat rail visibility + active state
+  const storySec = document.getElementById('story-sharing');
+  const beatRail = document.getElementById('beat-rail');
+  const beatDots = document.querySelectorAll<HTMLAnchorElement>('[data-beat-dot]');
+  const beatEls = document.querySelectorAll<HTMLElement>('[data-scroll-beat]');
+
+  if (storySec && beatRail) {
+    const storyObs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? false;
+        beatRail.classList.toggle('opacity-100', visible);
+        beatRail.classList.toggle('pointer-events-auto', visible);
+        beatRail.classList.toggle('opacity-0', !visible);
+        beatRail.classList.toggle('pointer-events-none', !visible);
+      },
+      { threshold: 0.12 },
+    );
+    storyObs.observe(storySec);
+  }
+
+  if (beatEls.length > 0 && beatDots.length > 0) {
+    const beatObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeIdx = entry.target.getAttribute('data-scroll-beat');
+          beatDots.forEach((dot) => {
+            const on = dot.getAttribute('data-beat-dot') === activeIdx;
+            dot.classList.toggle('bg-[#f4c675]', on);
+            dot.classList.toggle('border-[#f4c675]', on);
+            dot.classList.toggle('text-[#11100f]', on);
+            dot.classList.toggle('font-black', on);
+            dot.classList.toggle('bg-[#141312]/80', !on);
+            dot.classList.toggle('border-white/20', !on);
+            dot.classList.toggle('text-neutral-300', !on);
+            dot.classList.toggle('font-bold', !on);
+          });
+        });
+      },
+      { threshold: 0.45 },
+    );
+    beatEls.forEach((el) => beatObs.observe(el));
+  }
+
   if (!prefersReduced) {
     document.querySelectorAll<HTMLElement>('[data-scroll-beat]').forEach((beat) => {
       const lines = beat.querySelectorAll<HTMLElement>('.scroll-lit-line');
       if (lines.length > 0) {
         gsap.fromTo(
           lines,
-          { opacity: 0.22 },
+          { opacity: 0.25 },
           {
             opacity: 1,
-            stagger: 0.16,
+            stagger: 0.18,
             ease: 'none',
             scrollTrigger: {
               trigger: beat,
               start: 'top 78%',
-              end: 'center 42%',
+              end: 'center 46%',
               scrub: 0.6,
-            },
-          },
-        );
-      }
-
-      const dishBg = beat.querySelector<HTMLElement>('[data-dish-bg]');
-      if (dishBg) {
-        const bgDir = beat.querySelector<HTMLElement>('[data-dish-enter]')?.dataset.dishEnter === 'left' ? -1 : 1;
-        gsap.fromTo(
-          dishBg,
-          { x: bgDir * 80, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: beat,
-              start: 'top 82%',
-              end: 'center 50%',
-              scrub: 0.65,
             },
           },
         );
@@ -532,7 +685,7 @@ const heroWords = [
         const dir = dishWrap.dataset.dishEnter === 'left' ? -1 : 1;
         gsap.fromTo(
           dishWrap,
-          { x: dir * 60, opacity: 0.2 },
+          { x: dir * 60, opacity: 0.25 },
           {
             x: 0,
             opacity: 1,
