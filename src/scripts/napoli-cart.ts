@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import { whatsappNumber } from '../data/site';
 import { DEFAULT_POS_SETTINGS, type NapoliCartItem, type OrderMode, type PosOrder, type PosSettings } from '../data/pos-shared';
 import {
   clearCustomerTableSession,
@@ -83,7 +82,6 @@ export function initNapoliChrome() {
   const drawerGstEl = document.getElementById('drawer-cart-gst');
   const drawerTotalEl = document.getElementById('drawer-cart-total');
   const cartListEl = document.getElementById('cart-items-list');
-  const waSendBtn = document.getElementById('wa-send-btn') as HTMLAnchorElement | null;
   const cartModal = document.getElementById('cart-modal');
 
   const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-order-mode]');
@@ -205,7 +203,7 @@ export function initNapoliChrome() {
   function syncSubmitButtonLabel() {
     if (!submitPosBtn || submitPosBtn.disabled) return;
     if (isOrderOpen(trackedOrder)) {
-      submitPosBtn.textContent = `Add to ${trackedOrder.id} (Same Bill) →`;
+      submitPosBtn.textContent = 'Add More →';
     } else {
       submitPosBtn.textContent = 'Send to Counter POS →';
     }
@@ -274,7 +272,7 @@ export function initNapoliChrome() {
         left.className = 'min-w-0';
         const nameEl = document.createElement('p');
         nameEl.className = 'font-bold text-white';
-        nameEl.textContent = `🔒 ${item.qty}× ${item.name}`;
+        nameEl.textContent = `${item.qty}× ${item.name}`;
         left.appendChild(nameEl);
         if (item.detail) {
           const detEl = document.createElement('p');
@@ -393,15 +391,7 @@ export function initNapoliChrome() {
           ? 'Self-Pickup'
           : 'Home Delivery';
 
-    const message =
-      cart.length > 0
-        ? `Hi La Pizzeria du Coin (${modeTag}), order:\n${waLines.join('\n')}\n\nTotal: ₹${taxes.grandTotal}`
-        : 'Hi La Pizzeria du Coin, I would like to place an order.';
-    if (waSendBtn) {
-      waSendBtn.href = whatsappNumber
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-        : '#';
-    }
+
   }
 
   async function refreshRemoteCustomerState(resolveUrlScan = false) {

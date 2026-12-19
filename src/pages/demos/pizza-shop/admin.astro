@@ -109,21 +109,15 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
     <!-- Top POS Bar -->
     <header class="sticky top-0 z-30 border-b border-white/10 bg-[#111113]/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        <div class="flex items-center gap-3">
-          <a href="/demos/pizza-shop" class="grid h-9 w-9 place-items-center rounded-full border border-[#f3e6b3]/40 bg-[#d94e34] font-serif text-sm font-bold text-white">
+        <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <a href="/demos/pizza-shop" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#f3e6b3]/40 bg-[#d94e34] font-serif text-sm font-bold text-white">
             LP
           </a>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-base font-extrabold tracking-tight text-white">La Pizzeria du Coin · Counter POS</h1>
-              <span
-                id="backend-sync-badge"
-                class="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-extrabold text-amber-200"
-              >
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span> Checking Sync...
-              </span>
-            </div>
-            <p class="text-[0.7rem] text-neutral-400">Counter Accept · 8-Table QR Sessions · 80mm Thermal Printer</p>
+          <div class="min-w-0">
+            <h1 class="truncate text-sm font-extrabold leading-tight tracking-tight text-white sm:text-base">
+              La Pizzeria du Coin <span class="text-neutral-400">·</span> Counter POS
+            </h1>
+            <p class="truncate text-[0.68rem] text-neutral-400">Counter Accept · 8-Table QR Sessions · 80mm Bills</p>
           </div>
         </div>
 
@@ -142,14 +136,6 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
           >
             🔔 Bell: ON
           </button>
-          <a
-            href="/demos/pizza-shop/menu"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-9 items-center rounded-full border border-white/20 bg-[#1a1a1f] px-3 py-1.5 text-xs font-bold text-neutral-200 hover:border-white/45 hover:text-white"
-          >
-            Customer Menu ↗
-          </a>
           <button
             type="button"
             id="reset-demo-btn"
@@ -169,24 +155,17 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
     </header>
 
     <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
-      <!-- Live KPI Summary + Tabs -->
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-admin-tab="orders" class="rounded-xl bg-[#d94e34] px-4 py-2 text-xs font-extrabold text-white">
-            Live Queue (<span id="pending-count-badge">0</span>)
-          </button>
-          <button type="button" data-admin-tab="tables" class="rounded-xl border border-white/15 bg-[#19191d] px-4 py-2 text-xs font-bold text-neutral-300">
-            8 Tables &amp; Bills (<span id="occupied-count-badge">0/8</span>)
-          </button>
-          <button type="button" data-admin-tab="qrs" class="rounded-xl border border-white/15 bg-[#19191d] px-4 py-2 text-xs font-bold text-neutral-300">
-            QR Standees &amp; Settings
-          </button>
-        </div>
-
-        <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#17171c] px-4 py-2 text-xs">
-          <span class="text-neutral-400">Settled Sales:</span>
-          <strong id="today-sales-badge" class="text-sm font-extrabold text-emerald-300">₹0</strong>
-        </div>
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-admin-tab="orders" class="rounded-xl bg-[#d94e34] px-4 py-2 text-xs font-extrabold text-white">
+          Live Queue (<span id="pending-count-badge">0</span>)
+        </button>
+        <button type="button" data-admin-tab="tables" class="rounded-xl border border-white/15 bg-[#19191d] px-4 py-2 text-xs font-bold text-neutral-300">
+          8 Tables &amp; Bills (<span id="occupied-count-badge">0/8</span>)
+        </button>
+        <button type="button" data-admin-tab="qrs" class="rounded-xl border border-white/15 bg-[#19191d] px-4 py-2 text-xs font-bold text-neutral-300">
+          QR Standees &amp; Settings
+        </button>
       </div>
 
       <!-- TAB 1: INCOMING QUEUE & KITCHEN -->
@@ -195,7 +174,6 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
           <div class="mb-3 flex items-center justify-between">
             <div>
               <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl text-white">1. Waiting Counter Accept</h2>
-              <p class="text-xs text-neutral-400">Anti-prank gate: kitchen oven fires only after counter clicks Accept.</p>
             </div>
           </div>
           <div id="pending-orders-list" class="space-y-3"></div>
