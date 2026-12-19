@@ -101,12 +101,6 @@ const { activeNav, transparentOverHero = false } = Astro.props;
     </nav>
 
     <div class="flex items-center gap-2">
-      <a
-        href={activeNav === 'menu' ? '/demos/pizza-shop/custom' : '/demos/pizza-shop/menu'}
-        class="inline-flex min-h-9 items-center rounded-full border border-[#f3e6b3]/30 bg-black/30 px-3 py-1.5 text-xs font-bold text-[#f3e6b3] md:hidden"
-      >
-        {activeNav === 'menu' ? 'Custom Pie' : 'Menu'}
-      </a>
       <button
         type="button"
         id="open-cart-top"
@@ -120,8 +114,83 @@ const { activeNav, transparentOverHero = false } = Astro.props;
           0
         </span>
       </button>
+      <button
+        type="button"
+        id="mobile-nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-white/45 hover:bg-black/55 md:hidden"
+      >
+        <svg id="mobile-nav-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="mobile-nav-icon-close" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile Navigation Dropdown -->
+  <nav
+    id="mobile-nav-panel"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-white/10 bg-[#111113]/95 px-4 pb-4 pt-2 backdrop-blur-xl md:hidden"
+  >
+    <div class="flex flex-col divide-y divide-white/5 text-sm font-semibold">
+      <a
+        href="/demos/pizza-shop"
+        class:list={[
+          'flex items-center justify-between py-3 transition-colors hover:text-white',
+          activeNav === 'home' ? 'text-[#f4c675]' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        <span>Home</span>
+        <span aria-hidden="true" class="text-xs text-neutral-500">↗</span>
+      </a>
+      <a
+        href="/demos/pizza-shop/menu"
+        class:list={[
+          'flex items-center justify-between py-3 transition-colors hover:text-white',
+          activeNav === 'menu' ? 'text-[#f4c675]' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        <span>Menu</span>
+        <span aria-hidden="true" class="text-xs text-neutral-500">↗</span>
+      </a>
+      <a
+        href="/demos/pizza-shop/custom"
+        class:list={[
+          'flex items-center justify-between py-3 transition-colors hover:text-white',
+          activeNav === 'custom' ? 'text-[#f4c675]' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        <span>Custom Pie</span>
+        <span aria-hidden="true" class="text-xs text-neutral-500">↗</span>
+      </a>
+      <a
+        href="/demos/pizza-shop/story"
+        class:list={[
+          'flex items-center justify-between py-3 transition-colors hover:text-white',
+          activeNav === 'story' ? 'text-[#f4c675]' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        <span>Our Story</span>
+        <span aria-hidden="true" class="text-xs text-neutral-500">↗</span>
+      </a>
+      <a
+        href="/demos/pizza-shop/visit"
+        class:list={[
+          'flex items-center justify-between py-3 transition-colors hover:text-white',
+          activeNav === 'visit' ? 'text-[#f4c675]' : 'text-[#f3e6b3]/85',
+        ]}
+      >
+        <span>Visit Us</span>
+        <span aria-hidden="true" class="text-xs text-neutral-500">↗</span>
+      </a>
+    </div>
+  </nav>
 </header>
 
 <!-- ACTIVE TABLE SESSION / EXPIRED NOTICE PILL (only shown when relevant) -->

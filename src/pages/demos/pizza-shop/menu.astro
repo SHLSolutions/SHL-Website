@@ -15,12 +15,13 @@ const orderedItems = [...menuItems].sort(
   (a, b) => categoryOrder[a.category] - categoryOrder[b.category],
 );
 
-const actionLabel = (category: MenuItem['category']) =>
-  category === 'pizza'
-    ? 'Order this pizza'
-    : category === 'beverage'
-      ? 'Order this drink'
-      : 'Order this dish';
+const actionLabel = () => 'Add to Order';
+
+const pizzaSizeOptions = [
+  { id: 'small', short: 'S', label: 'Small', delta: -80 },
+  { id: 'medium', short: 'M', label: 'Medium', delta: 0 },
+  { id: 'large', short: 'L', label: 'Large', delta: 120 },
+] as const;
 
 const filterTabs = [
   { id: 'all', label: 'All' },
@@ -42,7 +43,7 @@ const filterTabs = [
   <NapoliChrome activeNav="menu" />
 
   <div class="min-h-screen bg-[#0c0c0e] pb-20 pt-8 sm:pt-12">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8">
       <!-- Back link -->
       <a
         href="/demos/pizza-shop"
@@ -153,8 +154,8 @@ const filterTabs = [
         </div>
       </div>
 
-      <!-- Unified 3-Column Editorial Menu Grid -->
-      <div id="menu-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Unified 3-Column Editorial Menu Grid (2-col on mobile) -->
+      <div id="menu-grid" class="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-3">
         {
           orderedItems.map((item) => (
             <article
@@ -177,7 +178,7 @@ const filterTabs = [
                       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div class="flex h-full w-full flex-col items-center justify-center bg-[#121110] p-6 text-center">
+                    <div class="flex h-full w-full flex-col items-center justify-center bg-[#121110] p-3 text-center sm:p-6">
                       <svg
                         width="28"
                         height="28"
@@ -192,7 +193,7 @@ const filterTabs = [
                       >
                         <path d="M12 2c.5 4.2-3 6.5-3 10a5 5 0 0 0 10 0c0-3.5-2.5-5.5-3.5-7 0 2-1.5 3-2.5 3 .5-2.2 0-4.2-1-6Z" />
                       </svg>
-                      <span class="mt-2 font-['Instrument_Serif',Georgia,serif] text-xl italic text-[#f4c675]">
+                      <span class="mt-1.5 font-['Instrument_Serif',Georgia,serif] text-sm italic text-[#f4c675] sm:mt-2 sm:text-xl">
                         Made fresh in-house
                       </span>
                     </div>
@@ -200,47 +201,80 @@ const filterTabs = [
                 }
 
                 {item.tag && (
-                  <span class="absolute bottom-3 left-3 rounded bg-[#f3e6b3] px-2.5 py-1 text-[0.6rem] font-black uppercase tracking-wider text-[#111113] shadow-md">
+                  <span class="absolute bottom-2 left-2 rounded bg-[#f3e6b3] px-1.5 py-0.5 text-[0.5rem] font-black uppercase tracking-wider text-[#111113] shadow-md sm:bottom-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-[0.6rem]">
                     {item.tag}
                   </span>
                 )}
 
                 <span
+                  aria-label={item.veg ? 'Vegetarian' : 'Non-vegetarian'}
                   class:list={[
-                    'absolute right-3 top-3 inline-flex items-center gap-1.5 rounded border bg-[#111113]/85 px-2 py-0.5 text-[0.64rem] font-semibold backdrop-blur-xs',
+                    'absolute right-2 top-2 inline-flex items-center gap-1.5 rounded border bg-[#111113]/85 px-1.5 py-1 text-[0.64rem] font-semibold backdrop-blur-xs sm:right-3 sm:top-3 sm:px-2 sm:py-0.5',
                     item.veg ? 'border-emerald-400/40 text-emerald-300' : 'border-rose-400/40 text-rose-300',
                   ]}
                 >
                   <span class:list={['grid h-2.5 w-2.5 place-items-center rounded-[2px] border', item.veg ? 'border-emerald-400' : 'border-rose-400']}>
                     <span class:list={['h-1 w-1 rounded-full', item.veg ? 'bg-emerald-400' : 'bg-rose-400']} />
                   </span>
-                  <span>{item.veg ? 'Vegetarian' : 'Non-vegetarian'}</span>
+                  <span class="hidden sm:inline">{item.veg ? 'Vegetarian' : 'Non-vegetarian'}</span>
                 </span>
               </div>
 
-              <div class="flex flex-1 flex-col p-5">
-                <div class="flex items-baseline justify-between gap-3">
-                  <h2 class="font-['Instrument_Serif',Georgia,serif] text-2xl font-normal leading-tight text-white">
+              <div class="flex flex-1 flex-col p-3 sm:p-5">
+                <div class="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+                  <h2 class="font-['Instrument_Serif',Georgia,serif] text-base font-normal leading-snug text-white sm:text-2xl sm:leading-tight">
                     {item.name}
                   </h2>
-                  <span class="shrink-0 text-sm font-bold text-[#f4c675]">₹{item.price}</span>
+                  <span data-card-price class="shrink-0 text-xs font-bold text-[#f4c675] sm:text-sm">₹{item.price}</span>
                 </div>
 
-                <p class="mt-2.5 text-xs leading-relaxed text-neutral-400">
+                <p class="mt-1.5 line-clamp-2 text-[0.68rem] leading-snug text-neutral-400 sm:mt-2.5 sm:line-clamp-none sm:text-xs sm:leading-relaxed">
                   {item.desc}
                 </p>
 
-                <div class="mt-auto pt-5">
+                {item.category === 'pizza' && (
+                  <div
+                    class="mt-2.5 grid grid-cols-3 gap-1 sm:mt-3.5 sm:gap-1.5"
+                    role="group"
+                    aria-label={`Select size for ${item.name}`}
+                    data-size-group
+                  >
+                    {pizzaSizeOptions.map((sz) => {
+                      const szPrice = item.price + sz.delta;
+                      const isDefault = sz.id === 'medium';
+                      return (
+                        <button
+                          type="button"
+                          data-size-btn
+                          data-size-id={sz.id}
+                          data-size-label={sz.label}
+                          data-size-price={szPrice}
+                          aria-pressed={isDefault ? 'true' : 'false'}
+                          class:list={[
+                            'size-pill min-h-7 rounded-md border px-1 py-1 text-[0.62rem] transition-colors sm:min-h-8 sm:rounded-lg sm:px-2 sm:text-[0.7rem]',
+                            isDefault
+                              ? 'border-[#f3e6b3] bg-[#f3e6b3] font-extrabold text-[#111113]'
+                              : 'border-white/15 bg-black/25 font-semibold text-neutral-300 hover:border-white/35 hover:text-white',
+                          ]}
+                        >
+                          <span class="sm:hidden">{sz.short}</span>
+                          <span class="hidden sm:inline">{sz.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div class="mt-auto pt-3 sm:pt-4">
                   <button
                     type="button"
                     data-add-item
-                    data-id={item.id}
-                    data-name={item.name}
+                    data-id={item.category === 'pizza' ? `${item.id}-medium` : item.id}
+                    data-name={item.category === 'pizza' ? `${item.name} (Medium)` : item.name}
                     data-price={item.price}
-                    class="flex w-full items-center justify-between border-t border-white/10 pt-3.5 text-xs font-bold text-neutral-200 transition-colors hover:text-[#f4c675]"
+                    class="flex min-h-8 w-full items-center justify-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[0.68rem] font-extrabold text-white shadow-sm shadow-emerald-950/50 transition-colors hover:bg-emerald-500 active:bg-emerald-700 sm:min-h-10 sm:px-4 sm:py-2 sm:text-xs"
                   >
-                    <span data-add-label>{actionLabel(item.category)}</span>
-                    <span aria-hidden="true">↗</span>
+                    <span data-add-label class="truncate">{actionLabel()}</span>
                   </button>
                 </div>
               </div>
@@ -339,5 +373,43 @@ const filterTabs = [
   searchInput?.addEventListener('input', () => {
     searchQuery = searchInput.value;
     applyMenuFilters();
+  });
+
+  // Pizza size selector (Small / Medium / Large)
+  menuCards.forEach((card) => {
+    const sizeBtns = card.querySelectorAll<HTMLButtonElement>('[data-size-btn]');
+    if (!sizeBtns.length) return;
+    const priceEl = card.querySelector<HTMLElement>('[data-card-price]');
+    const addBtn = card.querySelector<HTMLButtonElement>('[data-add-item]');
+    const baseName = addBtn?.dataset.name?.replace(/\s*\((Small|Medium|Large)\)$/i, '') || '';
+    const baseId = addBtn?.dataset.id?.replace(/-(small|medium|large)$/i, '') || '';
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const szId = btn.dataset.sizeId || 'medium';
+        const szLabel = btn.dataset.sizeLabel || 'Medium';
+        const szPrice = btn.dataset.sizePrice || '0';
+
+        sizeBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('border-[#f3e6b3]', active);
+          b.classList.toggle('bg-[#f3e6b3]', active);
+          b.classList.toggle('font-extrabold', active);
+          b.classList.toggle('text-[#111113]', active);
+          b.classList.toggle('border-white/15', !active);
+          b.classList.toggle('bg-black/25', !active);
+          b.classList.toggle('font-semibold', !active);
+          b.classList.toggle('text-neutral-300', !active);
+        });
+
+        if (priceEl) priceEl.textContent = `₹${szPrice}`;
+        if (addBtn) {
+          addBtn.dataset.id = `${baseId}-${szId}`;
+          addBtn.dataset.name = `${baseName} (${szLabel})`;
+          addBtn.dataset.price = szPrice;
+        }
+      });
+    });
   });
 </script>

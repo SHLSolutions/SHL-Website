@@ -562,14 +562,46 @@ export function initNapoliChrome() {
 
       const labelEl = btn.querySelector<HTMLElement>('[data-add-label]') ?? btn;
       const original = labelEl.textContent;
-      labelEl.textContent = 'Added to Order Bag ✓';
+      labelEl.textContent = 'Added to Order ✓';
       setTimeout(() => {
         labelEl.textContent = original;
       }, 900);
     });
   });
 
+  // Mobile nav dropdown toggle
+  const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+  const mobileNavPanel = document.getElementById('mobile-nav-panel');
+  const mobileIconOpen = document.getElementById('mobile-nav-icon-open');
+  const mobileIconClose = document.getElementById('mobile-nav-icon-close');
+  const setMobileNavOpen = (open: boolean) => {
+    mobileNavPanel?.classList.toggle('hidden', !open);
+    mobileIconOpen?.classList.toggle('hidden', open);
+    mobileIconClose?.classList.toggle('hidden', !open);
+    mobileNavToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileNavToggle?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  };
+  mobileNavToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
+    setMobileNavOpen(!isOpen);
+  });
+  mobileNavPanel?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileNavOpen(false));
+  });
+  document.addEventListener('click', (e) => {
+    if (
+      mobileNavPanel &&
+      !mobileNavPanel.classList.contains('hidden') &&
+      !mobileNavPanel.contains(e.target as Node) &&
+      !mobileNavToggle?.contains(e.target as Node)
+    ) {
+      setMobileNavOpen(false);
+    }
+  });
+
   function openCart() {
+    setMobileNavOpen(false);
     cartModal?.classList.remove('hidden');
     cartModal?.classList.add('flex');
     void refreshRemoteCustomerState(false);
@@ -586,7 +618,10 @@ export function initNapoliChrome() {
     if (e.target === cartModal) closeCart();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && cartModal && !cartModal.classList.contains('hidden')) closeCart();
+    if (e.key === 'Escape') {
+      if (cartModal && !cartModal.classList.contains('hidden')) closeCart();
+      if (mobileNavPanel && !mobileNavPanel.classList.contains('hidden')) setMobileNavOpen(false);
+    }
   });
 
   subscribePosEvents(() => {
