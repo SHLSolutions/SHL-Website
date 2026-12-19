@@ -74,13 +74,13 @@ const heroWords = [
       <div class="h-2 sm:h-4" aria-hidden="true"></div>
 
       <!-- Centerpiece: Eyebrow + Tagline (top) + Larger Crumbling Display Title (below) + Lower-Right CTAs -->
-      <div class="-mt-2 w-full px-5 sm:-mt-4 sm:px-10 lg:px-16 xl:px-24">
-        <p class="inline-flex items-center gap-2 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f3e6b3]/90 sm:text-xs">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#f4c675]" aria-hidden="true"></span>
+      <div class="-mt-2 flex w-full flex-col items-center px-5 text-center sm:-mt-4 sm:block sm:px-10 sm:text-left lg:px-16 xl:px-24">
+        <p class="inline-flex items-center justify-start gap-2 self-start text-left text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#f3e6b3]/90 sm:text-xs">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f4c675]" aria-hidden="true"></span>
           <span>From Naples, with love. Made in Virar.</span>
         </p>
 
-        <p class="mt-4 max-w-lg text-base leading-relaxed text-neutral-100/95 sm:mt-5 sm:text-lg">
+        <p class="mt-4 hidden max-w-lg text-base leading-relaxed text-neutral-100/95 sm:mt-5 sm:block sm:text-lg">
           Real fire. Slow dough. Good company. <br class="hidden sm:inline" />
           Your little slice of Naples, right here in Virar.
         </p>
@@ -89,7 +89,7 @@ const heroWords = [
         <div
           id="hero-letter-stage"
           aria-hidden="true"
-          class="mt-4 flex w-full flex-wrap items-baseline justify-start gap-x-[0.22em] text-[clamp(2.4rem,11.6vw,14.5rem)] font-normal leading-[0.86] drop-shadow-[0_14px_32px_rgba(0,0,0,0.68)] select-none sm:mt-5 sm:flex-nowrap sm:justify-between"
+          class="mt-5 flex w-full flex-col items-center justify-center gap-y-1 text-[clamp(4.4rem,19vw,5.4rem)] font-normal leading-[0.88] drop-shadow-[0_14px_32px_rgba(0,0,0,0.68)] select-none sm:mt-5 sm:flex-row sm:flex-nowrap sm:items-baseline sm:justify-between sm:gap-x-[0.22em] sm:text-[clamp(2.4rem,11.6vw,14.5rem)] sm:leading-[0.86]"
         >
           {
             heroWords.map((group) => (
@@ -109,7 +109,7 @@ const heroWords = [
           }
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-start gap-3 sm:mt-8 md:justify-end">
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 md:justify-end">
           <a
             href="/demos/pizza-shop/menu"
             class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#d94e34] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-[#d94e34]/25 transition-colors hover:bg-[#c33f27]"
@@ -128,21 +128,20 @@ const heroWords = [
       </div>
 
       <!-- Bottom bar sitting cleanly above the curved arch -->
-      <div class="flex w-full items-center justify-between gap-3 px-5 pb-4 text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-[#f3e6b3]/75 sm:px-10 sm:pb-6 lg:px-16 xl:px-24">
-        <span class="inline-flex items-center gap-1.5">
+      <div class="relative flex w-full items-center justify-end gap-3 px-5 pb-4 text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-[#f3e6b3]/75 sm:justify-between sm:px-10 sm:pb-6 lg:px-16 xl:px-24">
+        <span class="hidden shrink-0 items-center gap-1.5 whitespace-nowrap sm:inline-flex">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2c.5 4.2-3 6.5-3 10a5 5 0 0 0 10 0c0-3.5-2.5-5.5-3.5-7 0 2-1.5 3-2.5 3 .5-2.2 0-4.2-1-6Z" />
           </svg>
-          <span class="hidden sm:inline">Wood-Fired. Never Rushed.</span>
-          <span class="sm:hidden">Wood-Fired</span>
+          <span>Wood-Fired. Never Rushed.</span>
         </span>
 
         <a
           id="hero-scroll-cue"
           href="#story-sharing"
-          class="inline-flex items-center gap-1.5 text-center transition-colors hover:text-[#f3e6b3]"
+          class="absolute left-1/2 inline-flex shrink-0 -translate-x-1/2 items-center gap-1.5 whitespace-nowrap text-center transition-colors hover:text-[#f3e6b3]"
         >
-          <span>Scroll for the good stuff</span>
+          <span>Scroll</span>
           <span aria-hidden="true">↓</span>
         </a>
 
