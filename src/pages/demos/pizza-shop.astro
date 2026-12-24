@@ -2,7 +2,6 @@
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import NapoliChrome from '../../components/demos/NapoliChrome.astro';
 import PizzaVar2Cafe from '../../components/demos/pizza-variations/PizzaVar2Cafe.astro';
-import PizzaVar4Oven3D from '../../components/demos/pizza-variations/PizzaVar4Oven3D.astro';
 
 const heroWords = [
   {
@@ -481,10 +480,7 @@ const heroWords = [
   <!-- VARIATION 2: NAPOLI CRUSTO (Merged V2/V3 Signature) -->
   <PizzaVar2Cafe />
 
-  <!-- VARIATION 3: 450°C 3D OVEN DECK & EMBER SCROLL -->
-  <PizzaVar4Oven3D />
-
-  <!-- FLOATING BOTTOM-RIGHT HOMEPAGE VARIATION SWITCHER (1 · 2 · 3) -->
+  <!-- FLOATING BOTTOM-RIGHT HOMEPAGE VARIATION SWITCHER (1 · 2) -->
   <aside
     id="pizza-var-dock"
     aria-label="Homepage layout variations"
@@ -496,7 +492,7 @@ const heroWords = [
     >
       2 · Napoli Crusto
     </span>
-    <div class="flex items-center gap-1" role="group" aria-label="Choose homepage variation 1 to 3">
+    <div class="flex items-center gap-1" role="group" aria-label="Choose homepage variation 1 or 2">
       <button
         type="button"
         data-var-btn="1"
@@ -515,15 +511,6 @@ const heroWords = [
       >
         2
       </button>
-      <button
-        type="button"
-        data-var-btn="3"
-        aria-pressed="false"
-        title="Variation 3: 3D Oven Deck"
-        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
-      >
-        3
-      </button>
     </div>
   </aside>
 </DemoLayout>
@@ -539,12 +526,11 @@ const heroWords = [
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // --- HOMEPAGE VARIATION SWITCHER (1 · 2 · 3) ---
+  // --- HOMEPAGE VARIATION SWITCHER (1 · 2) ---
   const VAR_KEY = 'napoli-home-variation-v1';
   const VAR_LABELS: Record<string, string> = {
     '1': '1 · Editorial',
     '2': '2 · Napoli Crusto',
-    '3': '3 · 3D Oven',
   };
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-pizza-var]'));
   const varButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-var-btn]'));
@@ -603,8 +589,7 @@ const heroWords = [
   window.addEventListener('scroll', syncHeaderBg, { passive: true });
 
   const setVariation = (nextVar: string, opts: { scrollTop?: boolean; updateUrl?: boolean } = {}) => {
-    const normalizedInput = nextVar === '4' ? '3' : nextVar;
-    const valid = ['1', '2', '3'].includes(normalizedInput) ? normalizedInput : '2';
+    const valid = ['1', '2'].includes(nextVar) ? nextVar : '2';
     activeVar = valid;
 
     panels.forEach((panel) => {
@@ -674,7 +659,7 @@ const heroWords = [
     });
   });
 
-  // Resolve initial variation from ?v=1..3 or sessionStorage (default to redesigned '2')
+  // Resolve initial variation from ?v=1..2 or sessionStorage (default to redesigned '2')
   const initialQueryVar = new URLSearchParams(window.location.search).get('v');
   let savedVar = '2';
   try {
@@ -682,8 +667,7 @@ const heroWords = [
   } catch {
     savedVar = '2';
   }
-  const normalizedQuery = initialQueryVar === '4' ? '3' : initialQueryVar;
-  const bootVar = normalizedQuery && ['1', '2', '3'].includes(normalizedQuery) ? normalizedQuery : savedVar;
+  const bootVar = initialQueryVar && ['1', '2'].includes(initialQueryVar) ? initialQueryVar : ['1', '2'].includes(savedVar) ? savedVar : '2';
   setVariation(bootVar, { scrollTop: false, updateUrl: false });
 
   // --- VARIATION 1: EDITORIAL LETTER DROP + SPINNING SHOWCASE ---
@@ -1118,159 +1102,11 @@ const heroWords = [
     }
   }
 
-  // --- VARIATION 3: 3D OVEN DECK + EMBER CANVAS + TEMPERATURE SCROLL ---
-  const panel4 = document.getElementById('var-panel-4');
-  const emberCanvas = document.getElementById('var4-ember-canvas') as HTMLCanvasElement | null;
-  const stage3d = document.getElementById('var4-3d-stage');
-  const hero4 = document.getElementById('var4-hero');
-  const tossBtn = document.getElementById('var4-toss-btn');
-  const var4Toppings = document.querySelectorAll<HTMLElement>('[data-var4-topping]');
-
-  if (emberCanvas && !prefersReduced) {
-    const ctx = emberCanvas.getContext('2d');
-    if (ctx) {
-      let width = 0;
-      let height = 0;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      const resizeCanvas = () => {
-        if (!hero4) return;
-        width = hero4.clientWidth || window.innerWidth;
-        height = hero4.clientHeight || window.innerHeight;
-        emberCanvas.width = Math.floor(width * dpr);
-        emberCanvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas, { passive: true });
-
-      const embers = Array.from({ length: 40 }, () => ({
-        x: Math.random() * (width || 1200),
-        y: Math.random() * (height || 800),
-        r: 1.2 + Math.random() * 2.6,
-        vy: 0.45 + Math.random() * 1.15,
-        vx: (Math.random() - 0.5) * 0.45,
-        alpha: 0.3 + Math.random() * 0.6,
-        hue: Math.random() > 0.35 ? '#f4c675' : '#d94e34',
-      }));
-
-      const drawEmbers = () => {
-        if (activeVar === '3' && !document.hidden && panel4 && !panel4.classList.contains('hidden')) {
-          ctx.clearRect(0, 0, width, height);
-          for (const p of embers) {
-            p.y -= p.vy;
-            p.x += p.vx + Math.sin(p.y * 0.015) * 0.28;
-            if (p.y < -12) {
-              p.y = height + 12;
-              p.x = Math.random() * width;
-            }
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.hue;
-            ctx.globalAlpha = p.alpha;
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-        }
-        requestAnimationFrame(drawEmbers);
-      };
-      requestAnimationFrame(drawEmbers);
-    }
-  }
-
-  if (stage3d && hero4 && canHoverFine && !prefersReduced) {
-    const tiltX = gsap.quickTo(stage3d, 'rotationX', { duration: 0.35, ease: 'power2.out' });
-    const tiltY = gsap.quickTo(stage3d, 'rotationY', { duration: 0.35, ease: 'power2.out' });
-    hero4.addEventListener(
-      'pointermove',
-      (e) => {
-        if (activeVar !== '3') return;
-        const rect = hero4.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltX(-ny * 18);
-        tiltY(nx * 20);
-      },
-      { passive: true },
-    );
-    hero4.addEventListener('pointerleave', () => {
-      tiltX(0);
-      tiltY(0);
-    });
-  }
-
-  tossBtn?.addEventListener('click', () => {
-    if (prefersReduced || var4Toppings.length === 0) return;
-    gsap.fromTo(
-      var4Toppings,
-      { y: 0, scale: 1 },
-      {
-        y: -26,
-        scale: 1.18,
-        duration: 0.32,
-        stagger: 0.04,
-        ease: 'power2.out',
-        yoyo: true,
-        repeat: 1,
-      },
-    );
-  });
-
-  const bakeSection4 = document.getElementById('var4-bake-section');
-  const scrollPie4 = document.getElementById('var4-scroll-pie');
-  if (!prefersReduced && bakeSection4 && scrollPie4) {
-    gsap.to(scrollPie4, {
-      rotation: 135,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: bakeSection4,
-        start: 'top 80%',
-        end: 'bottom 25%',
-        scrub: 0.6,
-      },
-    });
-    gsap.fromTo(
-      bakeSection4,
-      { backgroundColor: '#101319' },
-      {
-        backgroundColor: '#25120d',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: bakeSection4,
-          start: 'top 75%',
-          end: 'bottom 35%',
-          scrub: true,
-        },
-      },
-    );
-  }
-
-  if (canHoverFine && !prefersReduced) {
-    document.querySelectorAll<HTMLElement>('[data-var2-tilt]').forEach((card) => {
-      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.28, ease: 'power2.out' });
-      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.28, ease: 'power2.out' });
-      card.style.transformPerspective = '950';
-
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        rx(-ny * 9);
-        ry(nx * 11);
-      });
-
-      card.addEventListener('pointerleave', () => {
-        rx(0);
-        ry(0);
-      });
-    });
-  }
-
-  // Keyboard shortcuts: 1-3 switch variations, ArrowLeft/ArrowRight spin active tray
+  // Keyboard shortcuts: 1-2 switch variations, ArrowLeft/ArrowRight spin active tray
   window.addEventListener('keydown', (e) => {
     const target = e.target as HTMLElement | null;
     if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-    if (['1', '2', '3'].includes(e.key)) {
+    if (['1', '2'].includes(e.key)) {
       setVariation(e.key);
     } else if (e.key === 'ArrowLeft' && activeVar === '2') {
       mergedTrayCtrl?.prev();
