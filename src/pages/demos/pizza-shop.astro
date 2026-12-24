@@ -2,7 +2,6 @@
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import NapoliChrome from '../../components/demos/NapoliChrome.astro';
 import PizzaVar2Cafe from '../../components/demos/pizza-variations/PizzaVar2Cafe.astro';
-import PizzaVar3Tray from '../../components/demos/pizza-variations/PizzaVar3Tray.astro';
 import PizzaVar4Oven3D from '../../components/demos/pizza-variations/PizzaVar4Oven3D.astro';
 
 const heroWords = [
@@ -479,43 +478,40 @@ const heroWords = [
   </section>
   </div>
 
-  <!-- VARIATION 2: NAPOLI CRUSTO CAFÉ & NEON (Storefront & Interior Ambience) -->
+  <!-- VARIATION 2: NAPOLI CRUSTO (Merged V2/V3 Signature) -->
   <PizzaVar2Cafe />
 
-  <!-- VARIATION 3: IL TAVOLO CONDIVISO (Orbiting Pizza Tray + #Manners) -->
-  <PizzaVar3Tray />
-
-  <!-- VARIATION 4: 450°C 3D OVEN DECK & EMBER SCROLL -->
+  <!-- VARIATION 3: 450°C 3D OVEN DECK & EMBER SCROLL -->
   <PizzaVar4Oven3D />
 
-  <!-- FLOATING BOTTOM-RIGHT HOMEPAGE VARIATION SWITCHER (1 · 2 · 3 · 4) -->
+  <!-- FLOATING BOTTOM-RIGHT HOMEPAGE VARIATION SWITCHER (1 · 2 · 3) -->
   <aside
     id="pizza-var-dock"
     aria-label="Homepage layout variations"
-    class="fixed bottom-4 right-3 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0b0d]/85 p-1.5 shadow-2xl backdrop-blur-lg print:hidden sm:bottom-5 sm:right-5"
+    class="fixed bottom-3 right-3 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0b0d]/90 p-1 shadow-2xl backdrop-blur-lg print:hidden sm:bottom-5 sm:right-5 sm:p-1.5"
   >
     <span
       id="var-dock-label"
       class="hidden pl-3 pr-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-[#f4c675] md:inline"
     >
-      1 · Editorial
+      2 · Napoli Crusto
     </span>
-    <div class="flex items-center gap-1" role="group" aria-label="Choose homepage variation 1 to 4">
+    <div class="flex items-center gap-1" role="group" aria-label="Choose homepage variation 1 to 3">
       <button
         type="button"
         data-var-btn="1"
-        aria-pressed="true"
+        aria-pressed="false"
         title="Variation 1: Wood-Fired Editorial"
-        class="grid h-10 w-10 place-items-center rounded-full bg-[#d94e34] text-xs font-black text-white shadow-md transition-all sm:h-9 sm:w-9"
+        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
       >
         1
       </button>
       <button
         type="button"
         data-var-btn="2"
-        aria-pressed="false"
-        title="Variation 2: Napoli Crusto Café"
-        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
+        aria-pressed="true"
+        title="Variation 2: Napoli Crusto"
+        class="grid h-10 w-10 place-items-center rounded-full bg-[#d94e34] text-xs font-black text-white shadow-md transition-all sm:h-9 sm:w-9"
       >
         2
       </button>
@@ -523,19 +519,10 @@ const heroWords = [
         type="button"
         data-var-btn="3"
         aria-pressed="false"
-        title="Variation 3: Orbiting Pizza Tray"
+        title="Variation 3: 3D Oven Deck"
         class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
       >
         3
-      </button>
-      <button
-        type="button"
-        data-var-btn="4"
-        aria-pressed="false"
-        title="Variation 4: 3D Oven Deck"
-        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
-      >
-        4
       </button>
     </div>
   </aside>
@@ -552,13 +539,12 @@ const heroWords = [
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // --- HOMEPAGE VARIATION SWITCHER (1 · 2 · 3 · 4) ---
+  // --- HOMEPAGE VARIATION SWITCHER (1 · 2 · 3) ---
   const VAR_KEY = 'napoli-home-variation-v1';
   const VAR_LABELS: Record<string, string> = {
     '1': '1 · Editorial',
-    '2': '2 · Napoli Café',
-    '3': '3 · Pizza Tray',
-    '4': '4 · 3D Oven',
+    '2': '2 · Napoli Crusto',
+    '3': '3 · 3D Oven',
   };
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-pizza-var]'));
   const varButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-var-btn]'));
@@ -603,19 +589,22 @@ const heroWords = [
     const activePanel = document.querySelector<HTMLElement>(`[data-pizza-var="${activeVar}"]`);
     const activeHero = activePanel?.querySelector<HTMLElement>('[data-var-hero]');
     const threshold = activeHero ? Math.min(activeHero.offsetHeight * 0.65, 520) : 140;
-    const passedHero = window.scrollY > threshold;
+    const isMobile = window.innerWidth < 640;
+    const passedMobileTop = isMobile && window.scrollY > 24;
+    const passedHero = window.scrollY > threshold || passedMobileTop;
     siteHeader.classList.toggle('bg-[#111113]/90', passedHero);
     siteHeader.classList.toggle('backdrop-blur-lg', passedHero);
     siteHeader.classList.toggle('border-b', passedHero);
     siteHeader.classList.toggle('border-white/10', passedHero);
-    siteHeader.classList.toggle('max-sm:top-0', passedHero);
-    siteHeader.classList.toggle('max-sm:top-[37px]', !passedHero);
+    siteHeader.classList.toggle('max-sm:top-0', passedMobileTop);
+    siteHeader.classList.toggle('max-sm:top-[37px]', !passedMobileTop);
   };
 
   window.addEventListener('scroll', syncHeaderBg, { passive: true });
 
   const setVariation = (nextVar: string, opts: { scrollTop?: boolean; updateUrl?: boolean } = {}) => {
-    const valid = ['1', '2', '3', '4'].includes(nextVar) ? nextVar : '1';
+    const normalizedInput = nextVar === '4' ? '3' : nextVar;
+    const valid = ['1', '2', '3'].includes(normalizedInput) ? normalizedInput : '2';
     activeVar = valid;
 
     panels.forEach((panel) => {
@@ -685,15 +674,16 @@ const heroWords = [
     });
   });
 
-  // Resolve initial variation from ?v=1..4 or sessionStorage
+  // Resolve initial variation from ?v=1..3 or sessionStorage (default to redesigned '2')
   const initialQueryVar = new URLSearchParams(window.location.search).get('v');
-  let savedVar = '1';
+  let savedVar = '2';
   try {
-    savedVar = sessionStorage.getItem(VAR_KEY) || '1';
+    savedVar = sessionStorage.getItem(VAR_KEY) || '2';
   } catch {
-    savedVar = '1';
+    savedVar = '2';
   }
-  const bootVar = initialQueryVar && ['1', '2', '3', '4'].includes(initialQueryVar) ? initialQueryVar : savedVar;
+  const normalizedQuery = initialQueryVar === '4' ? '3' : initialQueryVar;
+  const bootVar = normalizedQuery && ['1', '2', '3'].includes(normalizedQuery) ? normalizedQuery : savedVar;
   setVariation(bootVar, { scrollTop: false, updateUrl: false });
 
   // --- VARIATION 1: EDITORIAL LETTER DROP + SPINNING SHOWCASE ---
@@ -875,109 +865,260 @@ const heroWords = [
     });
   }
 
-  // --- VARIATION 2 (+ SHARED 3D TILT): SPOTLIGHT & PERSPECTIVE CARDS ---
-  const var2Hero = document.getElementById('var2-hero');
-  const var2Spotlight = document.getElementById('var2-spotlight');
-  if (var2Hero && var2Spotlight && canHoverFine && !prefersReduced) {
-    var2Hero.addEventListener(
-      'pointermove',
-      (e) => {
-        const rect = var2Hero.getBoundingClientRect();
-        const px = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-        const py = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-        var2Spotlight.style.background = `radial-gradient(540px circle at ${px}% ${py}%, rgba(217,78,52,0.28), rgba(230,179,67,0.12) 42%, rgba(16,10,8,0.84) 78%)`;
-      },
-      { passive: true },
-    );
-  }
+  // --- REUSABLE ORBITING TRAY CONTROLLER (Shared by Merged Hero & V3) ---
+  type TrayEls = {
+    rotor: HTMLElement | null;
+    btns: HTMLButtonElement[];
+    counters: HTMLElement[];
+    centerImg: HTMLImageElement | null;
+    metaEl: HTMLElement | null;
+    priceEl: HTMLElement | null;
+    nameEl: HTMLElement | null;
+    noteEl: HTMLElement | null;
+    prevBtn: HTMLElement | null;
+    nextBtn: HTMLElement | null;
+    activeBorderClass: string;
+    inactiveBorderClass: string;
+    activeRingClass: string;
+  };
 
-  if (canHoverFine && !prefersReduced) {
-    document.querySelectorAll<HTMLElement>('[data-var2-tilt]').forEach((card) => {
-      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.28, ease: 'power2.out' });
-      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.28, ease: 'power2.out' });
-      card.style.transformPerspective = '950';
-
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        rx(-ny * 9);
-        ry(nx * 11);
-      });
-
-      card.addEventListener('pointerleave', () => {
-        rx(0);
-        ry(0);
-      });
-    });
-  }
-
-  // --- VARIATION 3: THE FAMILY PIZZA TRAY (ORBITING WHEEL + COUNTER-ROTATION) ---
-  const wheelRotor = document.getElementById('var3-wheel-rotor');
-  const dishBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-var3-dish]'));
-  const dishCounters = Array.from(document.querySelectorAll<HTMLElement>('[data-var3-counter]'));
-  const centerImg = document.getElementById('var3-center-img') as HTMLImageElement | null;
-  const dishMetaEl = document.getElementById('var3-dish-meta');
-  const dishPriceEl = document.getElementById('var3-dish-price');
-  const dishNameEl = document.getElementById('var3-dish-name');
-  const dishNoteEl = document.getElementById('var3-dish-note');
-  const prevBtn3 = document.getElementById('var3-prev-btn');
-  const nextBtn3 = document.getElementById('var3-next-btn');
-
-  if (wheelRotor && dishBtns.length > 0) {
-    const total = dishBtns.length;
+  function createTrayController(els: TrayEls) {
+    if (!els.rotor || els.btns.length === 0) return null;
+    const total = els.btns.length;
     const stepDeg = 360 / total;
     let currentIndex = 0;
     let wheelAngle = 0;
 
-    const selectTrayDish = (nextIdx: number) => {
+    const select = (nextIdx: number) => {
       const normalized = ((nextIdx % total) + total) % total;
       let delta = (normalized - currentIndex + total) % total;
       if (delta > total / 2) delta -= total;
       wheelAngle -= delta * stepDeg;
       currentIndex = normalized;
 
-      wheelRotor.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
-      dishCounters.forEach((el) => {
+      els.rotor!.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+      els.counters.forEach((el) => {
         el.style.transform = `rotate(${(-wheelAngle).toFixed(2)}deg)`;
       });
 
-      dishBtns.forEach((btn, idx) => {
+      els.btns.forEach((btn, idx) => {
         const active = idx === currentIndex;
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        const badge = dishCounters[idx];
+        const badge = els.counters[idx];
         if (badge) {
           badge.classList.toggle('scale-115', active);
-          badge.classList.toggle('border-[#e5b963]', active);
+          badge.classList.toggle(els.activeBorderClass, active);
           badge.classList.toggle('ring-4', active);
-          badge.classList.toggle('ring-[#e5b963]/25', active);
+          badge.classList.toggle(els.activeRingClass, active);
           badge.classList.toggle('opacity-100', active);
-          badge.classList.toggle('border-white/25', !active);
-          badge.classList.toggle('opacity-80', !active);
+          badge.classList.toggle(els.inactiveBorderClass, !active);
+          badge.classList.toggle('opacity-88', !active);
         }
       });
 
-      const activeBtn = dishBtns[currentIndex];
+      const activeBtn = els.btns[currentIndex];
       if (activeBtn) {
-        if (centerImg && activeBtn.dataset.dishImg) {
-          centerImg.src = activeBtn.dataset.dishImg;
-          centerImg.alt = activeBtn.dataset.dishName || '';
+        if (els.centerImg && activeBtn.dataset.dishImg) {
+          els.centerImg.src = activeBtn.dataset.dishImg;
+          els.centerImg.alt = activeBtn.dataset.dishName || '';
         }
-        if (dishMetaEl) dishMetaEl.textContent = activeBtn.dataset.dishMeta || '';
-        if (dishPriceEl) dishPriceEl.textContent = activeBtn.dataset.dishPrice || '';
-        if (dishNameEl) dishNameEl.textContent = activeBtn.dataset.dishName || '';
-        if (dishNoteEl) dishNoteEl.textContent = activeBtn.dataset.dishNote || '';
+        if (els.metaEl) els.metaEl.textContent = activeBtn.dataset.dishMeta || '';
+        if (els.priceEl) els.priceEl.textContent = activeBtn.dataset.dishPrice || '';
+        if (els.nameEl) els.nameEl.textContent = activeBtn.dataset.dishName || '';
+        if (els.noteEl) els.noteEl.textContent = activeBtn.dataset.dishNote || '';
       }
     };
 
-    dishBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => selectTrayDish(idx));
-    });
-    prevBtn3?.addEventListener('click', () => selectTrayDish(currentIndex - 1));
-    nextBtn3?.addEventListener('click', () => selectTrayDish(currentIndex + 1));
+    els.btns.forEach((btn, idx) => btn.addEventListener('click', () => select(idx)));
+    els.prevBtn?.addEventListener('click', () => select(currentIndex - 1));
+    els.nextBtn?.addEventListener('click', () => select(currentIndex + 1));
+
+    return {
+      prev: () => select(currentIndex - 1),
+      next: () => select(currentIndex + 1),
+    };
   }
 
-  // --- VARIATION 4: 3D OVEN DECK + EMBER CANVAS + TEMPERATURE SCROLL ---
+  // Merged V2/V3 Hero Tray (Panel 2)
+  const panel2 = document.getElementById('var-panel-2');
+  const mergedTrayCtrl = panel2
+    ? createTrayController({
+        rotor: panel2.querySelector('[data-tray-rotor]'),
+        btns: Array.from(panel2.querySelectorAll<HTMLButtonElement>('[data-tray-dish]')),
+        counters: Array.from(panel2.querySelectorAll<HTMLElement>('[data-tray-counter]')),
+        centerImg: panel2.querySelector<HTMLImageElement>('[data-tray-center-img]'),
+        metaEl: panel2.querySelector('[data-tray-meta]'),
+        priceEl: panel2.querySelector('[data-tray-price]'),
+        nameEl: panel2.querySelector('[data-tray-name]'),
+        noteEl: panel2.querySelector('[data-tray-note]'),
+        prevBtn: panel2.querySelector('[data-tray-prev]'),
+        nextBtn: panel2.querySelector('[data-tray-next]'),
+        activeBorderClass: 'border-[#f2cc78]',
+        inactiveBorderClass: 'border-[#dfb45c]/35',
+        activeRingClass: 'ring-[#dfb45c]/25',
+      })
+    : null;
+
+  // Section 01 Cursor Spotlight & Section 03 Signature Menu Category Filter (Panel 2)
+  if (panel2) {
+    const mergedHero = document.getElementById('merged-hero');
+    const mergedSpotlight = document.getElementById('merged-spotlight');
+    if (mergedHero && mergedSpotlight && canHoverFine && !prefersReduced) {
+      mergedHero.addEventListener(
+        'pointermove',
+        (e) => {
+          if (activeVar !== '2') return;
+          const rect = mergedHero.getBoundingClientRect();
+          const px = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+          const py = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+          mergedSpotlight.style.background = `radial-gradient(560px circle at ${px}% ${py}%, rgba(201,67,43,0.26), rgba(223,180,92,0.13) 42%, transparent 74%)`;
+        },
+        { passive: true },
+      );
+    }
+
+    // Section 04 Morph-to-Capsule on Click/Tap (matches hover) + Circle Scroll Motion
+    panel2.querySelectorAll<HTMLButtonElement>('[data-morph-pill]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const active = btn.classList.toggle('is-capsule');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    });
+
+    if (!prefersReduced) {
+      panel2.querySelectorAll<HTMLElement>('[data-collage-float]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scale: 0.94 },
+          {
+            scale: 1.03,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              end: 'bottom 20%',
+              scrub: 0.55,
+            },
+          },
+        );
+      });
+    }
+
+    if (!prefersReduced) {
+      panel2.querySelectorAll<HTMLElement>('[data-merged-reveal]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 18, opacity: 0.2 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      // Section 02 Story Scroll Animation (Timeline Draw + Step Highlight + Photo Parallax)
+      const storyTimeline = panel2.querySelector<HTMLElement>('[data-story-timeline]');
+      const storyLine = panel2.querySelector<HTMLElement>('[data-story-line]');
+      const storySteps = panel2.querySelectorAll<HTMLElement>('[data-story-step]');
+      const storyPhotoMain = panel2.querySelector<HTMLElement>('[data-story-photo-main] img');
+      const storyPhotoInset = panel2.querySelector<HTMLElement>('[data-story-photo-inset]');
+
+      if (storyTimeline && storyLine) {
+        gsap.fromTo(
+          storyLine,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: storyTimeline,
+              start: 'top 76%',
+              end: 'bottom 68%',
+              scrub: 0.45,
+            },
+          },
+        );
+      }
+
+      storySteps.forEach((step) => {
+        const dot = step.querySelector<HTMLElement>('[data-story-dot]');
+        gsap.fromTo(
+          step,
+          { opacity: 0.26, x: -12 },
+          {
+            opacity: 1,
+            x: 0,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 88%',
+              end: 'top 56%',
+              scrub: 0.45,
+            },
+          },
+        );
+        if (dot) {
+          gsap.fromTo(
+            dot,
+            { scale: 0.6 },
+            {
+              scale: 1.15,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: step,
+                start: 'top 86%',
+                end: 'top 56%',
+                scrub: 0.45,
+              },
+            },
+          );
+        }
+      });
+
+      if (storyPhotoMain) {
+        gsap.fromTo(
+          storyPhotoMain,
+          { scale: 1.09 },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: storyPhotoMain,
+              start: 'top 90%',
+              end: 'bottom 30%',
+              scrub: 0.6,
+            },
+          },
+        );
+      }
+
+      if (storyPhotoInset) {
+        gsap.fromTo(
+          storyPhotoInset,
+          { y: 26 },
+          {
+            y: -14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: storyPhotoInset,
+              start: 'top 95%',
+              end: 'bottom 20%',
+              scrub: 0.6,
+            },
+          },
+        );
+      }
+    }
+  }
+
+  // --- VARIATION 3: 3D OVEN DECK + EMBER CANVAS + TEMPERATURE SCROLL ---
   const panel4 = document.getElementById('var-panel-4');
   const emberCanvas = document.getElementById('var4-ember-canvas') as HTMLCanvasElement | null;
   const stage3d = document.getElementById('var4-3d-stage');
@@ -1014,7 +1155,7 @@ const heroWords = [
       }));
 
       const drawEmbers = () => {
-        if (activeVar === '4' && !document.hidden && panel4 && !panel4.classList.contains('hidden')) {
+        if (activeVar === '3' && !document.hidden && panel4 && !panel4.classList.contains('hidden')) {
           ctx.clearRect(0, 0, width, height);
           for (const p of embers) {
             p.y -= p.vy;
@@ -1043,7 +1184,7 @@ const heroWords = [
     hero4.addEventListener(
       'pointermove',
       (e) => {
-        if (activeVar !== '4') return;
+        if (activeVar !== '3') return;
         const rect = hero4.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -1104,16 +1245,37 @@ const heroWords = [
     );
   }
 
-  // Keyboard shortcuts: 1-4 switch variations, ArrowLeft/ArrowRight spin Variation 3 tray
+  if (canHoverFine && !prefersReduced) {
+    document.querySelectorAll<HTMLElement>('[data-var2-tilt]').forEach((card) => {
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.28, ease: 'power2.out' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.28, ease: 'power2.out' });
+      card.style.transformPerspective = '950';
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        rx(-ny * 9);
+        ry(nx * 11);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        rx(0);
+        ry(0);
+      });
+    });
+  }
+
+  // Keyboard shortcuts: 1-3 switch variations, ArrowLeft/ArrowRight spin active tray
   window.addEventListener('keydown', (e) => {
     const target = e.target as HTMLElement | null;
     if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-    if (['1', '2', '3', '4'].includes(e.key)) {
+    if (['1', '2', '3'].includes(e.key)) {
       setVariation(e.key);
-    } else if (activeVar === '3' && e.key === 'ArrowLeft') {
-      prevBtn3?.click();
-    } else if (activeVar === '3' && e.key === 'ArrowRight') {
-      nextBtn3?.click();
+    } else if (e.key === 'ArrowLeft' && activeVar === '2') {
+      mergedTrayCtrl?.prev();
+    } else if (e.key === 'ArrowRight' && activeVar === '2') {
+      mergedTrayCtrl?.next();
     }
   });
 </script>
