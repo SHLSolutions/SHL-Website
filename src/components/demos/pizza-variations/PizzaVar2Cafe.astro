@@ -1,0 +1,406 @@
+---
+const boothPicks = [
+  {
+    name: 'Margherita DOP',
+    tag: 'Oven Classic',
+    price: '₹395',
+    note: 'San Marzano tomatoes, fior di latte, fresh basil leaves.',
+    img: '/images/demos/pizza/pizza-margherita.webp',
+    href: '/demos/pizza-shop/menu',
+  },
+  {
+    name: 'Burrata & Basil Pesto',
+    tag: 'House Signature',
+    price: '₹565',
+    note: 'Whole creamy burrata torn fresh over blistered 48h dough.',
+    img: '/images/demos/pizza/pizza-burrata.webp',
+    href: '/demos/pizza-shop/menu',
+  },
+  {
+    name: 'Rosemary Garlic Knots',
+    tag: 'Table Starter',
+    price: '₹215',
+    note: 'Six warm hand-tied knots glazed in herb butter & marinara.',
+    img: '/images/demos/pizza/side-garlic-knots.webp',
+    href: '/demos/pizza-shop/menu',
+  },
+  {
+    name: 'Blood Orange Spritz',
+    tag: 'Café Bar',
+    price: '₹185',
+    note: 'Chilled Sicilian citrus fizz with crushed ice & rosemary.',
+    img: '/images/demos/pizza/drink-blood-orange.webp',
+    href: '/demos/pizza-shop/menu',
+  },
+];
+
+const cafeBulbs = [
+  { id: 'top-left', posClass: 'top-[62px] left-[12%] sm:top-[68px] sm:left-[35%]', variant: 'hanging' },
+  { id: 'top-right', posClass: 'top-[62px] right-[12%] sm:top-[68px] sm:right-[35%]', variant: 'hanging' },
+  { id: 'side-left', posClass: 'top-1/2 left-1.5 -translate-y-1/2 sm:left-6', variant: 'sconce-left' },
+  { id: 'side-right', posClass: 'top-1/2 right-1.5 -translate-y-1/2 sm:right-6', variant: 'sconce-right' },
+  { id: 'bottom-left', posClass: 'bottom-16 left-[14%] sm:bottom-12 sm:left-[26%]', variant: 'uplight' },
+  { id: 'bottom-right', posClass: 'bottom-16 right-[14%] sm:bottom-12 sm:right-[26%]', variant: 'uplight' },
+];
+---
+
+<div id="var-panel-2" data-pizza-var="2" class="pizza-var-panel hidden overflow-x-clip bg-[#150f0d] text-[#fbf5ea]">
+  <!-- 1. FULL-BLEED ARCHITECTURAL NEON & GOLDEN-LIT CAFÉ HERO -->
+  <section
+    data-var-hero
+    id="var2-hero"
+    class="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20"
+  >
+    <!-- Layered Cafe Interior Ambience + Dark Ribbed Wood-Slat Texture -->
+    <img
+      src="/images/demos/pizza/lifestyle-interior.webp"
+      alt=""
+      width="1440"
+      height="810"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-22 mix-blend-luminosity"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 z-0"
+      style="background-color:rgba(24,14,11,0.80);background-image:repeating-linear-gradient(90deg,rgba(62,32,22,0.45) 0px,rgba(62,32,22,0.45) 14px,rgba(15,9,7,0.86) 14px,rgba(15,9,7,0.86) 18px);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Overhead Recessed Ceiling Downlights (Warm Golden Halos) -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 z-0 h-56 opacity-90"
+      style="background:radial-gradient(220px 140px at 22% 8%, rgba(255,214,102,0.26), transparent 72%), radial-gradient(260px 150px at 50% 6%, rgba(255,220,118,0.30), transparent 72%), radial-gradient(220px 140px at 78% 8%, rgba(255,214,102,0.26), transparent 72%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- LEFT & RIGHT WARM GOLDEN AMBIENT LIGHT WASH -->
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-0 w-36 sm:w-64 lg:w-96"
+      style="background:radial-gradient(ellipse 90% 46% at 0% 50%, rgba(255,204,72,0.28), rgba(244,176,52,0.10) 48%, transparent 78%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-0 w-36 sm:w-64 lg:w-96"
+      style="background:radial-gradient(ellipse 90% 46% at 100% 50%, rgba(255,204,72,0.28), rgba(244,176,52,0.10) 48%, transparent 78%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- 6 WARM EDISON CAFÉ BULBS (2 Top Below Navbar · 2 Sides · 2 Bottom) -->
+    {
+      cafeBulbs.map((bulb) => (
+        <div
+          data-cafe-bulb={bulb.id}
+          class:list={['pointer-events-none absolute z-10 flex flex-col items-center', bulb.posClass]}
+          aria-hidden="true"
+        >
+          {/* Wide warm golden glow pool behind the bulb */}
+          <span
+            class="pointer-events-none absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-52 sm:w-52"
+            style="background:radial-gradient(circle, rgba(255,216,92,0.42) 0%, rgba(244,178,52,0.18) 38%, transparent 72%);"
+          ></span>
+
+          {/* Hanging cord for the 2 top bulbs below navbar */}
+          {bulb.variant === 'hanging' && (
+            <span class="h-5 w-[1.5px] bg-gradient-to-b from-[#3d2a1d] to-[#9e7444] sm:h-8"></span>
+          )}
+
+          {/* Edison glass bulb + brass cap + glowing filament */}
+          <svg
+            width="28"
+            height="40"
+            viewBox="0 0 28 40"
+            fill="none"
+            class:list={[
+              'relative drop-shadow-[0_0_16px_rgba(255,214,84,0.95)]',
+              bulb.variant === 'uplight' && 'rotate-180',
+              bulb.variant === 'sconce-left' && '-rotate-90',
+              bulb.variant === 'sconce-right' && 'rotate-90',
+            ]}
+          >
+            {/* Brass socket cap */}
+            <rect x="9.5" y="1" width="9" height="6" rx="1.5" fill="#7c562c" stroke="#c89a56" stroke-width="0.9" />
+            <rect x="10.5" y="7" width="7" height="3" rx="0.8" fill="#52371b" />
+            {/* Glass bulb silhouette */}
+            <path
+              d="M10.5 10 C6 13.5, 4 18.5, 4 23.5 C4 29.8, 8.5 34.5, 14 34.5 C19.5 34.5, 24 29.8, 24 23.5 C24 18.5, 22 13.5, 17.5 10 Z"
+              fill="rgba(255,222,115,0.28)"
+              stroke="#ffe58f"
+              stroke-width="1.2"
+            />
+            {/* Bright glowing filament core */}
+            <path
+              d="M11.5 14 L12.5 23 L14 19.5 L15.5 23 L16.5 14"
+              stroke="#fffbe6"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="14" cy="22.5" r="4.5" fill="#ffe484" opacity="0.55" />
+          </svg>
+        </div>
+      ))
+    }
+
+    <!-- Interactive warm terracotta & golden spotlight following cursor -->
+    <div
+      id="var2-spotlight"
+      class="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+      style="background:radial-gradient(620px circle at 50% 45%, rgba(217,78,52,0.22), rgba(244,198,117,0.12) 44%, transparent 76%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Top Wide Meta Row -->
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-3 px-5 sm:justify-between sm:px-10 lg:px-16">
+      <p class="inline-flex items-center gap-2 rounded-full border border-[#f4c675]/45 bg-[#211511]/85 px-4 py-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-[#ffe18c] backdrop-blur-md sm:text-xs">
+        <span class="h-2 w-2 rounded-full bg-[#ffd24d] shadow-[0_0_8px_#ffd24d]" aria-hidden="true"></span>
+        <span>Gokul Township · Near Naturals Ice Cream · Virar West</span>
+      </p>
+      <span class="hidden items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffe18c]/85 sm:inline-flex">
+        <span>Warm Terracotta Booths · Open Till 11:45 PM</span>
+      </span>
+    </div>
+
+    <!-- Centerpiece: Massive Edge-to-Edge Glowing Neon Signage (No Tiny Box) -->
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 py-4 text-center sm:px-10 lg:px-16">
+      <div
+        data-var2-tilt
+        class="relative w-full max-w-5xl select-none py-2 sm:py-4"
+        style="transform-style:preserve-3d;"
+      >
+        <svg
+          viewBox="0 0 840 300"
+          role="img"
+          aria-label="Napoli Crusto Pizzeria glowing neon storefront sign"
+          class="mx-auto w-full max-w-[780px] select-none drop-shadow-[0_0_32px_rgba(255,232,168,0.55)]"
+          style="transform:translateZ(30px);"
+        >
+          <defs>
+            <filter id="var2-neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#var2-neon-glow)" fill="none" stroke="#fff8eb" stroke-linecap="round" stroke-linejoin="round">
+            <text
+              x="420"
+              y="112"
+              text-anchor="middle"
+              fill="#fffaf0"
+              stroke="#ffe7a8"
+              stroke-width="1.8"
+              class="font-['Instrument_Serif',Georgia,serif] italic"
+              font-size="112"
+              letter-spacing="6"
+            >
+              NAPOLI
+            </text>
+            <text
+              x="378"
+              y="206"
+              text-anchor="middle"
+              fill="#fffaf0"
+              stroke="#ffe7a8"
+              stroke-width="1.8"
+              class="font-['Instrument_Serif',Georgia,serif] italic"
+              font-size="116"
+              letter-spacing="4"
+            >
+              CRUST
+            </text>
+            <!-- Organic hand-tossed pizza-slice/dough O from the storefront neon -->
+            <path
+              d="M562 132 C598 118, 648 142, 646 180 C644 214, 588 225, 560 206 C534 188, 532 142, 562 132 Z"
+              stroke="#fffaf0"
+              stroke-width="8.5"
+              fill="rgba(255,224,130,0.08)"
+            />
+            <circle cx="591" cy="168" r="9" fill="#ffe28a" stroke="none" />
+            <circle cx="614" cy="183" r="6.5" fill="#d94e34" stroke="none" />
+            <text
+              x="420"
+              y="264"
+              text-anchor="middle"
+              fill="#ffd666"
+              stroke="none"
+              class="font-['Plus_Jakarta_Sans',sans-serif]"
+              font-size="32"
+              font-weight="800"
+              letter-spacing="12"
+            >
+              PIZZERIA
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Wide Editorial Deck Below the Big Sign -->
+      <h1 class="sr-only">Napoli Crusto Pizzeria — Virar West Café</h1>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#f5e7cf] sm:mt-4 sm:text-xl">
+        From a small dream on wheels — our <strong class="text-[#ffd666]">Food Bus</strong> — to Virar's warmest terracotta brick-oven café. 48-hour fermented dough, baked live till 11:45 PM.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:mt-8">
+        <a
+          href="/demos/pizza-shop/menu"
+          class="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#d94e34] px-7 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-[0_12px_36px_rgba(217,78,52,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-[#c23f27] sm:text-sm"
+        >
+          <span>Open Café Menu</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/demos/pizza-shop/custom"
+          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#ffd666]/55 bg-[#241610]/85 px-7 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#ffe8a3] backdrop-blur-md transition-colors hover:border-[#ffd666] hover:bg-[#3a2419] sm:text-sm"
+        >
+          <span>Build Custom Pie</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Wide Café Cue Strip (lifted above floating corner pills) -->
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-center px-5 text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-[#ffe18c]/85 sm:px-10 lg:px-16">
+      <a href="#var2-ambience" class="inline-flex items-center gap-2 rounded-full border border-[#ffe18c]/25 bg-black/35 px-4 py-1.5 text-[#fff6df] backdrop-blur-sm transition-colors hover:border-[#ffd666] hover:text-[#ffd666]">
+        <span>Step Inside · Food Bus to Café</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Architectural Mustard-Gold Stripe Band (inspired by the interior wall trim in Photos 1 & 2) -->
+  <div class="h-2.5 w-full bg-[#e6b343]" aria-hidden="true"></div>
+  <div class="h-1.5 w-full bg-[#9e6e43]" aria-hidden="true"></div>
+
+  <!-- 2. TERRACOTTA CAFÉ AMBIENCE & STORY CHAPTERS -->
+  <section id="var2-ambience" class="relative bg-[#9e3a25] py-16 text-[#fbf5ea] sm:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+      <div class="space-y-6">
+        <p class="inline-flex items-center gap-2 rounded-full border border-[#f8e7bf]/30 bg-black/20 px-3.5 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#f8e0a4]">
+          Our Warm Terracotta Dining Room
+        </p>
+        <h2 class="font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-[0.98] text-white sm:text-6xl">
+          Cozy tan booths, <br />
+          <span class="italic text-[#f8df9d]">oven glow &amp; family tables.</span>
+        </h2>
+        <p class="max-w-lg text-sm leading-relaxed text-[#faeadd] sm:text-base">
+          Step off Gokul Township into warm coral walls, golden accent lights, and the aroma of blistered mozzarella and fresh basil hitting the stone deck.
+        </p>
+
+        <!-- Interactive 3-Beat Café Story Switcher -->
+        <div class="space-y-3 pt-2" data-var2-chapters>
+          <div class="rounded-2xl border border-[#f8e7bf]/25 bg-[#6f2617]/75 p-4 backdrop-blur-xs">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-[#f4c675]">Chapter 01 · The Food Bus</p>
+            <p class="mt-1 text-sm text-[#fff4e6]">Born on wheels in Virar — serving late-night wood-fired crusts out of a yellow food bus.</p>
+          </div>
+          <div class="rounded-2xl border border-[#f8e7bf]/25 bg-[#6f2617]/75 p-4 backdrop-blur-xs">
+            <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-[#f4c675]">Chapter 02 · The New Chapter</p>
+            <p class="mt-1 text-sm text-[#fff4e6]">Now seated inside our own pizzeria café with cushioned leather booths, espresso shakes &amp; full pasta bakes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Booth & Pizza Visual Card -->
+      <div class="relative">
+        <div
+          data-var2-tilt
+          class="overflow-hidden rounded-[2rem] border-4 border-[#e6b343]/75 bg-[#1b120e] shadow-[0_30px_70px_rgba(0,0,0,0.45)]"
+        >
+          <img
+            src="/images/demos/pizza/lifestyle-interior.webp"
+            alt="Warm terracotta pizzeria dining room with oven fire and friends sharing Neapolitan pizza"
+            width="1440"
+            height="810"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-[#1d130f] px-5 py-4">
+            <div>
+              <p class="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-[#e6b343]">Live Table Service</p>
+              <p class="text-sm font-bold text-white">Dine-In QR · Takeaway · Parties</p>
+            </div>
+            <a
+              href="/demos/pizza-shop/visit"
+              class="inline-flex min-h-10 items-center rounded-full bg-[#e6b343] px-4 py-2 text-xs font-extrabold text-[#1d130f] transition-colors hover:bg-[#f4c675]"
+            >
+              Directions &amp; Hours →
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Tan-Leather Accent Stat Pill -->
+        <div class="mt-4 inline-flex items-center gap-3 rounded-2xl border border-[#e6b343]/40 bg-[#1a110e] px-4 py-3 shadow-xl sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#a67548] text-sm font-black text-white">48h</span>
+          <div class="text-left">
+            <p class="text-xs font-extrabold text-white">Slow Cold Ferment</p>
+            <p class="text-[0.7rem] text-[#f4c675]">Light, airy cornicione crust</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CREAM MARBLE TABLETOP SIGNATURES (3D Tilt Cards matching white cafe tables) -->
+  <section class="bg-[#f8f1e4] py-16 text-[#1a120e] sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8">
+      <div class="flex flex-col items-start justify-between gap-4 border-b border-[#1a120e]/12 pb-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#a8422b]">
+            Fresh On The White Marble Table
+          </p>
+          <h2 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-4xl font-normal leading-tight text-[#1a120e] sm:text-5xl">
+            Most ordered in <span class="italic text-[#a8422b]">Virar tonight.</span>
+          </h2>
+        </div>
+        <a
+          href="/demos/pizza-shop/menu"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1a120e] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#f8f1e4] transition-colors hover:bg-[#a8422b]"
+        >
+          <span>Full 19-Item Menu</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          boothPicks.map((item) => (
+            <a
+              href={item.href}
+              data-var2-tilt
+              class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#1a120e]/10 bg-white p-4 shadow-[0_18px_40px_rgba(26,18,14,0.08)] transition-shadow hover:shadow-[0_24px_54px_rgba(168,66,43,0.18)]"
+            >
+              <div>
+                <div class="overflow-hidden rounded-2xl bg-[#181210]">
+                  <img
+                    src={item.img}
+                    alt={item.name}
+                    width="480"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div class="mt-4 flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-[#f8e7bf] px-2.5 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-[0.1em] text-[#7a2c1c]">
+                    {item.tag}
+                  </span>
+                  <span class="text-sm font-black text-[#a8422b]">{item.price}</span>
+                </div>
+                <h3 class="mt-2 font-['Instrument_Serif',Georgia,serif] text-2xl font-normal text-[#1a120e]">
+                  {item.name}
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-[#4f3d34]">{item.note}</p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#a8422b] group-hover:underline">
+                <span>Order at Table</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>

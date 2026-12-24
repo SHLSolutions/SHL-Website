@@ -1,6 +1,9 @@
 ---
 import DemoLayout from '../../layouts/DemoLayout.astro';
 import NapoliChrome from '../../components/demos/NapoliChrome.astro';
+import PizzaVar2Cafe from '../../components/demos/pizza-variations/PizzaVar2Cafe.astro';
+import PizzaVar3Tray from '../../components/demos/pizza-variations/PizzaVar3Tray.astro';
+import PizzaVar4Oven3D from '../../components/demos/pizza-variations/PizzaVar4Oven3D.astro';
 
 const heroWords = [
   {
@@ -45,8 +48,10 @@ const heroWords = [
 >
   <NapoliChrome activeNav="home" transparentOverHero />
 
+  <!-- VARIATION 1: WOOD-FIRED EDITORIAL (DEFAULT) -->
+  <div id="var-panel-1" data-pizza-var="1" class="pizza-var-panel">
   <!-- 1. FULL-BLEED 100svh HERO VIDEO + STAGGERED LETTER DROP -->
-  <div id="hero-scroll-track" class="relative h-[195svh] bg-[#111113] motion-reduce:h-auto">
+  <div id="hero-scroll-track" data-var-hero class="relative h-[195svh] bg-[#111113] motion-reduce:h-auto">
     <section
       id="top"
       class="sticky top-0 flex h-[100svh] min-h-[600px] flex-col justify-between overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-16 motion-reduce:static motion-reduce:h-auto"
@@ -472,6 +477,68 @@ const heroWords = [
       </div>
     </div>
   </section>
+  </div>
+
+  <!-- VARIATION 2: NAPOLI CRUSTO CAFÉ & NEON (Storefront & Interior Ambience) -->
+  <PizzaVar2Cafe />
+
+  <!-- VARIATION 3: IL TAVOLO CONDIVISO (Orbiting Pizza Tray + #Manners) -->
+  <PizzaVar3Tray />
+
+  <!-- VARIATION 4: 450°C 3D OVEN DECK & EMBER SCROLL -->
+  <PizzaVar4Oven3D />
+
+  <!-- FLOATING BOTTOM-RIGHT HOMEPAGE VARIATION SWITCHER (1 · 2 · 3 · 4) -->
+  <aside
+    id="pizza-var-dock"
+    aria-label="Homepage layout variations"
+    class="fixed bottom-4 right-3 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0b0d]/85 p-1.5 shadow-2xl backdrop-blur-lg print:hidden sm:bottom-5 sm:right-5"
+  >
+    <span
+      id="var-dock-label"
+      class="hidden pl-3 pr-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-[#f4c675] md:inline"
+    >
+      1 · Editorial
+    </span>
+    <div class="flex items-center gap-1" role="group" aria-label="Choose homepage variation 1 to 4">
+      <button
+        type="button"
+        data-var-btn="1"
+        aria-pressed="true"
+        title="Variation 1: Wood-Fired Editorial"
+        class="grid h-10 w-10 place-items-center rounded-full bg-[#d94e34] text-xs font-black text-white shadow-md transition-all sm:h-9 sm:w-9"
+      >
+        1
+      </button>
+      <button
+        type="button"
+        data-var-btn="2"
+        aria-pressed="false"
+        title="Variation 2: Napoli Crusto Café"
+        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
+      >
+        2
+      </button>
+      <button
+        type="button"
+        data-var-btn="3"
+        aria-pressed="false"
+        title="Variation 3: Orbiting Pizza Tray"
+        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
+      >
+        3
+      </button>
+      <button
+        type="button"
+        data-var-btn="4"
+        aria-pressed="false"
+        title="Variation 4: 3D Oven Deck"
+        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-xs font-bold text-neutral-200 transition-all hover:border-[#f4c675]/60 hover:text-white sm:h-9 sm:w-9"
+      >
+        4
+      </button>
+    </div>
+  </aside>
 </DemoLayout>
 
 <script>
@@ -482,14 +549,33 @@ const heroWords = [
   gsap.registerPlugin(ScrollTrigger);
   initNapoliChrome();
 
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // --- HOMEPAGE VARIATION SWITCHER (1 · 2 · 3 · 4) ---
+  const VAR_KEY = 'napoli-home-variation-v1';
+  const VAR_LABELS: Record<string, string> = {
+    '1': '1 · Editorial',
+    '2': '2 · Napoli Café',
+    '3': '3 · Pizza Tray',
+    '4': '4 · 3D Oven',
+  };
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-pizza-var]'));
+  const varButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-var-btn]'));
+  const dockLabel = document.getElementById('var-dock-label');
+  const siteHeader = document.getElementById('site-header');
   const heroVideo = document.getElementById('pizza-hero-video') as HTMLVideoElement | null;
   const videoToggleBtn = document.getElementById('hero-video-toggle') as HTMLButtonElement | null;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let activeVar = '1';
+  let userPausedVideo = prefersReduced;
+
   const syncVideoToggle = (paused: boolean) => {
     if (!videoToggleBtn) return;
     videoToggleBtn.textContent = paused ? '▶' : '❚❚';
     videoToggleBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
   };
+
   if (heroVideo) {
     if (prefersReduced) {
       heroVideo.pause();
@@ -501,30 +587,118 @@ const heroWords = [
     }
     videoToggleBtn?.addEventListener('click', () => {
       if (heroVideo.paused) {
+        userPausedVideo = false;
         heroVideo.play().catch(() => {});
         syncVideoToggle(false);
       } else {
+        userPausedVideo = true;
         heroVideo.pause();
         syncVideoToggle(true);
       }
     });
   }
 
-  const siteHeader = document.getElementById('site-header');
-  const heroTrackEl = document.getElementById('hero-scroll-track');
-  if (siteHeader && heroTrackEl) {
-    const syncHeaderBg = () => {
-      const passedHero = window.scrollY > heroTrackEl.offsetHeight * 0.72;
-      siteHeader.classList.toggle('bg-[#111113]/90', passedHero);
-      siteHeader.classList.toggle('backdrop-blur-lg', passedHero);
-      siteHeader.classList.toggle('border-b', passedHero);
-      siteHeader.classList.toggle('border-white/10', passedHero);
-      siteHeader.classList.toggle('max-sm:top-0', passedHero);
-      siteHeader.classList.toggle('max-sm:top-[37px]', !passedHero);
-    };
-    window.addEventListener('scroll', syncHeaderBg, { passive: true });
+  const syncHeaderBg = () => {
+    if (!siteHeader) return;
+    const activePanel = document.querySelector<HTMLElement>(`[data-pizza-var="${activeVar}"]`);
+    const activeHero = activePanel?.querySelector<HTMLElement>('[data-var-hero]');
+    const threshold = activeHero ? Math.min(activeHero.offsetHeight * 0.65, 520) : 140;
+    const passedHero = window.scrollY > threshold;
+    siteHeader.classList.toggle('bg-[#111113]/90', passedHero);
+    siteHeader.classList.toggle('backdrop-blur-lg', passedHero);
+    siteHeader.classList.toggle('border-b', passedHero);
+    siteHeader.classList.toggle('border-white/10', passedHero);
+    siteHeader.classList.toggle('max-sm:top-0', passedHero);
+    siteHeader.classList.toggle('max-sm:top-[37px]', !passedHero);
+  };
+
+  window.addEventListener('scroll', syncHeaderBg, { passive: true });
+
+  const setVariation = (nextVar: string, opts: { scrollTop?: boolean; updateUrl?: boolean } = {}) => {
+    const valid = ['1', '2', '3', '4'].includes(nextVar) ? nextVar : '1';
+    activeVar = valid;
+
+    panels.forEach((panel) => {
+      const show = panel.dataset.pizzaVar === valid;
+      panel.classList.toggle('hidden', !show);
+      if (show && !prefersReduced) {
+        gsap.fromTo(panel, { opacity: 0.45 }, { opacity: 1, duration: 0.28, ease: 'power2.out', clearProps: 'opacity' });
+      }
+    });
+
+    varButtons.forEach((btn) => {
+      const on = btn.dataset.varBtn === valid;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('bg-[#d94e34]', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('font-black', on);
+      btn.classList.toggle('shadow-md', on);
+      btn.classList.toggle('bg-white/5', !on);
+      btn.classList.toggle('border', !on);
+      btn.classList.toggle('border-white/15', !on);
+      btn.classList.toggle('text-neutral-200', !on);
+      btn.classList.toggle('font-bold', !on);
+    });
+
+    if (dockLabel) {
+      dockLabel.textContent = VAR_LABELS[valid] || '1 · Editorial';
+    }
+
+    if (heroVideo) {
+      if (valid === '1' && !userPausedVideo && !prefersReduced) {
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    }
+
+    try {
+      sessionStorage.setItem(VAR_KEY, valid);
+    } catch {
+      // ignore storage errors
+    }
+
+    if (opts.updateUrl !== false) {
+      const url = new URL(window.location.href);
+      if (valid === '1') {
+        url.searchParams.delete('v');
+      } else {
+        url.searchParams.set('v', valid);
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    if (opts.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+
     syncHeaderBg();
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('resize'));
+      ScrollTrigger.refresh();
+    });
+  };
+
+  varButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setVariation(btn.dataset.varBtn || '1');
+    });
+  });
+
+  // Resolve initial variation from ?v=1..4 or sessionStorage
+  const initialQueryVar = new URLSearchParams(window.location.search).get('v');
+  let savedVar = '1';
+  try {
+    savedVar = sessionStorage.getItem(VAR_KEY) || '1';
+  } catch {
+    savedVar = '1';
   }
+  const bootVar = initialQueryVar && ['1', '2', '3', '4'].includes(initialQueryVar) ? initialQueryVar : savedVar;
+  setVariation(bootVar, { scrollTop: false, updateUrl: false });
+
+  // --- VARIATION 1: EDITORIAL LETTER DROP + SPINNING SHOWCASE ---
+  const panel1 = document.getElementById('var-panel-1');
+  const heroTrackEl = document.getElementById('hero-scroll-track');
 
   if (!prefersReduced && heroTrackEl) {
     const dropLetters = document.querySelectorAll<HTMLElement>('.hero-drop-letter');
@@ -559,7 +733,6 @@ const heroWords = [
     }
   }
 
-  // Auto-spinning + interactive "Drag to spin" engine for each dish stage
   document.querySelectorAll<HTMLElement>('[data-spin-stage]').forEach((stage) => {
     const disc = stage.querySelector<HTMLElement>('[data-spin-disc]');
     const ring = stage.querySelector<SVGElement>('[data-spin-ring]');
@@ -601,20 +774,21 @@ const heroWords = [
     stage.addEventListener('pointercancel', endDrag);
 
     const tick = () => {
-      if (!dragging) {
-        angle += velocity;
-        velocity = velocity * 0.94 + baseSpeed * 0.06;
-      }
-      disc.style.transform = `rotate(${angle.toFixed(2)}deg)`;
-      if (ring) {
-        ring.style.transform = `rotate(${(-angle * 0.35).toFixed(2)}deg)`;
+      if (activeVar === '1' && !document.hidden && panel1 && !panel1.classList.contains('hidden')) {
+        if (!dragging) {
+          angle += velocity;
+          velocity = velocity * 0.94 + baseSpeed * 0.06;
+        }
+        disc.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+        if (ring) {
+          ring.style.transform = `rotate(${(-angle * 0.35).toFixed(2)}deg)`;
+        }
       }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   });
 
-  // Right-edge 01 / 02 / 03 beat rail visibility + active state
   const storySec = document.getElementById('story-sharing');
   const beatRail = document.getElementById('beat-rail');
   const beatDots = document.querySelectorAll<HTMLAnchorElement>('[data-beat-dot]');
@@ -623,7 +797,7 @@ const heroWords = [
   if (storySec && beatRail) {
     const storyObs = new IntersectionObserver(
       (entries) => {
-        const visible = entries[0]?.isIntersecting ?? false;
+        const visible = activeVar === '1' && (entries[0]?.isIntersecting ?? false);
         beatRail.classList.toggle('opacity-100', visible);
         beatRail.classList.toggle('pointer-events-auto', visible);
         beatRail.classList.toggle('opacity-0', !visible);
@@ -700,4 +874,246 @@ const heroWords = [
       }
     });
   }
+
+  // --- VARIATION 2 (+ SHARED 3D TILT): SPOTLIGHT & PERSPECTIVE CARDS ---
+  const var2Hero = document.getElementById('var2-hero');
+  const var2Spotlight = document.getElementById('var2-spotlight');
+  if (var2Hero && var2Spotlight && canHoverFine && !prefersReduced) {
+    var2Hero.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = var2Hero.getBoundingClientRect();
+        const px = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+        const py = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+        var2Spotlight.style.background = `radial-gradient(540px circle at ${px}% ${py}%, rgba(217,78,52,0.28), rgba(230,179,67,0.12) 42%, rgba(16,10,8,0.84) 78%)`;
+      },
+      { passive: true },
+    );
+  }
+
+  if (canHoverFine && !prefersReduced) {
+    document.querySelectorAll<HTMLElement>('[data-var2-tilt]').forEach((card) => {
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.28, ease: 'power2.out' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.28, ease: 'power2.out' });
+      card.style.transformPerspective = '950';
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        rx(-ny * 9);
+        ry(nx * 11);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        rx(0);
+        ry(0);
+      });
+    });
+  }
+
+  // --- VARIATION 3: THE FAMILY PIZZA TRAY (ORBITING WHEEL + COUNTER-ROTATION) ---
+  const wheelRotor = document.getElementById('var3-wheel-rotor');
+  const dishBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-var3-dish]'));
+  const dishCounters = Array.from(document.querySelectorAll<HTMLElement>('[data-var3-counter]'));
+  const centerImg = document.getElementById('var3-center-img') as HTMLImageElement | null;
+  const dishMetaEl = document.getElementById('var3-dish-meta');
+  const dishPriceEl = document.getElementById('var3-dish-price');
+  const dishNameEl = document.getElementById('var3-dish-name');
+  const dishNoteEl = document.getElementById('var3-dish-note');
+  const prevBtn3 = document.getElementById('var3-prev-btn');
+  const nextBtn3 = document.getElementById('var3-next-btn');
+
+  if (wheelRotor && dishBtns.length > 0) {
+    const total = dishBtns.length;
+    const stepDeg = 360 / total;
+    let currentIndex = 0;
+    let wheelAngle = 0;
+
+    const selectTrayDish = (nextIdx: number) => {
+      const normalized = ((nextIdx % total) + total) % total;
+      let delta = (normalized - currentIndex + total) % total;
+      if (delta > total / 2) delta -= total;
+      wheelAngle -= delta * stepDeg;
+      currentIndex = normalized;
+
+      wheelRotor.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+      dishCounters.forEach((el) => {
+        el.style.transform = `rotate(${(-wheelAngle).toFixed(2)}deg)`;
+      });
+
+      dishBtns.forEach((btn, idx) => {
+        const active = idx === currentIndex;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const badge = dishCounters[idx];
+        if (badge) {
+          badge.classList.toggle('scale-115', active);
+          badge.classList.toggle('border-[#e5b963]', active);
+          badge.classList.toggle('ring-4', active);
+          badge.classList.toggle('ring-[#e5b963]/25', active);
+          badge.classList.toggle('opacity-100', active);
+          badge.classList.toggle('border-white/25', !active);
+          badge.classList.toggle('opacity-80', !active);
+        }
+      });
+
+      const activeBtn = dishBtns[currentIndex];
+      if (activeBtn) {
+        if (centerImg && activeBtn.dataset.dishImg) {
+          centerImg.src = activeBtn.dataset.dishImg;
+          centerImg.alt = activeBtn.dataset.dishName || '';
+        }
+        if (dishMetaEl) dishMetaEl.textContent = activeBtn.dataset.dishMeta || '';
+        if (dishPriceEl) dishPriceEl.textContent = activeBtn.dataset.dishPrice || '';
+        if (dishNameEl) dishNameEl.textContent = activeBtn.dataset.dishName || '';
+        if (dishNoteEl) dishNoteEl.textContent = activeBtn.dataset.dishNote || '';
+      }
+    };
+
+    dishBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectTrayDish(idx));
+    });
+    prevBtn3?.addEventListener('click', () => selectTrayDish(currentIndex - 1));
+    nextBtn3?.addEventListener('click', () => selectTrayDish(currentIndex + 1));
+  }
+
+  // --- VARIATION 4: 3D OVEN DECK + EMBER CANVAS + TEMPERATURE SCROLL ---
+  const panel4 = document.getElementById('var-panel-4');
+  const emberCanvas = document.getElementById('var4-ember-canvas') as HTMLCanvasElement | null;
+  const stage3d = document.getElementById('var4-3d-stage');
+  const hero4 = document.getElementById('var4-hero');
+  const tossBtn = document.getElementById('var4-toss-btn');
+  const var4Toppings = document.querySelectorAll<HTMLElement>('[data-var4-topping]');
+
+  if (emberCanvas && !prefersReduced) {
+    const ctx = emberCanvas.getContext('2d');
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const resizeCanvas = () => {
+        if (!hero4) return;
+        width = hero4.clientWidth || window.innerWidth;
+        height = hero4.clientHeight || window.innerHeight;
+        emberCanvas.width = Math.floor(width * dpr);
+        emberCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+
+      const embers = Array.from({ length: 40 }, () => ({
+        x: Math.random() * (width || 1200),
+        y: Math.random() * (height || 800),
+        r: 1.2 + Math.random() * 2.6,
+        vy: 0.45 + Math.random() * 1.15,
+        vx: (Math.random() - 0.5) * 0.45,
+        alpha: 0.3 + Math.random() * 0.6,
+        hue: Math.random() > 0.35 ? '#f4c675' : '#d94e34',
+      }));
+
+      const drawEmbers = () => {
+        if (activeVar === '4' && !document.hidden && panel4 && !panel4.classList.contains('hidden')) {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of embers) {
+            p.y -= p.vy;
+            p.x += p.vx + Math.sin(p.y * 0.015) * 0.28;
+            if (p.y < -12) {
+              p.y = height + 12;
+              p.x = Math.random() * width;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.hue;
+            ctx.globalAlpha = p.alpha;
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(drawEmbers);
+      };
+      requestAnimationFrame(drawEmbers);
+    }
+  }
+
+  if (stage3d && hero4 && canHoverFine && !prefersReduced) {
+    const tiltX = gsap.quickTo(stage3d, 'rotationX', { duration: 0.35, ease: 'power2.out' });
+    const tiltY = gsap.quickTo(stage3d, 'rotationY', { duration: 0.35, ease: 'power2.out' });
+    hero4.addEventListener(
+      'pointermove',
+      (e) => {
+        if (activeVar !== '4') return;
+        const rect = hero4.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltX(-ny * 18);
+        tiltY(nx * 20);
+      },
+      { passive: true },
+    );
+    hero4.addEventListener('pointerleave', () => {
+      tiltX(0);
+      tiltY(0);
+    });
+  }
+
+  tossBtn?.addEventListener('click', () => {
+    if (prefersReduced || var4Toppings.length === 0) return;
+    gsap.fromTo(
+      var4Toppings,
+      { y: 0, scale: 1 },
+      {
+        y: -26,
+        scale: 1.18,
+        duration: 0.32,
+        stagger: 0.04,
+        ease: 'power2.out',
+        yoyo: true,
+        repeat: 1,
+      },
+    );
+  });
+
+  const bakeSection4 = document.getElementById('var4-bake-section');
+  const scrollPie4 = document.getElementById('var4-scroll-pie');
+  if (!prefersReduced && bakeSection4 && scrollPie4) {
+    gsap.to(scrollPie4, {
+      rotation: 135,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: bakeSection4,
+        start: 'top 80%',
+        end: 'bottom 25%',
+        scrub: 0.6,
+      },
+    });
+    gsap.fromTo(
+      bakeSection4,
+      { backgroundColor: '#101319' },
+      {
+        backgroundColor: '#25120d',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: bakeSection4,
+          start: 'top 75%',
+          end: 'bottom 35%',
+          scrub: true,
+        },
+      },
+    );
+  }
+
+  // Keyboard shortcuts: 1-4 switch variations, ArrowLeft/ArrowRight spin Variation 3 tray
+  window.addEventListener('keydown', (e) => {
+    const target = e.target as HTMLElement | null;
+    if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      setVariation(e.key);
+    } else if (activeVar === '3' && e.key === 'ArrowLeft') {
+      prevBtn3?.click();
+    } else if (activeVar === '3' && e.key === 'ArrowRight') {
+      nextBtn3?.click();
+    }
+  });
 </script>
